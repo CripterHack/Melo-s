@@ -1,0 +1,23 @@
+body { background: #fffaf1 }
+header,main { max-width: 1540px; margin-inline: auto; padding-inline: clamp(18px,4.5vw,78px) }
+header { display: flex; justify-content: space-between; align-items: center; min-height: 85px; gap: 1rem; border-bottom: 1px solid var(--tinta) }
+header img { width: 112px; display: block }
+header span { font-weight: 600 }
+main { padding-block: clamp(36px,5vw,78px) }
+.intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6vw; align-items: end; margin-bottom: clamp(32px,4vw,58px) }
+h1,h2,p { margin: 0 }
+h1,h2 { font: 400 clamp(3rem,6vw,6.6rem)/.98 var(--display); letter-spacing: -.065em }
+h2 { font-size: clamp(1.8rem,2.7vw,3rem) }
+.intro p { font-size: clamp(1.05rem,1.6vw,1.45rem); max-width: 38ch }
+.conceptos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(15px,2vw,32px) }
+article { display: grid; align-content: start; gap: 14px; border-top: 2px solid var(--tinta); padding-top: 10px }
+.vista { display: block; border: 1px solid #a99e8f }
+.vista img { width: 100%; display: block; height: auto }
+article p { max-width: 43ch; font-size: 1.06rem }
+.abrir { min-height: 44px; display: flex; width: fit-content; align-items: center; gap: .7em; font-weight: 680; text-underline-offset: 4px }
+.abrir span { font-size: 1.25em }
+@media(max-width:740px){
+  header { min-height: 66px }header img { width: 88px }
+  .intro,.conceptos { grid-template-columns: 1fr }.intro { gap: 20px }
+  .conceptos { gap: 34px }article { gap: 10px }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#b6e8ed">
+  <meta name="description" content="Burgers, snacks y malteadas veganas en Toluca y Roma Norte. Elige tu Melo’s y ven a comer con nosotros.">
+  <title>Melo’s · Nos vemos en el barrio</title>
+  <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="../compartido/mensajes.js"></script>
+  <script defer src="../compartido/app.js"></script>
+</head>
+<body class="barrio">
+  <a class="b-skip" href="#portada">Ir al contenido</a>
+  <header class="b-mast">
+    <div class="b-mast-inner">
+      <a class="b-logo" href="#portada" aria-label="Melo’s, inicio"><img src="../assets/marca.png" width="130" alt="Melo’s"></a>
+      <nav aria-label="Navegación principal" class="b-nav">
+        <a href="#familia">La familia</a>
+        <a class="b-instagram" href="https://www.instagram.com/melos.vegan/">Instagram <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="portada">
+    <section class="b-spread" data-city-gate aria-labelledby="b-gate-heading">
+      <div class="b-spread-inner">
+        <div class="b-lead">
+          <p class="b-kicker">Vegan snacks &amp; burgers</p>
+          <h1 id="b-gate-heading">¿Dónde <br>nos <em>vemos?</em></h1>
+          <p class="b-deck">Elige tu ciudad para ver la carta y encontrar tu Melo’s.</p>
+          <div class="b-choices" role="group" aria-label="Elige tu sucursal">
+            <button class="b-city" type="button" data-choose-city="toluca"><span>Toluca<small>Col. Morelos</small></span><span aria-hidden="true">↗</span></button>
+            <button class="b-city" type="button" data-choose-city="cdmx"><span>CDMX<small>Roma Norte</small></span><span aria-hidden="true">↗</span></button>
+          </div>
+          <button type="button" class="b-locate" data-locate><span class="b-sight" aria-hidden="true"></span>Usar mi ubicación</button>
+          <p class="b-status" data-location-status role="status"></p>
+          <noscript><p>Activa JavaScript para elegir tu ciudad o consulta la carta en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></noscript>
+        </div>
+        <div class="b-art">
+          <figure class="b-postcard">
+            <img class="b-main-photo" src="imagenes/brindis-toluca.webp" alt="Dos personas brindan con malteadas de Melo’s junto al mostrador de Toluca." width="1024" height="683" fetchpriority="high">
+            <figcaption><span>Un brindis en Toluca</span><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate! ↗</a></figcaption>
+          </figure>
+          <img class="b-chicken" src="../assets/figuras/gallina-con-vaso.png" width="135" height="146" alt="">
+        </div>
+      </div>
+    </section>
+    <div data-branch-content hidden>
+      <section class="b-spread b-local" aria-labelledby="b-branch-heading">
+        <div class="b-spread-inner">
+          <div class="b-lead">
+            <p class="b-kicker">Vegan snacks &amp; burgers</p>
+            <h1 id="b-branch-heading">Hola, <br><em data-city-name></em>.</h1>
+            <p class="b-deck">Pasa por una burger, comparte unas papas y quédate a platicar.</p>
+            <nav class="b-local-nav" aria-label="Explorar la sucursal"><a class="b-main-link" href="#menu">Ver la carta <span aria-hidden="true">↓</span></a><a href="#visita">Cómo llegar</a><a href="#contacto">Escríbenos</a></nav>
+            <button type="button" class="b-locate" data-change-city>Cambiar de ciudad</button>
+          </div>
+          <div class="b-art">
+            <figure class="b-postcard b-toluca">
+              <img class="b-main-photo" src="imagenes/comedor-toluca.webp" alt="El comedor de Toluca, con paredes durazno, bancas, mesas de madera y luces colgantes." width="1024" height="683">
+              <figcaption><span>El comedor de Toluca</span><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate! ↗</a></figcaption>
+            </figure>
+            <figure class="b-postcard b-cdmx">
+              <img class="b-main-photo" src="imagenes/mural-roma.webp" alt="El mural de animales dibujados sobre los azulejos en el restaurante de Roma Norte." width="720" height="1280">
+              <figcaption><span>El mural de Roma Norte</span><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme ↗</a></figcaption>
+            </figure>
+            <img class="b-chicken" src="../assets/figuras/gallina-con-vaso.png" width="135" height="146" alt="">
+          </div>
+        </div>
+      </section>
+      <section id="menu" class="b-section b-menu"><div class="b-section-inner"><h2>La carta de <em data-city-name></em></h2><div data-menu></div></div></section>
+      <section id="visita" class="b-section b-visit"><div class="b-section-inner"><h2>Ven al <em>barrio.</em></h2><div data-visit></div></div></section>
+      <section id="contacto" class="b-section b-contact"><div class="b-section-inner"><h2>Escríbenos.</h2><div data-contact></div></div></section>
+    </div>
+    <section id="familia" class="b-family">
+      <div class="b-family-inner"><div><p class="b-kicker">La familia Melo’s</p><h2>De Toluca a<br>la <em>Roma Norte.</em></h2></div>
+      <div class="b-family-story"><p>En Melo’s nos juntan dos cosas: las ganas de comer rico y el amor por los animales. Por eso nuestras burgers, snacks y malteadas son veganas.</p><a href="https://www.instagram.com/melos.vegan/">Síguenos en Instagram <span aria-hidden="true">↗</span></a></div></div>
+    </section>
+  </main>
+  <footer class="b-footer"><span>Melo’s · Vegan snacks &amp; burgers</span><a href="../comparar.html">Comparar propuestas <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

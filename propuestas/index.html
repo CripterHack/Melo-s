@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fb5e54">
+  <meta name="description" content="Snacks y hamburguesas veganas en Toluca y la Ciudad de México. Elige tu sucursal de Melo’s para consultar el menú y planear tu visita.">
+  <title>Melo’s · Vegan snacks &amp; burgers</title>
+  <link rel="stylesheet" href="./compartido/base.css">
+  <link rel="stylesheet" href="./cartel.css">
+  <script defer src="./compartido/mensajes.js"></script>
+  <script defer src="./compartido/app.js"></script>
+</head>
+<body class="cartel">
+  <a class="ct-skip" href="#principal">Ir al contenido</a>
+  <header class="ct-header">
+    <div class="ct-mast">
+      <a class="ct-wordmark" href="#principal" aria-label="Melo’s, inicio"><img src="./assets/marca.png" alt="Melo’s"></a>
+      <nav aria-label="Navegación principal" class="ct-head-nav">
+        <a href="#cocina" class="ct-pre-selection">Nuestra cocina</a>
+        <a href="#menu" class="ct-selected">Menú</a>
+        <a href="#visita" class="ct-selected">Visítanos</a>
+        <a href="#contacto" class="ct-selected">Contacto</a>
+        <a href="https://www.instagram.com/melos.vegan/" class="ct-ig" aria-label="Melo’s en Instagram"><span class="ct-instagram" aria-hidden="true"></span><span>@melos.vegan</span></a>
+        <button class="ct-city-trigger ct-selected" type="button" data-change-city><span data-city-name>Sucursal</span> <span aria-hidden="true">⌄</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="principal" tabindex="-1">
+    <div data-city-gate>
+      <section class="ct-poster" id="sucursal" aria-labelledby="ct-main-title">
+        <div class="ct-poster-inner">
+          <div class="ct-copy">
+            <p class="ct-kicker">Vegan snacks &amp; burgers</p>
+            <h1 class="ct-headline" id="ct-main-title">Amor a<br>primera<br><em>mordida.</em></h1>
+            <div class="ct-pick">
+              <h2>¿Dónde te esperamos?</h2>
+              <p>Elige tu sucursal para ver la carta y cómo llegar.</p>
+              <div class="ct-buttons">
+                <button data-choose-city="toluca" type="button">Toluca <span aria-hidden="true">↗</span></button>
+                <button data-choose-city="cdmx" type="button">CDMX <span aria-hidden="true">↗</span></button>
+              </div>
+              <button class="ct-locate" data-locate type="button"><span class="ct-target" aria-hidden="true"></span> Usar mi ubicación</button>
+              <p data-location-status role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="ct-stage">
+            <div class="ct-disc" aria-hidden="true"></div>
+            <img class="ct-burger" src="./assets/producto/clasica.webp" width="850" height="709" alt="Meloburger clásica sostenida en una mano" fetchpriority="high">
+            <img class="ct-seal" src="./assets/menu/sello-animales.webp" alt="Vegan for the animals">
+            <img class="ct-animal" src="./assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
+          </div>
+        </div>
+      </section>
+      <noscript><p class="ct-noscript">Puedes consultar la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o pedir información sobre Toluca en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></noscript>
+    </div>
+
+    <div data-branch-content hidden>
+      <section class="ct-poster ct-local-poster" aria-labelledby="ct-branch-title">
+        <div class="ct-poster-inner">
+          <div class="ct-copy">
+            <p class="ct-kicker">Vegan snacks &amp; burgers</p>
+            <h1 class="ct-headline" id="ct-branch-title">¡Hola,<br><em data-city-name>Melo’s</em><em>!</em></h1>
+            <p class="ct-deck">Hamburguesas, snacks y mucho amor por los animales.</p>
+            <div class="ct-branch-actions">
+              <a class="ct-action" href="#menu">Ver el menú <span aria-hidden="true">↓</span></a>
+              <a class="ct-text-link" href="#visita">Cómo llegar <span aria-hidden="true">↘</span></a>
+            </div>
+          </div>
+          <div class="ct-stage">
+            <div class="ct-disc" aria-hidden="true"></div>
+            <img class="ct-burger" src="./assets/producto/clasica.webp" alt="La Clásica de Melo’s con queso, vegetales y pan dorado" width="850" height="709">
+            <img class="ct-seal" src="./assets/menu/sello-animales.webp" alt="Vegan for the animals">
+            <img class="ct-animal" src="./assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
+          </div>
+        </div>
+      </section>
+      <div class="ct-modules">
+        <section id="menu" class="ct-block" aria-label="Menú de la sucursal"><h2 class="ct-block-title">El menú de <span data-city-name>Melo’s</span></h2><div data-menu></div></section>
+        <section id="visita" class="ct-block" aria-label="Visita la sucursal"><h2 class="ct-block-title">Ven a vernos</h2><div data-visit></div></section>
+        <section id="contacto" class="ct-block" aria-label="Escríbele a Melo’s"><h2 class="ct-block-title">Escríbenos</h2><div data-contact></div></section>
+      </div>
+    </div>
+
+    <section class="ct-cocina" id="cocina" aria-labelledby="ct-kitchen-title">
+      <div class="ct-cocina-heading">
+        <h2 id="ct-kitchen-title">Nuestra cocina</h2>
+        <p>Comida vegana para comer con las manos.</p>
+      </div>
+      <div class="ct-food-list">
+        <figure class="ct-food ct-food-burger">
+          <div><img src="./assets/producto/big-melo.webp" alt="Hamburguesa doble con queso y vegetales" loading="lazy" width="850" height="492"></div>
+          <figcaption>Big Melo</figcaption>
+        </figure>
+        <figure class="ct-food ct-food-tray">
+          <div><img src="./assets/producto/meloparty.webp" alt="Canasta de Melo’s con banderillas y alitas" loading="lazy" width="627" height="850"></div>
+          <figcaption>Meloparty</figcaption>
+        </figure>
+        <figure class="ct-food ct-food-cookie">
+          <div><img src="./assets/producto/galleta.webp" alt="Galleta con chispas de chocolate" loading="lazy" width="737" height="850"></div>
+          <figcaption>Galleta</figcaption>
+        </figure>
+      </div>
+      <p class="ct-food-note">Fotografías de la carta de CDMX. La oferta varía por sucursal.</p>
+    </section>
+  </main>
+  <footer class="ct-footer">
+    <img class="ct-footer-logo" src="./assets/marca.png" alt="Melo’s">
+    <div><a href="https://www.instagram.com/melos.vegan/">Instagram ↗</a><a href="./comparar.html">Comparar propuestas</a></div>
+  </footer>
+</body>
+</html>

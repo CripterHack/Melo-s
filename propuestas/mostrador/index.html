@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#184438">
+  <meta name="description" content="Pasa al mostrador de Melo’s. Elige Toluca o CDMX para consultar la carta de tu sucursal y escribirnos.">
+  <title>El mostrador · Melo’s Vegan Snacks &amp; Burgers</title>
+  <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="./estilo.css">
+  <script defer src="../compartido/mensajes.js"></script>
+  <script defer src="../compartido/app.js"></script>
+</head>
+<body class="mostrador">
+  <a class="skip" href="#principal">Saltar al contenido</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a href="./" class="wordmark" aria-label="Melo’s, inicio"><img src="../assets/marca-blanca.png" alt="Melo’s"></a>
+      <span class="descriptor">Vegan snacks<br>&amp; burgers</span>
+      <nav aria-label="Navegación de sucursal" class="branch-nav">
+        <a href="#menu">Carta</a><a href="#visita">Visítanos</a><a href="#contacto">Contacto</a>
+      </nav>
+      <a class="social-link" href="https://www.instagram.com/melos.vegan/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="principal" tabindex="-1">
+    <div data-city-gate class="gate">
+      <div class="counter-grid">
+        <div class="receipt">
+          <div class="receipt-rule"><span>El mostrador</span><span aria-hidden="true">✳</span></div>
+          <h1>¿Dónde te<br>servimos?</h1>
+          <p class="intro">Elige tu sucursal para ver su carta y escribirnos.</p>
+          <div class="city-options" role="group" aria-label="Elige tu ciudad">
+            <button type="button" data-choose-city="toluca"><span>Toluca</span><i aria-hidden="true">↗</i></button>
+            <button type="button" data-choose-city="cdmx"><span>CDMX</span><i aria-hidden="true">↗</i></button>
+          </div>
+          <button type="button" data-locate class="locate"><span aria-hidden="true" class="crosshair"></span>Usar mi ubicación</button>
+          <p data-location-status role="status" class="geo-status"></p>
+        </div>
+        <figure class="counter-art" aria-label="Meloburger clásica y Chaparrita, en el mostrador de Melo’s">
+          <div class="art-top"><span>Meloburger</span><strong>Clásica</strong></div>
+          <img class="burger" src="../assets/producto/clasica.webp" alt="Una mano sostiene la Meloburger Clásica" width="850" height="709" fetchpriority="high">
+          <img class="drink" src="../assets/producto/chaparrita.webp" alt="" width="505" height="850">
+          <img class="counter-cow melo-paso" src="../assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
+        </figure>
+      </div>
+    </div>
+    <div data-branch-content hidden class="branch">
+      <div class="branch-intro">
+        <div class="branch-intro-copy">
+          <div class="receipt-rule"><span>El mostrador</span><span aria-hidden="true">✳</span></div>
+          <h1>¡Pásale,<br><span data-city-name></span>!</h1>
+          <p>Hamburguesas y snacks veganos de Melo’s.</p>
+          <div class="branch-actions"><a class="dark-btn" href="#menu">Ver la carta <span aria-hidden="true">↓</span></a><button type="button" class="change-city" data-change-city>Cambiar de ciudad</button></div>
+        </div>
+        <figure class="branch-art"><img class="branch-burger" src="../assets/producto/big-melo.webp" alt="Big Melo con doble carne vegetal, servida en mano" width="850" height="492"><img class="branch-chicken melo-saludo" src="../assets/figuras/gallina-con-vaso.png" alt="" width="984" height="1067"></figure>
+      </div>
+      <div class="branch-sheet">
+        <section id="menu" class="desk-section">
+          <div class="section-head"><h2>La carta</h2><span data-city-name></span></div>
+          <div data-menu></div>
+        </section>
+        <section id="visita" class="desk-section">
+          <div class="section-head"><h2>Visítanos</h2><span data-city-name></span></div>
+          <div data-visit></div>
+        </section>
+        <section id="contacto" class="desk-section">
+          <div class="section-head"><h2>Escríbenos</h2><span data-city-name></span></div>
+          <div data-contact></div>
+        </section>
+      </div>
+    </div>
+    <noscript><p class="notice">Para consultar la carta sin seleccionar sucursal aquí, <a href="https://www.instagram.com/melos.vegan/">visita el Instagram de Melo’s</a>.</p></noscript>
+  </main>
+  <footer class="end"><div><span>Melo’s · Vegan snacks &amp; burgers</span><a href="../comparar.html">Ver propuestas de diseño <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

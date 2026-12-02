@@ -1,0 +1,38 @@
+/* Melo’s · propuesta digital v0.1. Muestras sRGB de la carta + roles para pantalla. */
+@font-face{font-family:"Young Serif";src:url("fuentes/young-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Outfit;src:url("fuentes/Outfit.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root {
+  --coral: #FB5E54;
+  --papel: #FFFEF8;
+  --tinta: #29231F;
+  --sol: #FECA05;
+  --cielo: #A5E2F1;
+  --verde: #245342;
+  --estrella: #FBCA41;
+  --color-superficie: var(--papel);
+  --color-texto: var(--tinta);
+  --color-marca: var(--coral);
+  --color-accion: var(--verde);
+  --color-sobre-accion: var(--papel);
+  --color-recomendacion: var(--sol);
+  --display: "Young Serif", Georgia, serif;
+  --sans: Outfit, Arial, sans-serif;
+  --tipo-titulo: clamp(2rem, 5vw, 4rem);
+  --tipo-seccion: clamp(1.625rem, 3.5vw, 2.75rem);
+  --tipo-producto: 1.25rem;
+  --tipo-cuerpo: 1rem;
+  --tipo-nota: .875rem;
+  --espacio-1: .25rem;
+  --espacio-2: .5rem;
+  --espacio-3: .75rem;
+  --espacio-4: 1rem;
+  --espacio-6: 1.5rem;
+  --espacio-8: 2rem;
+  --espacio-12: 3rem;
+  --objetivo-tactil: 2.75rem;
+  --radio-etiqueta: 999px;
+  --radio-panel: .75rem;
+  --regla: 1px;
+  --foco: 3px solid var(--tinta);
+  --duracion-control: 140ms;
+}

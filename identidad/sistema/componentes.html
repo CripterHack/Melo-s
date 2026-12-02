@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Componentes de carta · Sistema visual de Melo’s</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="componentes.css">
+</head>
+<body class="me-spec">
+<header class="me-top">
+  <div><a href="../index.html">← Guía visual</a><span>Melo’s / Sistema de diseño</span></div>
+</header>
+<main class="me-wrap">
+  <h1>Componentes de carta</h1>
+  <p class="me-intro">Prueba cómo cambian las fichas al elegir una sucursal, una categoría y una presentación. Los ejemplos usan la carta de CDMX consultada para esta guía.</p>
+  <div class="me-layout">
+    <section aria-label="Muestra interactiva" class="me-preview">
+      <div class="me-bar" data-interactive hidden>
+        <label for="branch">Sucursal</label>
+        <select id="branch">
+          <option value="cdmx">CDMX · Roma Norte</option>
+          <option value="toluca">Toluca</option>
+        </select>
+      </div>
+      <div id="cdmx">
+        <fieldset class="me-switch" data-interactive hidden>
+          <legend>Categoría</legend>
+          <label><input type="radio" name="category" value="burgers" checked><span>Meloburger</span></label>
+          <label><input type="radio" name="category" value="drinks"><span>Bebidas</span></label>
+        </fieldset>
+        <section id="burgers" aria-labelledby="burger-title">
+          <div class="me-heading"><h2 id="burger-title">Meloburger</h2><span>Precios en MXN</span></div>
+          <fieldset class="me-switch me-size" data-interactive hidden>
+            <legend>Presentación</legend>
+            <label><input type="radio" name="variant" value="sola" checked><span>Sola</span></label>
+            <label><input type="radio" name="variant" value="combo"><span>En combo</span></label>
+          </fieldset>
+          <p class="me-combo" id="combo-note" hidden>El combo incluye 150 g de papas y una chaparrita.</p>
+          <ul class="me-dishes">
+            <li class="me-dish">
+              <div><h3>Clásica</h3><span class="me-price" data-sola="149" data-combo="209">$149 sola / $209 en combo</span></div>
+              <p>Carne vegetal (90 g), queso, cebolla caramelizada, jitomate, lechuga, mostaza y aderezo de mayonesa con chipotle.</p>
+              <span class="me-pick"><b aria-hidden="true">★</b> Recomendación Melosa</span>
+            </li>
+            <li class="me-dish">
+              <div><h3>Melocotón</h3><span class="me-price" data-sola="159" data-combo="219">$159 sola / $219 en combo</span></div>
+              <p>Poio frito (80 g) bañado en salsa melocotón, agridulce con un toque de picante, mayonesa y lechuga.</p>
+              <span class="me-pick"><b aria-hidden="true">★</b> Recomendación Melosa</span>
+            </li>
+            <li class="me-dish">
+              <div><h3>BBQ</h3><span class="me-price" data-sola="169" data-combo="229">$169 sola / $229 en combo</span></div>
+              <p>Poio frito (80 g), mayonesa, lechuga, queso, aros de cebolla, tocino vegetal y bbq.</p>
+              <span class="me-pick"><b aria-hidden="true">★</b> Recomendación Melosa</span>
+            </li>
+            <li class="me-dish">
+              <div><h3>Big Melo</h3><span class="me-price" data-sola="179" data-combo="239">$179 sola / $239 en combo</span></div>
+              <p>Doble carne vegetal (180 g), doble queso, cebolla caramelizada, jitomate, lechuga, mostaza y aderezo de mayonesa con chipotle.</p>
+            </li>
+          </ul>
+        </section>
+        <section id="drinks" aria-labelledby="drinks-title">
+          <div class="me-heading"><h2 id="drinks-title">Bebidas</h2><span>Precios en MXN</span></div>
+          <ul class="me-dishes">
+            <li class="me-dish"><div><h3>Chaparritas</h3><span class="me-price">$35</span></div><p>255 ml</p></li>
+            <li class="me-dish"><div><h3>Alma Quieta</h3><span class="me-price">$80</span></div><p>355 ml</p></li>
+            <li class="me-dish"><div><h3>Kombucha</h3><span class="me-price">$80</span></div><p>473 ml</p></li>
+            <li class="me-dish"><div><h3>Piñada</h3><span class="me-price">$70</span></div><p>260 ml</p></li>
+            <li class="me-dish"><div><h3>Malteada</h3><span class="me-price">$120</span></div><p>Chocolate y matcha · 260 ml</p></li>
+          </ul>
+        </section>
+      </div>
+      <section id="toluca" hidden>
+        <h2>Carta de Toluca</h2>
+        <p>La carta de esta sucursal está pendiente de verificar.</p>
+        <a href="https://www.instagram.com/melos.vegan/">Consultar con Melo’s en Instagram ↗</a>
+      </section>
+      <p aria-live="polite" aria-atomic="true" class="me-sr" id="announcement"></p>
+    </section>
+    <aside class="me-source" id="reference">
+      <figure>
+        <img id="reference-img" src="../referencias/menu/p2.png" width="387" height="516" alt="Página Meloburger de Canva con cuatro hamburguesas, precios de sola y combo y estrellas amarillas.">
+        <figcaption id="reference-label">Menú CDMX · Meloburger · p. 2</figcaption>
+      </figure>
+      <p><a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/edit">Abrir carta de referencia ↗</a></p>
+    </aside>
+  </div>
+</main>
+<script>
+  const element = id => document.getElementById(id);
+  const branch = element("branch");
+  const prices = document.querySelectorAll("[data-sola][data-combo]");
+  const message = element("announcement");
+  const references = {
+    burgers: {file: "p2.png", label: "Menú CDMX · Meloburger · p. 2", alt: "Página Meloburger de Canva con cuatro hamburguesas, precios de sola y combo y estrellas amarillas."},
+    drinks: {file: "p1.png", label: "Menú CDMX · Bebidas · p. 1", alt: "Página Bebidas de Canva con cinco bebidas, sus precios, fotos y una gallina dibujada."}
+  };
+  function render(announce) {
+    const toluca = branch.value === "toluca";
+    const category = document.querySelector('input[name="category"]:checked').value;
+    const variant = document.querySelector('input[name="variant"]:checked').value;
+    element("toluca").hidden = !toluca;
+    element("cdmx").hidden = toluca;
+    element("reference").hidden = toluca;
+    element("burgers").hidden = category !== "burgers";
+    element("drinks").hidden = category !== "drinks";
+    element("combo-note").hidden = variant !== "combo";
+    for (const price of prices) price.textContent = "$" + price.dataset[variant];
+    const source = references[category];
+    element("reference-img").src = "../referencias/menu/" + source.file;
+    element("reference-img").alt = source.alt;
+    element("reference-label").textContent = source.label;
+    if (announce) {
+      message.textContent = toluca ? "La carta de Toluca está pendiente de verificar."
+        : category === "drinks" ? "CDMX. Cinco bebidas."
+        : "CDMX. Cuatro hamburguesas. Precios de la presentación " + variant + ".";
+    }
+  }
+  for (const control of document.querySelectorAll("[data-interactive]")) control.hidden = false;
+  document.querySelector(".me-preview").addEventListener("change", () => render(true));
+  render(false);
+</script>
+</body>
+</html>

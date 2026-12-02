@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Figuras en movimiento · Melo’s</title>
+  <link rel="stylesheet" href="../sistema/tokens.css">
+  <link rel="stylesheet" href="stickers.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--papel);color:var(--tinta);font:1rem/1.5 var(--sans)}
+    main{max-width:58rem;margin:auto;padding:clamp(1.25rem,6vw,5rem)}
+    h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance}
+    h1{font-size:clamp(2.6rem,8vw,5.25rem);letter-spacing:-.055em;margin:0 0 .25em}
+    h2{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.035em;margin:.2em 0 .35em}
+    header>p,.ficha>p{margin:0;max-width:48ch}
+    .fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.25rem;margin:2rem 0}
+    article{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--tinta);border-radius:.45rem;overflow:hidden}
+    .papel{min-height:13.5rem;display:grid;place-items:center;background:var(--coral)}
+    .papel .melos-sticker{height:8.75rem;width:auto}
+    article:nth-child(2) .papel{background:var(--sol)}
+    .ficha{padding:1.2rem;display:flex;align-items:flex-start;flex-direction:column}
+    .ficha>p{flex:1}
+    button{margin-top:1em;border:2px solid var(--tinta);border-radius:999px;font:inherit;font-weight:700;color:var(--tinta);background:none;min-height:44px;padding:.3em 1em;cursor:pointer}
+    button:hover:enabled{background:var(--tinta);color:white}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+    button:disabled{cursor:default;color:#574a48;border-color:#a09892}
+    footer{border-top:1px solid #736763;padding-top:.7rem;font-size:.94rem}
+    footer p{margin:.55em 0}
+    a{color:inherit;text-underline-offset:.12em}
+    [hidden]{display:none}
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Regresar"><a href="../index.html#personajes">← Guía de identidad</a></nav>
+  <header>
+    <h1>Figuras en movimiento</h1>
+    <p>Dos gestos propuestos para acompañar las secciones de la carta. Activa cada figura para ver cómo vuelve a su pose original.</p>
+  </header>
+  <div class="fichas">
+    <article>
+      <div class="papel"><img class="melos-sticker" id="gallina" data-gesto="saludo" src="figuras/gallina-con-vaso.png" width="984" height="1067" alt="Gallina dibujada en coral que sostiene un vaso con popote"></div>
+      <div class="ficha">
+        <h2>Saludo de la gallina</h2>
+        <p>Un balanceo breve desde las patas acompaña la entrada a Bebidas. Dura 420&nbsp;ms.</p>
+        <button type="button" aria-controls="gallina">Reproducir saludo</button>
+      </div>
+    </article>
+    <article>
+      <div class="papel"><img class="melos-sticker" id="banderilla" data-gesto="paso" src="figuras/vaca-con-banderilla.png" width="934" height="1308" alt="Vaca en pose de avance, sosteniendo una banderilla"></div>
+      <div class="ficha">
+        <h2>Paso de la vaca</h2>
+        <p>Un pequeño salto de cuatro píxeles acentúa la pose al descubrir Combos u Horario. Dura 520&nbsp;ms.</p>
+        <button type="button" aria-controls="banderilla">Reproducir paso</button>
+      </div>
+    </article>
+  </div>
+  <p id="preferencia" role="status" hidden>Tu preferencia de movimiento reducido mantiene las figuras en reposo.</p>
+  <noscript><p>La reproducción de los gestos requiere JavaScript. Las figuras se muestran en su pose de reposo.</p></noscript>
+  <footer>
+    <p>Figuras recuperadas de la carta de CDMX. La gallina con vaso y popote aparece en Bebidas y Snacks (páginas 1 y 4). La vaca sostiene una banderilla en Combos y Horario (páginas 5 y 7). Ambas también figuran en el cartel de inauguración. <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/edit">Ver la carta</a> · <a href="https://www.instagram.com/p/De2jh4Ckdin/">Ver el carrusel</a>.</p>
+    <p>Los PNG conservan el trazo de Canva. La gallina tiene una máscara de transparencia aplicada al fondo coral del JPEG. La vaca conserva el alfa original de la página 5. En una interfaz, usar <code>alt=""</code> cuando la imagen adorne una sección ya identificada por su título.</p>
+  </footer>
+</main>
+<script>
+  const preferencia = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const botones = Array.from(document.querySelectorAll('[aria-controls]'));
+  function ajustarPreferencia() {
+    document.querySelector('#preferencia').hidden = !preferencia.matches;
+    for (const boton of botones) {
+      const figura = document.getElementById(boton.getAttribute('aria-controls'));
+      figura.removeAttribute('data-activo');
+      boton.disabled = preferencia.matches;
+    }
+  }
+  for (const boton of botones) {
+    const figura = document.getElementById(boton.getAttribute('aria-controls'));
+    boton.addEventListener('click', () => {
+      if (!preferencia.matches) figura.setAttribute('data-activo', '');
+    });
+    for (const evento of ['animationend', 'animationcancel']) {
+      figura.addEventListener(evento, () => figura.removeAttribute('data-activo'));
+    }
+  }
+  preferencia.addEventListener('change', ajustarPreferencia);
+  ajustarPreferencia();
+</script>
+</body>
+</html>

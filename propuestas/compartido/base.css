@@ -1,0 +1,101 @@
+@font-face {
+  font-family: Outfit;
+  src: url("../assets/fuentes/Outfit.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Young Serif";
+  src: url("../assets/fuentes/young-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --display: "Young Serif", Georgia, serif;
+  --sans: Outfit, Arial, sans-serif;
+  --coral: #fb5e54;
+  --papel: #fffef8;
+  --tinta: #29231f;
+  --sol: #feca05;
+  --cielo: #a5e2f1;
+  --verde: #245342;
+  --regla-suave: #c9c2b4;
+}
+* { box-sizing: border-box }
+body { margin: 0; font: 400 1rem/1.45 var(--sans); color: var(--tinta); background: var(--papel) }
+img { max-width: 100% }
+button, input, select, textarea { font: inherit }
+button, a { -webkit-tap-highlight-color: transparent }
+button { cursor: pointer }
+a { color: inherit; text-underline-offset: .2em }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid #174e98; outline-offset: 3px; box-shadow: 0 0 0 3px #fffef8 }
+[data-location-status]:empty { display: none }
+[data-location-status] { max-width: 44ch; line-height: 1.4 }
+section[id] { scroll-margin-top: 1.25rem }
+
+/* Las tres direcciones comparten los mismos datos y componentes. */
+[data-menu], [data-visit], [data-contact] { min-width: 0 }
+.menu-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.25rem 0 1.7rem }
+.menu-tabs button { min-height: 44px; padding: .5rem 1rem; font: 600 .96rem var(--sans); border: 1.25px solid currentColor; border-radius: 3rem; background: transparent; color: inherit }
+.menu-tabs button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta) }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); align-items: stretch; gap: 1rem }
+.dish-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 130px; padding: 1.25rem; border: 1px solid var(--regla-suave); background: var(--papel); color: var(--tinta); border-radius: .65rem }
+.dish-card img, img.dish-photo { display: block; object-fit: contain; width: 100%; height: clamp(145px, 16vw, 190px); margin: .45rem auto 1rem }
+.dish-info { margin-top: auto; display: grid; gap: .45rem }
+.dish-info h3 { font: 400 clamp(1.35rem, 2.2vw, 1.8rem)/1.06 var(--display); letter-spacing: -.035em; margin: 0 }
+.dish-info p { font: 400 1rem/1.45 var(--sans); margin: 0 }
+.dish-price { font: 680 1rem/1.35 var(--sans); font-variant-numeric: tabular-nums }
+.dish-pick { justify-self: start; width: fit-content; display: inline-block; color: var(--tinta); background: #ffdc65; padding: .15rem .55rem; font-size: .82rem; border-radius: 1.25rem }
+.menu-note, .message-hint, .message-status { font: 400 .94rem/1.45 var(--sans) }
+.menu-note { max-width: 70ch }
+.visit-address { font: 600 1.2rem/1.32 var(--sans); font-style: normal; max-width: 31ch }
+.visit-hours { margin: 1rem 0; line-height: 1.55 }
+.visit-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650 }
+.message-form { display: grid; gap: 1rem; font: 400 1rem/1.4 var(--sans); width: 100%; max-width: 56rem }
+.message-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem }
+.message-field { display: grid; gap: .42rem; min-width: 0; font: 600 1rem/1.4 var(--sans) }
+.message-field select,.message-field textarea,.message-form textarea,.message-form select { color: var(--tinta); background: var(--papel); border: 1px solid #857d6f; border-radius: .35rem; padding: .7rem; width: 100%; min-height: 44px; font: 430 1rem/1.4 var(--sans) }
+.message-form textarea { resize: vertical; min-height: 6.75rem }
+.message-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem }
+.message-actions a,.message-actions button { display: inline-flex; justify-content: center; align-items: center; padding: .65rem 1.05rem; min-height: 44px; border-radius: 2rem; font: 600 1rem var(--sans); border: 1.25px solid var(--tinta); text-decoration: none; color: var(--tinta); background: var(--papel) }
+.message-actions a:first-child,.message-actions a[href*="wa.me"] { background: var(--verde); color: var(--papel); border-color: var(--verde) }
+.message-actions [aria-disabled="true"] { opacity: .6; cursor: default }
+.message-status:empty { margin: 0 }
+@keyframes meloSaludo { 0%,100%{transform:rotate(0)} 32%{transform:rotate(-5deg)} 68%{transform:rotate(2deg)} }
+@keyframes meloPaso { 0%,100%{transform:translateY(0) rotate(0)} 38%{transform:translateY(-4px) rotate(3deg)} 72%{transform:translateY(0) rotate(-1deg)} }
+@media (prefers-reduced-motion:no-preference) {
+  .melo-saludo { animation: meloSaludo 420ms cubic-bezier(.36,0,.22,1) 1; transform-origin: 50% 90% }
+  .melo-paso { animation: meloPaso 520ms cubic-bezier(.36,0,.22,1) 1; transform-origin: 50% 90% }
+}
+@media (max-width:600px) {
+  .message-fields { grid-template-columns: 1fr }
+  .menu-tabs button { padding-inline: .75rem }
+}
+.melos-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.visit-times { display: grid; grid-template-columns: auto auto; gap: .2rem 2rem; justify-content: start }
+.visit-times dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums }
+
+/* La nota manuscrita de las campañas se convierte en un recado que sí se puede editar. */
+.message-form { max-width: 67rem; grid-template-columns: minmax(0, .85fr) minmax(0, 1.45fr); align-items: start; column-gap: clamp(20px, 4vw, 65px); row-gap: .7rem }
+.message-form .message-fields { grid-column: 1; grid-row: 1; grid-template-columns: 1fr; padding-top: .45rem }
+.message-postcard {
+  position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / span 3;
+  padding: clamp(16px, 2.6vw, 32px); color: var(--tinta); background: #fffaf0;
+  border: 1px solid var(--tinta); box-shadow: 4px 4px 0 var(--coral);
+}
+.message-postcard::after {
+  content: ""; position: absolute; pointer-events: none;
+  top: 14px; right: 14px; width: 52px; height: 60px; transform: rotate(6deg);
+  background: var(--cielo) url("../assets/figuras/gallina-con-vaso.png") center / auto 85% no-repeat;
+  border: 2px dashed var(--verde);
+}
+.message-recipient { padding: 0 64px .7rem 0; margin: 0 0 .9rem; border-bottom: 1px solid #b9ad99; color: var(--verde); font: 400 clamp(1.35rem, 2.5vw, 2.2rem)/1.15 var(--display); letter-spacing: -.035em }
+.message-form .message-postcard textarea { min-height: 8.25rem; line-height: 1.55; background: #fffdf6 }
+.message-hint,.message-actions,.message-status { grid-column: 1; margin-block: 0 }
+.message-actions button:disabled { opacity: .65; cursor: default }
+@media (max-width: 740px) {
+  .message-form { grid-template-columns: 1fr; row-gap: 1rem }
+  .message-form .message-fields,.message-postcard { grid-column: 1; grid-row: auto }
+  .message-postcard { margin-right: 4px }
+}

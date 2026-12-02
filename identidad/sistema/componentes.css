@@ -1,0 +1,53 @@
+/* Muestrario de carta. Las clases me-* se pueden reutilizar con tokens.css. */
+.me-spec {margin:0;background:var(--papel);color:var(--tinta);font:var(--tipo-cuerpo)/1.5 var(--sans);}
+.me-spec *, .me-spec *::before, .me-spec *::after {box-sizing:border-box;}
+.me-spec [hidden] {display:none !important;}
+.me-spec h1,.me-spec h2,.me-spec h3,.me-spec p,.me-spec figure {margin:0;}
+.me-spec h1,.me-spec h2 {font:normal 1em/1.08 var(--display);}
+.me-spec h1 {font-size:clamp(2.4rem,6vw,5.25rem);letter-spacing:-.055em;max-width:16ch;}
+.me-spec a {color:var(--verde);font-weight:800;text-decoration-thickness:.1em;text-underline-offset:.22em;}
+.me-spec a:hover {text-decoration-thickness:.18em;}
+.me-spec :focus-visible,.me-switch input:focus-visible + span {outline:var(--foco);outline-offset:4px;}
+.me-top {border-bottom:1px solid var(--tinta);}
+.me-top > div,.me-wrap {width:min(100% - 2rem,70rem);margin-inline:auto;}
+.me-top > div {display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:3.8rem;font-size:.88rem;}
+.me-top a {display:inline-grid;min-height:var(--objetivo-tactil);align-items:center;}
+.me-wrap {padding:clamp(2rem,6vw,5rem) 0;}
+.me-spec .me-intro {max-width:66ch;margin:1rem 0 2rem;}
+.me-layout {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);align-items:start;gap:clamp(1.5rem,4vw,4.5rem);}
+.me-preview {overflow:hidden;border:1.5px solid var(--tinta);border-radius:var(--radio-panel);}
+.me-preview > div:not(.me-bar),.me-preview > section {padding:clamp(1rem,3vw,2.3rem);}
+.me-bar {display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding:1rem clamp(1rem,3vw,2.3rem);background:var(--coral);border-bottom:1.5px solid var(--tinta);}
+.me-bar label,.me-switch legend {font-weight:800;}
+.me-bar select {min-height:var(--objetivo-tactil);font:inherit;font-weight:800;color:var(--tinta);background:var(--papel);border:1.5px solid;border-radius:.5rem;padding:.35rem .5rem;}
+.me-bar select:hover {background:var(--sol);}
+.me-switch {display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;padding:0;margin:0;border:0;min-width:0;}
+.me-switch legend {margin-bottom:.5rem;padding:0;}
+.me-switch label {display:inline-block;position:relative;cursor:pointer;}
+.me-switch input,.me-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.me-switch label span {display:grid;align-items:center;min-height:var(--objetivo-tactil);padding:.4rem 1rem;border-radius:var(--radio-etiqueta);border:1px solid var(--tinta);font-weight:800;}
+.me-switch input:checked + span {background:var(--color-accion);color:var(--color-sobre-accion);}
+.me-switch input:checked + span {text-decoration:underline;text-underline-offset:.19em;}
+.me-switch label:hover span {box-shadow:inset 0 0 0 2px currentColor;}
+.me-spec h2 {font-size:var(--tipo-seccion);letter-spacing:-.04em;}
+.me-heading {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;border-bottom:2px solid var(--tinta);padding:1.75rem 0 .6rem;}
+.me-heading > span {font-size:.85rem;}
+.me-size {margin:1rem 0;}
+.me-spec .me-combo {padding:.75rem 1rem;background:var(--cielo);border-radius:.5rem;}
+.me-dishes {padding:0;margin:0;list-style:none;}
+.me-dish {padding:1.2rem 0;border-bottom:1px solid var(--tinta);}
+.me-dish:last-child {border-bottom:0;padding-bottom:0;}
+.me-dish > div {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;column-gap:.5rem;}
+.me-spec .me-dish h3 {font:800 var(--tipo-producto)/1.2 var(--sans);text-transform:uppercase;}
+.me-price {font-weight:800;font-variant-numeric:tabular-nums;}
+.me-spec .me-dish p {max-width:52ch;margin-top:.3rem;}
+.me-pick {display:inline-flex;align-items:center;gap:.4rem;background:var(--color-recomendacion);font-size:.875rem;font-weight:800;padding:.18rem .65rem;border-radius:1rem;margin-top:.6rem;}
+.me-source {padding:clamp(.75rem,2vw,1.25rem);border:1px solid var(--tinta);border-radius:var(--radio-panel);}
+.me-source img {width:100%;height:auto;display:block;}
+.me-source figcaption {font-size:.9rem;margin-top:.8rem;}
+.me-source p {margin-top:.4rem;}
+#toluca h2 {margin-bottom:1rem;}
+#toluca a {display:inline-block;margin:.8rem 0;}
+@media (max-width:45rem) {.me-layout {grid-template-columns:1fr;} .me-source {width:min(100%,25rem);} }
+@media (max-width:24rem) {.me-top > div {font-size:.76rem;gap:.4rem;} .me-switch label span {padding-inline:.75rem;}}
+@media print {.me-top,.me-switch,.me-bar {display:none;} .me-wrap {width:100%;padding:0;} .me-dish {break-inside:avoid;} }
