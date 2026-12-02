@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10291f">
+  <meta name="description" content="Las Meloburgers en primer plano. Elige Toluca o CDMX para consultar la carta de Melo’s, planear tu visita o escribirnos.">
+  <title>La sesión · Melo’s Vegan Snacks &amp; Burgers</title>
+  <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="../compartido/mensajes.js"></script>
+  <script defer src="../compartido/app.js"></script>
+</head>
+<body>
+  <a class="s-skip" href="#elegir">Ir a la sucursal</a>
+  <header class="s-header">
+    <div class="s-bound s-mast">
+      <a class="s-logo" href="#inicio" aria-label="Melo’s, inicio"><img src="../assets/marca-blanca.png" alt="Melo’s" width="559" height="152"></a>
+      <span class="s-descriptor">Vegan snacks<br>&amp; burgers</span>
+      <nav aria-label="Navegación principal">
+        <a class="s-branch-link" href="#menu">Carta</a>
+        <a class="s-branch-link" href="#visita">Visita</a>
+        <a class="s-branch-link" href="#contacto">Contacto</a>
+        <a href="https://www.instagram.com/melos.vegan/" class="s-social">Instagram <span class="s-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="s-spotlight" aria-labelledby="s-titulo">
+      <div class="s-hero-inner">
+        <div class="s-copy">
+          <p class="s-kicker">Meloburger</p>
+          <h1 id="s-titulo">La<br>Clásica<span>.</span></h1>
+          <p class="s-ingredients">Carne vegetal, queso y cebolla caramelizada.</p>
+        </div>
+        <div class="s-photo">
+          <img class="s-burger" src="../assets/producto/clasica.webp" width="850" height="709" fetchpriority="high" alt="Una mano sostiene la Meloburger Clásica con queso y vegetales.">
+        </div>
+      </div>
+    </section>
+
+    <div id="elegir" class="s-lobby">
+      <div class="s-bound s-choice" data-city-gate>
+        <div class="s-question">
+          <p class="s-kicker">Encuentra tu Melo’s</p>
+          <h2>Elige tu sucursal.</h2>
+          <button class="s-locate" type="button" data-locate><span aria-hidden="true" class="s-aim"></span> Usar mi ubicación</button>
+          <p data-location-status role="status"></p>
+        </div>
+        <div class="s-cities" role="group" aria-label="Elige una ciudad">
+          <button type="button" data-choose-city="toluca"><span><b>Toluca</b><small>Col. Morelos</small></span><span class="s-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" data-choose-city="cdmx"><span><b>CDMX</b><small>Roma Norte</small></span><span class="s-arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <noscript><p class="s-bound s-nojs">Consulta el <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">menú de CDMX</a> o escribe a <a href="https://www.instagram.com/melos.vegan/">Melo’s en Instagram</a>.</p></noscript>
+
+      <div data-branch-content hidden>
+        <div class="s-bound s-welcome">
+          <div><p class="s-kicker">Tu sucursal</p><h2 data-branch-title tabindex="-1">Melo’s <span data-city-name></span>.</h2></div>
+          <div class="s-local-actions"><a class="s-primary" href="#menu">Ver la carta <span class="s-arrow" aria-hidden="true">↓</span></a><button type="button" data-change-city>Cambiar de ciudad</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-branch-content hidden>
+      <section id="menu" class="s-section s-menu"><div class="s-bound"><h2>La carta.</h2><div data-menu></div></div></section>
+      <section id="visita" class="s-section s-visit"><div class="s-bound s-visit-inner">
+        <div><p class="s-kicker">Melo’s · <span data-city-name></span></p><h2>Ven a vernos.</h2><img class="s-cow melo-paso" src="../assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="" loading="lazy"></div>
+        <div data-visit></div>
+      </div></section>
+      <section id="contacto" class="s-section s-contact"><div class="s-bound"><h2>Escríbenos.</h2><div data-contact></div></div></section>
+    </div>
+  </main>
+
+  <footer><div class="s-bound s-footer"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"><a href="../comparar.html">Comparar propuestas <span class="s-arrow" aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

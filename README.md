@@ -1,9 +1,11 @@
 # Melo’s · propuestas para el sitio web
 
-[Presentación del proyecto](https://cripterhack.github.io/Melo-s/) con tres propuestas navegables para las sucursales de Toluca y CDMX. Las tres comparten selector de ciudad, información por sede y un generador de mensajes para WhatsApp e Instagram.
+[Presentación del proyecto](https://cripterhack.github.io/Melo-s/) con cinco propuestas navegables para las sucursales de Toluca y CDMX. Las cinco comparten selector de ciudad, información por sede y un generador de mensajes para WhatsApp e Instagram.
 
 | Recorrido | Enlace |
 | --- | --- |
+| El picnic | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/picnic/) |
+| La sesión | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/sesion/) |
 | El cartel | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/) |
 | El mostrador | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/mostrador/) |
 | De barrio | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/barrio/) |

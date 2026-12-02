@@ -19,7 +19,7 @@
 .descriptor{padding-left:16px;border-left:1px solid #839a83;font:680 .7rem/1.04 var(--sans);letter-spacing:.11em;text-transform:uppercase}
 .social-link{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:var(--crema);font-size:.94rem;text-decoration:none;min-height:44px}.social-link span{color:var(--mostaza)}
 .branch-nav{display:none;align-items:center;gap:20px;margin-left:auto}
-.branch-nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.branch-nav a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 body:has([data-branch-content]:not([hidden])) .branch-nav{display:flex}
 body:has([data-branch-content]:not([hidden])) .social-link{margin-left:20px}
 .gate,.branch-intro{
@@ -112,4 +112,8 @@ body:has([data-branch-content]:not([hidden])) .social-link{margin-left:20px}
 .mostrador .dish-pick{border-radius:0}
 @media(max-width:730px){.mostrador .menu-grid{grid-template-columns:1fr}}
 .receipt h1,.branch-intro h1{letter-spacing:-.055em;word-spacing:.04em}
-@media(max-width:640px){.counter-art .burger{width:64%;top:21%;right:-1%}}
+@media(max-width:640px){
+  .counter-art{aspect-ratio:1.45}
+  .counter-art .burger{width:66%;top:32%;right:-1%}
+}
+@media(max-width:360px){.descriptor{display:none}}

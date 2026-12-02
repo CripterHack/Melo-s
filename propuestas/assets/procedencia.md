@@ -5,3 +5,5 @@
 **Productos y adornos.** Las fotografías recortadas, la gallina con vaso, la vaca con banderilla, la carita, la hamburguesa corazón y el sello celeste proceden de las ocho páginas de la carta de CDMX. Los PNG de animales conservan transparencia y reborde blanco. [Menú de Melo’s en Canva](https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/edit)
 
 **Fuentes.** Outfit y Young Serif se sirven localmente. Sus licencias se incluyen en la carpeta `fuentes`. [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) · [Young Serif](https://github.com/google/fonts/tree/main/ofl/youngserif)
+
+**Escenografía de las dos propuestas nuevas.** Los fondos de [El picnic](../picnic/escena.webp) y [La sesión](../sesion/escena.webp) se generaron con Higgsfield para las composiciones de esta presentación. El primero representa una mesa con mantel a cuadros; el segundo, un set de estudio con telón verde. Son ambientaciones de campaña. Los recortes de comida y personajes que se superponen proceden de la carta de Melo’s. Las escenas se sirven como imágenes WebP locales.

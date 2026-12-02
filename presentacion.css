@@ -40,7 +40,10 @@ h2 { font-size: clamp(2.4rem,4vw,4.6rem) }
 .vista img { display: block; width: 100%; height: auto }
 .nombre { margin: 16px 0 9px; gap: .6rem }
 .nombre h3 { font-size: clamp(1.6rem,2.6vw,2.75rem) }
-.flecha { display: grid; place-items: center; width: 33px; height: 33px; flex: none; color: var(--tinta); border: 1px solid; border-radius: 50%; font: 600 1.12rem/1 Arial,sans-serif }
+.flecha { display: grid; place-items: center; width: 33px; height: 33px; flex: none; color: var(--tinta); border: 1px solid; border-radius: 50%; position: relative; font-size: 0 }
+.flecha::before, .flecha::after { content: ""; position: absolute }
+.flecha::before { width: 10px; height: 10px; border-top: 2px solid; border-right: 2px solid; top: 9px; right: 9px }
+.flecha::after { width: 15px; height: 2px; background: currentColor; transform: rotate(-45deg) }
 .concepto:hover .flecha,.concepto:focus-visible .flecha { color: var(--papel); background: var(--bosque) }
 .concepto p { max-width: 41ch; line-height: 1.48 }
 .franja { background: var(--bosque); color: var(--papel) }
@@ -97,3 +100,9 @@ footer { border-top: 1px solid var(--tinta) }
   .plato figcaption { padding-block: 6px }
 }
 @media(max-width:350px){nav{gap:8px}.logo{width:60px}nav a{font-size:.81rem}}
+
+@media (min-width: 761px) {
+  .galeria { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: clamp(30px, 4vw, 56px) }
+  .galeria > * { grid-column: span 2 }
+  .galeria > :nth-child(-n+2) { grid-column: span 3 }
+}

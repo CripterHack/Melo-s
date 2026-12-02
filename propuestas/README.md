@@ -1,6 +1,6 @@
 # Melo’s · propuestas de landing page
 
-Abre `comparar.html` para recorrer las tres direcciones. La portada principal está en `index.html` (El cartel). Las otras dos se encuentran en `mostrador/index.html` y `barrio/index.html`. Las páginas, los datos del menú, las fuentes y las imágenes se sirven como archivos estáticos.
+Abre `comparar.html` para recorrer las cinco direcciones. La portada principal está en `index.html` (El cartel). Las demás se encuentran en `mostrador/`, `barrio/`, `picnic/` y `sesion/`. Las páginas, los datos del menú, las fuentes y las imágenes se sirven como archivos estáticos.
 
 ## GitHub Pages
 
@@ -16,7 +16,7 @@ Para revisar localmente con las mismas rutas, desde esta carpeta ejecuta `python
 - `compartido/mensajes.js` genera un recado con sede, intención y platillo opcional. En entregas se abre el WhatsApp publicado por Melo’s con el texto precargado. Para carta y horarios la persona puede copiar el texto y abrir el perfil de Instagram. El envío ocurre en el canal elegido.
 - La carta de CDMX procede del diseño de Canva consultado el 2 de diciembre de 2026. Los platos de Toluca proceden de publicaciones y del reportaje de esa sede. Los precios y horarios actuales de Toluca siguen por confirmar. El número de entregas aparece en la bio general del proyecto; la cobertura se pregunta en el propio recado.
 
-Las tres variantes comparten estos dos scripts y los estilos de los controles. Cada directorio conserva su propia composición y hoja de estilo. El comparador es una página de revisión para el equipo.
+Las cinco variantes comparten estos dos scripts y los estilos de los controles. Cada directorio conserva su propia composición y hoja de estilo. El comparador es una página de revisión para el equipo.
 
 ## Material visual
 

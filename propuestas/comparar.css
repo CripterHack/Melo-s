@@ -15,9 +15,16 @@ article { display: grid; align-content: start; gap: 14px; border-top: 2px solid 
 .vista img { width: 100%; display: block; height: auto }
 article p { max-width: 43ch; font-size: 1.06rem }
 .abrir { min-height: 44px; display: flex; width: fit-content; align-items: center; gap: .7em; font-weight: 680; text-underline-offset: 4px }
-.abrir span { font-size: 1.25em }
+.abrir span { display: inline-block; position: relative; width: .75rem; height: .75rem; border-top: 2px solid; border-right: 2px solid; font-size: 0 }
+.abrir span::after { content: ""; position: absolute; top: 3px; right: -1px; width: 14px; height: 2px; background: currentColor; transform: rotate(-45deg) }
 @media(max-width:740px){
   header { min-height: 66px }header img { width: 88px }
   .intro,.conceptos { grid-template-columns: 1fr }.intro { gap: 20px }
   .conceptos { gap: 34px }article { gap: 10px }
+}
+
+@media (min-width: 741px) {
+  .conceptos { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: clamp(30px, 4vw, 56px) }
+  .conceptos > * { grid-column: span 2 }
+  .conceptos > :nth-child(-n+2) { grid-column: span 3 }
 }
