@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fb5e54">
+  <meta name="description" content="Explora la marquesina de Melo’s. Elige Toluca o CDMX para ver la carta de tu sucursal y planear tu visita.">
+  <title>La marquesina · Melo’s Vegan Snacks &amp; Burgers</title>
+  <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="./estilo.css">
+  <link rel="stylesheet" href="../compartido/movimiento.css">
+  <script defer src="../compartido/mensajes.js"></script>
+  <script defer src="../compartido/app.js"></script>
+  <script defer src="../compartido/movimiento.js"></script>
+</head>
+<body class="marquesina">
+  <a class="salto" href="#inicio">Ir al contenido</a>
+  <header class="mastil"><div class="ancho cabecera">
+    <a class="marca" href="#inicio" aria-label="Melo’s, inicio"><img src="../assets/marca.png" alt="Melo’s" width="559" height="152"></a>
+    <span class="descriptor">Vegan snacks<br>&amp; burgers</span>
+    <nav aria-label="Navegación principal">
+      <a class="de-sede" href="#menu">Carta</a><a class="de-sede" href="#visita">Visita</a><a class="de-sede" href="#contacto">Contacto</a>
+      <a class="instagram" href="https://www.instagram.com/melos.vegan/">Instagram <span class="salida" aria-hidden="true"></span></a>
+    </nav>
+  </div></header>
+
+  <main id="inicio" tabindex="-1">
+    <section class="boleteria" aria-label="Sucursal Melo’s">
+      <div class="ancho seleccion" data-city-gate>
+        <h1>¿Dónde te esperamos?</h1>
+        <div class="ciudades" role="group" aria-label="Elige tu sucursal">
+          <button type="button" data-choose-city="toluca">Toluca <span class="salida" aria-hidden="true"></span></button>
+          <button type="button" data-choose-city="cdmx">CDMX <span class="salida" aria-hidden="true"></span></button>
+        </div>
+        <button class="localizar" type="button" data-locate><span class="mira" aria-hidden="true"></span>Usar mi ubicación</button>
+        <p class="estado" role="status" data-location-status></p>
+      </div>
+      <div class="ancho seleccion" data-branch-content hidden>
+        <h1 data-branch-title tabindex="-1">Melo’s <span data-city-name></span></h1>
+        <a class="ver-carta" href="#menu">Ver la carta <span aria-hidden="true">↓</span></a>
+        <button class="localizar" type="button" data-change-city>Cambiar de ciudad</button>
+      </div>
+      <noscript><p class="ancho">Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o pregunta por Toluca en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></noscript>
+    </section>
+
+    <section class="cartelera" aria-label="Productos destacados de la carta de CDMX">
+      <div class="ancho marco">
+        <div class="luces" aria-hidden="true"></div>
+        <div class="panel">
+          <article class="lamina big">
+            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Big<br>Melo<span>.</span></h2><p class="sabor">Doble carne vegetal, doble queso y cebolla caramelizada.</p></div>
+            <div class="fotografia"><img src="../assets/producto/big-melo.webp" width="850" height="492" alt="La Big Melo con doble queso, presentada en una mano" fetchpriority="high"></div>
+          </article>
+          <article class="lamina melocoton">
+            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Melo<wbr>cotón<span>.</span></h2><p class="sabor">Poio frito con salsa de melocotón y un toque picante.</p></div>
+            <div class="fotografia"><img src="../assets/producto/melocoton.webp" width="850" height="823" alt="Meloburger Melocotón con poio frito y lechuga"></div>
+          </article>
+          <article class="lamina helado">
+            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Helado<span>.</span></h2><p class="sabor">Un cono sencillo o doble para cerrar la comida.</p></div>
+            <div class="fotografia"><img src="../assets/producto/helado.webp" width="850" height="701" alt="Cono de helado de la carta de Melo’s"></div>
+          </article>
+          <div class="sello" data-melo-motion><img src="../assets/menu/sello-animales.webp" alt="Vegan for the animals"></div>
+          <div class="vaca" data-melo-motion><img src="../assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308"></div>
+        </div>
+        <fieldset class="franja">
+          <legend class="melos-sr-only">Elige el producto de la marquesina</legend>
+          <label><input type="radio" name="producto" value="big" checked><span>Big Melo</span></label>
+          <label><input type="radio" name="producto" value="melocoton"><span>Melocotón</span></label>
+          <label><input type="radio" name="producto" value="helado"><span>Helado</span></label>
+        </fieldset>
+        <div class="luces" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div data-branch-content hidden>
+      <section class="modulo" id="menu"><div class="ancho"><div class="titulo-seccion"><h2>La carta de <span data-city-name></span>.</h2></div><div data-menu></div></div></section>
+      <section class="modulo visita" id="visita"><div class="ancho"><div class="titulo-seccion"><h2>Ven a vernos.</h2><div class="personaje" data-melo-motion><img src="../assets/figuras/gallina-con-vaso.png" alt="" width="984" height="1067"></div></div><div data-visit></div></div></section>
+      <section class="modulo" id="contacto"><div class="ancho"><div class="titulo-seccion"><h2>Tu recadito.</h2></div><div data-contact></div></div></section>
+    </div>
+  </main>
+  <footer><div class="ancho pie"><div class="firma-pie"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"><span class="gallina-pie" data-melo-motion><img src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt=""></span></div><a href="../comparar.html">Comparar propuestas <span class="salida" aria-hidden="true"></span></a></div></footer>
+</body>
+</html>

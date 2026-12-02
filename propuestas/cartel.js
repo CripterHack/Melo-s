@@ -1,0 +1,57 @@
+(() => {
+  "use strict";
+
+  const selections = {
+    cdmx: [
+      ["Big Melo", "./assets/producto/big-melo.webp"],
+      ["Meloparty", "./assets/producto/meloparty.webp"],
+      ["Galleta", "./assets/producto/galleta.webp"]
+    ],
+    toluca: [
+      ["Meloburger clásica", "./compartido/toluca/clasica.webp"],
+      ["Papas Melo’s", "./compartido/toluca/papas.webp"],
+      ["Meloparty", "./compartido/toluca/meloparty.webp"]
+    ]
+  };
+
+  const choices = document.querySelector("[data-antojos]");
+  const image = document.querySelector("[data-foto-antojo]");
+  const caption = document.querySelector("[data-nombre-antojo]");
+  const prepareLink = document.querySelector("[data-preparar]");
+
+  function showChoice(radio) {
+    image.src = radio.dataset.photo;
+    caption.textContent = radio.value;
+  }
+
+  function loadCity(city) {
+    if (!selections[city]) return;
+    const labels = selections[city].map(([name, photo], index) => {
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "antojo";
+      radio.value = name;
+      radio.dataset.photo = photo;
+      radio.checked = index === 0;
+      if (radio.checked) showChoice(radio);
+      const label = document.createElement("label");
+      label.append(radio, name);
+      return label;
+    });
+    choices.replaceChildren(...labels);
+  }
+
+  choices.addEventListener("change", event => showChoice(event.target));
+  document.addEventListener("melos:ciudad", event => loadCity(event.detail.city));
+  prepareLink.addEventListener("click", () => {
+    const choice = choices.querySelector("input:checked");
+    const form = document.querySelector("[data-contact] form");
+    if (!choice || !form) return;
+    form.dispatchEvent(new CustomEvent("melos:consulta", {
+      detail: { intent: "entrega", dish: choice.value }
+    }));
+    requestAnimationFrame(() => form.querySelector("textarea").focus({preventScroll: true}));
+  });
+
+  loadCity(document.documentElement.dataset.city);
+})();

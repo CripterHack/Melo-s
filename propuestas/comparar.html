@@ -4,46 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fffef8">
-  <title>Cinco propuestas web para Melo’s</title>
+  <title>Propuestas de diseño web para Melo’s</title>
   <link rel="stylesheet" href="./compartido/base.css">
   <link rel="stylesheet" href="./comparar.css">
 </head>
 <body>
   <header><img src="./assets/marca.png" alt="Melo’s"><a href="../index.html">Volver a la presentación</a></header>
   <main>
-    <div class="intro"><h1>Cinco maneras de<br>llegar a Melo’s.</h1>
-    <p>Elige una portada y prueba el recorrido hasta la sucursal, la carta y el mensaje. Tu elección de ciudad se conserva al cambiar de propuesta.</p></div>
-    <div class="conceptos">
-      <article>
-        <a class="vista" href="./picnic/index.html" aria-label="Abrir la propuesta El picnic"><img src="./vistas/picnic.webp" alt="" width="900" height="556"></a>
-        <h2>El picnic</h2>
-        <p>Una mesa de picnic vista desde arriba, con mantel a cuadros y una invitación para elegir sucursal.</p>
-        <a class="abrir" href="./picnic/index.html">Elegir mesa <span aria-hidden="true">↗</span></a>
-      </article>
-      <article>
-        <a class="vista" href="./sesion/index.html" aria-label="Abrir la propuesta La sesión"><img src="./vistas/sesion.webp" alt="" width="900" height="556"></a>
-        <h2>La sesión</h2>
-        <p>Una Meloburger bajo un foco cálido y un telón verde. La foto de la carta se convierte en protagonista de una sesión de estudio.</p>
-        <a class="abrir" href="./sesion/index.html">Entrar a la sesión <span aria-hidden="true">↗</span></a>
-      </article>
-      <article>
-        <a class="vista" href="./index.html" aria-label="Abrir la propuesta El cartel"><img src="./vistas/cartel.webp" alt="Portada coral con la Meloburger sostenida en una mano" width="900" height="556"></a>
-        <h2>El cartel</h2>
-        <p>La burger ocupa la portada. El coral, los recortes y los stickers llevan el lenguaje de Instagram al primer clic.</p>
-        <a class="abrir" href="./index.html">Entrar al cartel <span aria-hidden="true">↗</span></a>
-      </article>
-      <article>
-        <a class="vista" href="./mostrador/index.html" aria-label="Abrir la propuesta El mostrador"><img src="./vistas/mostrador.webp" alt="Un ticket de papel para elegir ciudad frente al mostrador con azulejos" width="900" height="556"></a>
-        <h2>El mostrador</h2>
-        <p>Una comanda de papel recibe a quien llega. La retícula y las filas de la carta dan prioridad a elegir qué se antoja.</p>
-        <a class="abrir" href="./mostrador/index.html">Pasar al mostrador <span aria-hidden="true">↗</span></a>
-      </article>
-      <article>
-        <a class="vista" href="./barrio/index.html" aria-label="Abrir la propuesta De barrio"><img src="./vistas/barrio.webp" alt="Una postal fotográfica acompaña la elección entre Toluca y Roma Norte" width="900" height="556"></a>
-        <h2>De barrio</h2>
-        <p>Un brindis en Toluca o un mural en la Roma. Las fotos del local y de su gente sitúan a cada sucursal en su propio barrio.</p>
-        <a class="abrir" href="./barrio/index.html">Conocer el barrio <span aria-hidden="true">↗</span></a>
-      </article>
-    </div>
+    <div class="intro"><h1>El cartel<br>y sus variantes.</h1>
+    <p>Explora la dirección coral de Melo’s y las otras propuestas. La ciudad que elijas se conserva al cambiar de versión.</p></div>
+    <section class="comparacion" aria-label="La familia de El cartel">
+      <div class="galeria">
+        <a class="concepto" href="./index.html">
+          <div class="vista"><img src="./vistas/cartel.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h2>El cartel</h2><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>La Meloburger en primer plano. Elige sucursal, arma tu antojo y llévalo al recadito para Melo’s.</p>
+        </a>
+        <a class="concepto" href="./pliegos/index.html">
+          <div class="vista"><img src="./vistas/pliegos.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h2>El pliego</h2><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Un cartel abierto a doble página: el titular y la foto se encuentran en el pliegue central.</p>
+        </a>
+        <a class="concepto" href="./calcas/index.html">
+          <div class="vista"><img src="./vistas/calcas.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h2>Las calcas</h2><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>La vaca y la gallina comparten una plancha de calcomanías con los recortes de la carta.</p>
+        </a>
+        <a class="concepto" href="./marquesina/index.html">
+          <div class="vista"><img src="./vistas/marquesina.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h2>La marquesina</h2><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Una cartelera coral que tú controlas. Cambia el producto destacado y explora la carta de tu sede.</p>
+        </a>
+      </div>
+    </section>
+    <section class="comparacion archivo" aria-labelledby="otras-direcciones">
+      <h2 id="otras-direcciones">Otras direcciones</h2>
+      <div class="galeria">
+        <a class="concepto" href="./mostrador/index.html">
+          <div class="vista"><img src="./vistas/mostrador.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>El mostrador</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Elige tu sucursal en una comanda de papel sobre el mostrador de azulejos.</p>
+        </a>
+        <a class="concepto" href="./barrio/index.html">
+          <div class="vista"><img src="./vistas/barrio.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>De barrio</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Una postal fotográfica para cada sede: el comedor de Toluca o el mural de la Roma.</p>
+        </a>
+        <a class="concepto" href="./picnic/index.html">
+          <div class="vista"><img src="./vistas/picnic.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>El picnic</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Una mesa vista desde arriba, un mantel a cuadros y una invitación a comer juntos.</p>
+        </a>
+        <a class="concepto" href="./sesion/index.html">
+          <div class="vista"><img src="./vistas/sesion.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>La sesión</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>La Meloburger Clásica bajo un foco cálido, delante de un telón verde.</p>
+        </a>
+      </div>
+    </section>
   </main>
 </body></html>

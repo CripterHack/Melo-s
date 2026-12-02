@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf0">
-  <meta name="description" content="Cinco propuestas para el sitio de Melo’s. Explora sus cartas por sucursal, el recadito para entregas y una posible tienda de artículos de la marca.">
+  <meta name="description" content="El cartel de Melo’s y sus tres variantes en coral. Explora las propuestas, la carta por sucursal y los recaditos para el restaurante.">
   <title>El sitio de Melo’s · Presentación de propuestas</title>
   <link rel="stylesheet" href="propuestas/compartido/base.css">
+  <link rel="stylesheet" href="propuestas/compartido/movimiento.css">
   <link rel="stylesheet" href="presentacion.css">
+  <script defer src="propuestas/compartido/movimiento.js"></script>
 </head>
 <body>
   <a class="saltar" href="#propuestas">Saltar a las propuestas</a>
@@ -25,14 +27,14 @@
         <div class="titular">
           <p class="ubicaciones">Toluca <span aria-hidden="true">✳</span> Ciudad de México</p>
           <h1 id="titulo">El sitio de <br><em>Melo’s.</em></h1>
-          <p class="bajada">Cinco propuestas navegables para elegir cómo recibir a la gente, abrirle la carta de su sucursal y acercarla al mostrador.</p>
-          <a class="boton" href="#propuestas">Explorar las propuestas <span aria-hidden="true">↓</span></a>
+          <p class="bajada">El cartel lleva el coral de la carta a la web. Pruébalo, elige tu sucursal y compáralo con tres nuevas formas de presentar los mismos antojos.</p>
+          <div class="acciones"><a class="boton" href="propuestas/index.html">Entrar a El cartel</a><a href="#propuestas">Comparar las variantes</a></div>
         </div>
         <figure class="plato">
           <div class="cancha">
             <div class="circulo" aria-hidden="true"></div>
             <img class="burger" src="propuestas/assets/producto/big-melo.webp" width="850" height="492" alt="Big Melo sostenida en una mano" fetchpriority="high">
-            <img class="vaca melo-paso" src="propuestas/assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="">
+            <img class="vaca" data-melo-motion src="propuestas/assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="">
           </div>
           <figcaption>Big Melo <span>Carta de CDMX</span></figcaption>
         </figure>
@@ -40,39 +42,59 @@
     </section>
 
     <section class="ancho seccion" id="propuestas" aria-labelledby="titulo-propuestas">
-      <div class="encabezado"><h2 id="titulo-propuestas">Las propuestas</h2><p>Abre cada versión para probarla en tu teléfono o computadora.</p></div>
+      <div class="encabezado"><h2 id="titulo-propuestas">El cartel y sus variantes</h2><p>Cuatro formas de recorrer Melo’s con el coral de la carta, sus personajes y sus fotografías.</p></div>
       <div class="galeria">
-        <a class="concepto" href="propuestas/picnic/">
+        <a class="concepto" href="propuestas/index.html">
+          <div class="vista"><img src="propuestas/vistas/cartel.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>El cartel</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>La Meloburger en primer plano. Elige sucursal, arma tu antojo y llévalo al recadito para Melo’s.</p>
+        </a>
+        <a class="concepto" href="propuestas/pliegos/index.html">
+          <div class="vista"><img src="propuestas/vistas/pliegos.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>El pliego</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Un cartel abierto a doble página: el titular y la foto se encuentran en el pliegue central.</p>
+        </a>
+        <a class="concepto" href="propuestas/calcas/index.html">
+          <div class="vista"><img src="propuestas/vistas/calcas.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>Las calcas</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>La vaca y la gallina comparten una plancha de calcomanías con los recortes de la carta.</p>
+        </a>
+        <a class="concepto" href="propuestas/marquesina/index.html">
+          <div class="vista"><img src="propuestas/vistas/marquesina.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>La marquesina</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Una cartelera coral que tú controlas. Cambia el producto destacado y explora la carta de tu sede.</p>
+        </a>
+      </div>
+    </section>
+    <section class="ancho seccion archivo" id="otras" aria-labelledby="titulo-otras">
+      <div class="encabezado"><h2 id="titulo-otras">Otras direcciones</h2><p>Explora las primeras propuestas inspiradas en los espacios y las campañas de Melo’s.</p></div>
+      <div class="galeria">
+        <a class="concepto" href="propuestas/mostrador/index.html">
+          <div class="vista"><img src="propuestas/vistas/mostrador.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>El mostrador</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Elige tu sucursal en una comanda de papel sobre el mostrador de azulejos.</p>
+        </a>
+        <a class="concepto" href="propuestas/barrio/index.html">
+          <div class="vista"><img src="propuestas/vistas/barrio.webp" width="900" height="556" alt="" loading="lazy"></div>
+          <div class="nombre"><h3>De barrio</h3><span class="flecha" aria-hidden="true">↗</span></div>
+          <p>Una postal fotográfica para cada sede: el comedor de Toluca o el mural de la Roma.</p>
+        </a>
+        <a class="concepto" href="propuestas/picnic/index.html">
           <div class="vista"><img src="propuestas/vistas/picnic.webp" width="900" height="556" alt="" loading="lazy"></div>
           <div class="nombre"><h3>El picnic</h3><span class="flecha" aria-hidden="true">↗</span></div>
-          <p>Una mesa de picnic vista desde arriba, con mantel a cuadros y una invitación para elegir sucursal.</p>
+          <p>Una mesa vista desde arriba, un mantel a cuadros y una invitación a comer juntos.</p>
         </a>
-        <a class="concepto" href="propuestas/sesion/">
+        <a class="concepto" href="propuestas/sesion/index.html">
           <div class="vista"><img src="propuestas/vistas/sesion.webp" width="900" height="556" alt="" loading="lazy"></div>
           <div class="nombre"><h3>La sesión</h3><span class="flecha" aria-hidden="true">↗</span></div>
-          <p>Una Meloburger bajo un foco cálido y un telón verde. La foto de la carta se convierte en protagonista de una sesión de estudio.</p>
-        </a>
-        <a class="concepto" href="propuestas/index.html">
-          <div class="vista"><img src="propuestas/vistas/cartel.webp" width="900" height="556" alt=""></div>
-          <div class="nombre"><h3>El cartel</h3><span class="flecha" aria-hidden="true">↗</span></div>
-          <p>Una Meloburger en primer plano. El coral y los stickers convierten la entrada al sitio en un cartel de la marca.</p>
-        </a>
-        <a class="concepto" href="propuestas/mostrador/">
-          <div class="vista"><img src="propuestas/vistas/mostrador.webp" width="900" height="556" alt=""></div>
-          <div class="nombre"><h3>El mostrador</h3><span class="flecha" aria-hidden="true">↗</span></div>
-          <p>Una comanda sobre azulejos. La carta en filas acerca los ingredientes y los precios a quien ya tiene antojo.</p>
-        </a>
-        <a class="concepto" href="propuestas/barrio/">
-          <div class="vista"><img src="propuestas/vistas/barrio.webp" width="900" height="556" alt=""></div>
-          <div class="nombre"><h3>De barrio</h3><span class="flecha" aria-hidden="true">↗</span></div>
-          <p>Una postal de cada local. Las fotos del comedor en Toluca y el mural de la Roma acompañan la visita.</p>
+          <p>La Meloburger Clásica bajo un foco cálido, delante de un telón verde.</p>
         </a>
       </div>
     </section>
 
     <section id="alcance" class="franja" aria-labelledby="titulo-alcance">
       <div class="ancho alcance">
-        <div><h2 id="titulo-alcance">¿Qué se <br>puede probar?</h2><p class="nota">Las cinco opciones comparten las mismas funciones y se sirven como archivos estáticos en GitHub Pages.</p></div>
+        <div><h2 id="titulo-alcance">¿Qué se <br>puede probar?</h2><p class="nota">Las ocho propuestas comparten la carta por sucursal y los canales de contacto. Puedes probarlas directamente en GitHub Pages.</p></div>
         <dl class="capacidades">
           <div><dt>Elegir sucursal</dt><dd>Se recuerda la ciudad en el dispositivo. Si el navegador ya tiene permiso y la posición es suficientemente precisa, abre la sede cercana. También puedes elegir Toluca o CDMX a mano.</dd></div>
           <div><dt>Consultar la carta y llegar</dt><dd>CDMX tiene categorías, precios y horario tomados de su carta. Toluca muestra especialidades documentadas y permite preguntar por la oferta y el horario del día. Cada sucursal tiene su propio enlace al mapa.</dd></div>
@@ -86,7 +108,7 @@
       <div class="lamina">
         <p class="rotulo">Posible siguiente etapa</p>
         <h2 id="titulo-tienda">Una tienda<br>de Melo’s.</h2>
-        <img src="propuestas/assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt="" loading="lazy">
+        <img data-melo-motion src="propuestas/assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt="" loading="lazy">
       </div>
       <div class="proyeccion">
         <h3>WordPress + WooCommerce</h3>

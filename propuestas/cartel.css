@@ -63,9 +63,6 @@
 .ct-burger { position:absolute;z-index:1;width:100%;height:auto;max-width:none;right:-8%;top:51%;transform:translateY(-49%); }
 .ct-seal { position:absolute;width:clamp(81px,8.2vw,150px);height:auto;left:7%;top:8%;transform:rotate(-14deg);z-index:2; }
 .ct-animal { position:absolute;width:clamp(75px,7.8vw,132px);height:auto;left:0%;bottom:7%;transform:rotate(-6deg);transform-origin:50% 90%;z-index:2; }
-@media(prefers-reduced-motion:no-preference){.ct-animal{animation:ct-paso .52s ease-out 1}.ct-local-poster .ct-animal{animation:ct-paso-local .52s ease-out 1}}
-@keyframes ct-paso{0%,100%{transform:rotate(-6deg)}45%{transform:translateY(-4px) rotate(-2deg)}}
-@keyframes ct-paso-local{0%,100%{transform:rotate(-6deg)}45%{transform:translateY(-4px) rotate(-2deg)}}
 .ct-local-poster .ct-poster-inner { min-height:clamp(440px,36vw,610px);display:flex;align-items:center; }
 .ct-local-poster .ct-headline { font-size:clamp(76px,8.8vw,136px); }
 .ct-deck { max-width:28em;font-size:clamp(17px,1.55vw,24px);line-height:1.3; }
@@ -75,6 +72,7 @@
 .ct-block {padding:clamp(32px,4.5vw,74px) 0;border-bottom:1px solid #bbafa1;scroll-margin-top:16px;}
 .ct-block-title,.ct-cocina h2 { font-size:clamp(38px,4.5vw,76px);line-height:1.04;margin:0 0 22px; }
 .ct-noscript { padding:16px var(--ct-pad); }
+html[data-city] .ct-cocina { display: none }
 .ct-cocina { padding:clamp(36px,4.5vw,75px) var(--ct-pad) clamp(32px,3.5vw,60px);max-width:1820px;margin:auto; }
 .ct-cocina-heading { display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:22px; }
 .ct-cocina h2 { margin:0; }
@@ -165,4 +163,46 @@
   html[data-city] .ct-mast{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding-top:7px;padding-bottom:0}
   html[data-city] .ct-head-nav{grid-column:1 / -1;justify-content:space-between;gap:8px;margin:6px 0 0;border-top:1px solid #b9ad99}
   html[data-city] .ct-head-nav a{min-width:44px;justify-content:center}
+}
+
+/* El mismo papel y la misma tinta acompañan al cartel de producto en la carta. */
+.ct-modules { max-width: none; padding: 0 }
+.ct-block, .ct-antojo-inner { max-width: 1450px; margin-inline: auto; padding-inline: var(--ct-pad) }
+.ct-block-title { margin-top: 0 }
+.ct-section-heading { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 38px); min-width: 0 }
+.ct-section-heading .ct-block-title { margin: 0 }
+.ct-section-heading img { width: clamp(40px, 4.7vw, 69px); height: auto; transform: rotate(7deg) }
+#visita .ct-section-heading { margin-bottom: 2rem }
+.ct-block .menu-grid { gap: clamp(12px, 1.35vw, 20px) }
+.ct-block .dish-card { padding: clamp(14px, 1.65vw, 24px); border: 1px solid var(--tinta); border-top: 6px solid var(--coral); border-radius: 0 }
+.ct-block .dish-price { padding-top: .4rem; border-top: 1px dotted #a59385 }
+.ct-block .visit-hours h3 { font-size: 1.3rem }
+.ct-antojo { color: var(--tinta); background: var(--coral); border-block: 1px solid var(--tinta) }
+.ct-antojo-inner { display: grid; grid-template-columns: minmax(0,.87fr) minmax(0,1fr); align-items: center; gap: clamp(26px,6vw,100px); padding-block: clamp(32px,5vw,78px) }
+.ct-editor .ct-block-title { font-size: clamp(56px,6vw,97px); line-height: .95; margin: 0 0 1.1rem; color: var(--papel) }
+.ct-options { margin: 0; padding: 0; border: 0; min-width: 0 }
+.ct-options legend { padding: 0; margin-bottom: .65rem; font-size: 1.125rem; font-weight: 600 }
+[data-antojos] { display: flex; gap: .5rem; flex-wrap: wrap }
+[data-antojos] label { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem .9rem; cursor: pointer; border: 1px solid; border-radius: 1.5rem; font-weight: 600 }
+[data-antojos] label:has(:checked) { color: var(--tinta); background: var(--sol); box-shadow: 0 2px 0 currentColor }
+[data-antojos] input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--tinta) }
+[data-antojos] label:has(:focus-visible) { outline: 3px solid var(--tinta); outline-offset: 3px }
+.ct-editor .ct-draft-action { display: inline-flex; gap: 1.1rem; align-items: center; justify-content: space-between; min-height: 48px; padding: .65rem 1.1rem; margin-top: 1.3rem; text-decoration: none; border: 1px solid var(--tinta); border-radius: 3rem; color: var(--papel); background: var(--tinta); font-weight: 650 }
+.ct-editor .ct-draft-action:hover { background: var(--papel); color: var(--tinta) }
+.ct-editor p { margin: .65rem 0 0; max-width: 35ch; font-size: .95rem }
+.ct-craving-poster { margin: 0; border: 1px solid var(--tinta); background: var(--papel); box-shadow: 5px 5px 0 var(--tinta); transform: rotate(1.2deg) }
+.ct-product-stage { isolation: isolate; position: relative; aspect-ratio: 1.67; overflow: hidden; background: var(--sol) }
+.ct-craving-image { display: block; margin-left: auto; width: 85%; height: 100%; object-fit: contain; object-position: right center }
+html[data-city="toluca"] .ct-craving-image { width: 100%; object-fit: cover; object-position: center }
+.ct-craving-sticker { position: absolute; left: 4%; bottom: 7%; width: clamp(60px,7vw,100px); height: auto; transform: rotate(-11deg) }
+.ct-craving-poster figcaption { display:flex; justify-content: space-between; align-items: baseline; gap: .7rem; padding: .6rem .85rem; border-top: 1px solid; font-weight: 650 }
+.ct-craving-poster figcaption span:first-child { font: 400 clamp(1.35rem,2.3vw,2.15rem)/1.15 var(--display); letter-spacing: -.04em }
+.ct-craving-poster figcaption span:last-child { font-size: .94rem }
+.ct-footer { background: var(--coral) }
+@media(max-width:700px) {
+  .ct-antojo-inner { grid-template-columns: 1fr; gap: 22px }
+  .ct-editor .ct-block-title br { display: none }
+  .ct-editor .ct-block-title br::after { content: " " }
+  .ct-craving-poster { max-width: 550px; width: calc(100% - 6px) }
+  .ct-cocina .ct-section-heading { justify-content: space-between }
 }

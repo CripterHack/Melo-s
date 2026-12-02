@@ -7,9 +7,11 @@
   <meta name="description" content="Las Meloburgers en primer plano. Elige Toluca o CDMX para consultar la carta de Melo’s, planear tu visita o escribirnos.">
   <title>La sesión · Melo’s Vegan Snacks &amp; Burgers</title>
   <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="../compartido/movimiento.css">
   <link rel="stylesheet" href="estilo.css">
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
+  <script defer src="../compartido/movimiento.js"></script>
 </head>
 <body>
   <a class="s-skip" href="#elegir">Ir a la sucursal</a>
@@ -35,7 +37,7 @@
           <p class="s-ingredients">Carne vegetal, queso y cebolla caramelizada.</p>
         </div>
         <div class="s-photo">
-          <img class="s-burger" src="../assets/producto/clasica.webp" width="850" height="709" fetchpriority="high" alt="Una mano sostiene la Meloburger Clásica con queso y vegetales.">
+          <img class="s-burger" data-melo-motion src="../assets/producto/clasica.webp" width="850" height="709" fetchpriority="high" alt="Una mano sostiene la Meloburger Clásica con queso y vegetales.">
         </div>
       </div>
     </section>
@@ -66,7 +68,7 @@
     <div data-branch-content hidden>
       <section id="menu" class="s-section s-menu"><div class="s-bound"><h2>La carta.</h2><div data-menu></div></div></section>
       <section id="visita" class="s-section s-visit"><div class="s-bound s-visit-inner">
-        <div><p class="s-kicker">Melo’s · <span data-city-name></span></p><h2>Ven a vernos.</h2><img class="s-cow melo-paso" src="../assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="" loading="lazy"></div>
+        <div><p class="s-kicker">Melo’s · <span data-city-name></span></p><h2>Ven a vernos.</h2><img class="s-cow" data-melo-motion src="../assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="" loading="lazy"></div>
         <div data-visit></div>
       </div></section>
       <section id="contacto" class="s-section s-contact"><div class="s-bound"><h2>Escríbenos.</h2><div data-contact></div></div></section>

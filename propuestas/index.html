@@ -8,8 +8,11 @@
   <title>Melo’s · Vegan snacks &amp; burgers</title>
   <link rel="stylesheet" href="./compartido/base.css">
   <link rel="stylesheet" href="./cartel.css">
+  <link rel="stylesheet" href="./compartido/movimiento.css">
   <script defer src="./compartido/mensajes.js"></script>
   <script defer src="./compartido/app.js"></script>
+  <script defer src="./cartel.js"></script>
+  <script defer src="./compartido/movimiento.js"></script>
 </head>
 <body class="cartel">
   <a class="ct-skip" href="#principal">Ir al contenido</a>
@@ -47,8 +50,8 @@
           <div class="ct-stage">
             <div class="ct-disc" aria-hidden="true"></div>
             <img class="ct-burger" src="./assets/producto/clasica.webp" width="850" height="709" alt="Meloburger clásica sostenida en una mano" fetchpriority="high">
-            <img class="ct-seal" src="./assets/menu/sello-animales.webp" alt="Vegan for the animals">
-            <img class="ct-animal" src="./assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
+            <img class="ct-seal" data-melo-motion src="./assets/menu/sello-animales.webp" alt="Vegan for the animals">
+            <img class="ct-animal" data-melo-motion src="./assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
           </div>
         </div>
       </section>
@@ -64,27 +67,47 @@
             <p class="ct-deck">Hamburguesas, snacks y mucho amor por los animales.</p>
             <div class="ct-branch-actions">
               <a class="ct-action" href="#menu">Ver el menú <span aria-hidden="true">↓</span></a>
-              <a class="ct-text-link" href="#visita">Cómo llegar <span aria-hidden="true">↘</span></a>
+              <a class="ct-text-link" href="#antojo">Armar mi recadito <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div class="ct-stage">
             <div class="ct-disc" aria-hidden="true"></div>
             <img class="ct-burger" src="./assets/producto/clasica.webp" alt="La Clásica de Melo’s con queso, vegetales y pan dorado" width="850" height="709">
-            <img class="ct-seal" src="./assets/menu/sello-animales.webp" alt="Vegan for the animals">
-            <img class="ct-animal" src="./assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
+            <img class="ct-seal" data-melo-motion src="./assets/menu/sello-animales.webp" alt="Vegan for the animals">
+            <img class="ct-animal" data-melo-motion src="./assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
           </div>
         </div>
       </section>
       <div class="ct-modules">
         <section id="menu" class="ct-block" aria-label="Menú de la sucursal"><h2 class="ct-block-title">El menú de <span data-city-name>Melo’s</span></h2><div data-menu></div></section>
-        <section id="visita" class="ct-block" aria-label="Visita la sucursal"><h2 class="ct-block-title">Ven a vernos</h2><div data-visit></div></section>
+        <section class="ct-antojo" id="antojo" aria-labelledby="ct-craving-title">
+          <div class="ct-antojo-inner">
+            <div class="ct-editor">
+              <h2 class="ct-block-title" id="ct-craving-title">Arma tu <br>antojo.</h2>
+              <fieldset class="ct-options">
+                <legend>¿Qué te gustaría pedir en <span data-city-name></span>?</legend>
+                <div data-antojos></div>
+              </fieldset>
+              <a class="ct-draft-action" href="#contacto" data-preparar>Preparar mi recadito <span aria-hidden="true">↓</span></a>
+              <p>Pregunta por disponibilidad y entrega en tu colonia.</p>
+            </div>
+            <figure class="ct-craving-poster">
+              <div class="ct-product-stage">
+                <img class="ct-craving-image" data-foto-antojo alt="" loading="lazy">
+                <img class="ct-craving-sticker" data-melo-motion src="./assets/menu/sello-animales.webp" width="100" height="100" alt="Vegan for the animals">
+              </div>
+              <figcaption><span data-nombre-antojo></span><span data-city-name></span></figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="visita" class="ct-block" aria-label="Visita la sucursal"><div class="ct-section-heading"><h2 class="ct-block-title">Ven a vernos</h2><img data-melo-motion src="./assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt=""></div><div data-visit></div></section>
         <section id="contacto" class="ct-block" aria-label="Escríbele a Melo’s"><h2 class="ct-block-title">Escríbenos</h2><div data-contact></div></section>
       </div>
     </div>
 
     <section class="ct-cocina" id="cocina" aria-labelledby="ct-kitchen-title">
       <div class="ct-cocina-heading">
-        <h2 id="ct-kitchen-title">Nuestra cocina</h2>
+        <div class="ct-section-heading"><h2 id="ct-kitchen-title">Nuestra cocina</h2><img data-melo-motion src="./assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt=""></div>
         <p>Comida vegana para comer con las manos.</p>
       </div>
       <div class="ct-food-list">

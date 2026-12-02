@@ -85,10 +85,6 @@ html[data-city="cdmx"] .b-cdmx { display:block; }
 .b-family-story a,.b-footer a,.b-local-nav a { display:inline-flex;align-items:center;min-height:44px; }
 .b-footer { display:flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 22px; font-size: .76rem; }
 .b-footer a { font-family: var(--sans); }
-@media (prefers-reduced-motion:no-preference) {
-  @keyframes b-brindis { 0%,100% { transform: rotate(10deg); } 40% { transform: rotate(4deg) translateY(-3px); } }
-  .b-art:hover .b-chicken, .b-art:focus-within .b-chicken { animation: b-brindis .5s ease-in-out 1; transform-origin: 50% 85%; }
-}
 @media (max-width: 850px) and (min-width: 701px) {
   .b-spread-inner { column-gap: 20px; grid-template-columns: 1.02fr 1fr; }
   .b-lead h1 { font-size: clamp(3.7rem, 8vw, 4.5rem); }

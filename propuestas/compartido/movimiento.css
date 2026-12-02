@@ -1,0 +1,8 @@
+/* Las propiedades individuales suman movimiento al transform de la ilustración. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-melo-motion] {
+    translate: var(--melo-x, 0px) var(--melo-y, 0px);
+    rotate: var(--melo-giro, 0deg);
+    transition: translate 180ms ease-out, rotate 220ms ease-out;
+  }
+}

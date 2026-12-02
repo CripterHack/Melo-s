@@ -1,6 +1,6 @@
 # Melo’s · propuestas de landing page
 
-Abre `comparar.html` para recorrer las cinco direcciones. La portada principal está en `index.html` (El cartel). Las demás se encuentran en `mostrador/`, `barrio/`, `picnic/` y `sesion/`. Las páginas, los datos del menú, las fuentes y las imágenes se sirven como archivos estáticos.
+Abre `comparar.html` para recorrer las ocho propuestas. El cartel está en `index.html` y sus tres variantes en `pliegos/`, `calcas/` y `marquesina/`. Las otras cuatro direcciones están en `mostrador/`, `barrio/`, `picnic/` y `sesion/`. Las páginas, los datos del menú, las fuentes y las imágenes se sirven como archivos estáticos.
 
 ## GitHub Pages
 
@@ -16,8 +16,12 @@ Para revisar localmente con las mismas rutas, desde esta carpeta ejecuta `python
 - `compartido/mensajes.js` genera un recado con sede, intención y platillo opcional. En entregas se abre el WhatsApp publicado por Melo’s con el texto precargado. Para carta y horarios la persona puede copiar el texto y abrir el perfil de Instagram. El envío ocurre en el canal elegido.
 - La carta de CDMX procede del diseño de Canva consultado el 2 de diciembre de 2026. Los platos de Toluca proceden de publicaciones y del reportaje de esa sede. Los precios y horarios actuales de Toluca siguen por confirmar. El número de entregas aparece en la bio general del proyecto; la cobertura se pregunta en el propio recado.
 
-Las cinco variantes comparten estos dos scripts y los estilos de los controles. Cada directorio conserva su propia composición y hoja de estilo. El comparador es una página de revisión para el equipo.
+En El cartel, «Arma tu antojo» permite elegir uno de los tres destacados de cada sede y preparar un borrador de entrega con ese platillo. Las ocho propuestas comparten los scripts de ciudad y contacto y los estilos de los controles. Cada directorio conserva su propia composición y hoja de estilo. El comparador es una página de revisión para el equipo.
 
 ## Material visual
 
 La procedencia del lettering, los recortes de producto y las figuras se documenta en [el inventario de recursos](assets/procedencia.md). El brindis y el comedor de Toluca proceden del reportaje de Escaparate!; el mural de la Roma es un fotograma del reel de @katysaneme. Las imágenes de terceros se incluyen con crédito como referencias de la propuesta. Para la versión pública se pueden sustituir por fotografías propias de las mismas escenas. [Escaparate!](https://miescaparate.com.mx/snacks-veganos-melos-vegan/) · [Visita a CDMX](https://www.instagram.com/p/DfciUcePwRd/) · [Perfil de Melo’s](https://www.instagram.com/melos.vegan/)
+
+## Movimiento de los personajes
+
+Para incorporar un sticker, carga `compartido/movimiento.css` y `compartido/movimiento.js` con el script en modo `defer`. Identifica la imagen o un contenedor del mismo tamaño con `data-melo-motion`. El puntero mueve sutilmente los adornos visibles desde cualquier parte de la ventana. Al entrar directamente sobre uno, tocarlo o volver a encontrarlo al hacer scroll, repite un gesto breve. El desplazamiento y el foco de teclado también dan respuesta. La preferencia de movimiento reducido y la visibilidad de la pestaña gobiernan el comportamiento.

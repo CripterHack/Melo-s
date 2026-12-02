@@ -100,9 +100,14 @@ footer { border-top: 1px solid var(--tinta) }
   .plato figcaption { padding-block: 6px }
 }
 @media(max-width:350px){nav{gap:8px}.logo{width:60px}nav a{font-size:.81rem}}
-
+.acciones { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; align-items: center; margin-top: 20px }
+.acciones .boton { margin-top: 0 }
+.acciones > a { display: inline-flex; align-items: center; min-height: 44px }
+.archivo { padding-top: 24px; border-top: 1px solid #a69b88 }
 @media (min-width: 761px) {
-  .galeria { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: clamp(30px, 4vw, 56px) }
-  .galeria > * { grid-column: span 2 }
-  .galeria > :nth-child(-n+2) { grid-column: span 3 }
+  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(30px, 4vw, 56px) }
+}
+@media (min-width: 1080px) {
+  .archivo .galeria { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px }
+  .archivo .nombre h3 { font-size: 1.7rem }
 }

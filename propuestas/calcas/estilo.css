@@ -1,0 +1,99 @@
+body { --crema: #fff8e8; --tinta: #29231f; background: var(--crema) }
+.ancho { width: min(calc(100% - clamp(36px, 9vw, 150px)), 1400px); margin-inline: auto }
+h1, h2, p, figure { margin: 0 }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.055em }
+img { display: block }
+a:focus-visible, button:focus-visible { outline: 3px solid #114ea1; outline-offset: 3px }
+.saltar { position: fixed; top: 8px; left: 8px; z-index: 8; padding: 12px 20px; background: var(--papel); transform: translateY(-160%) }
+.saltar:focus { transform: none }
+.mastil { background: var(--coral); border-bottom: 1px solid var(--tinta) }
+.cabecera, .cabecera nav, .final { display: flex; justify-content: space-between; align-items: center; gap: clamp(12px, 2.7vw, 42px) }
+.cabecera { min-height: 70px }
+.firma { display: flex; align-items: center; min-height: 44px; flex-shrink: 0 }
+.firma img { width: 112px; height: auto }
+.cabecera nav a, .final a, .seguir { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-weight: 630; text-decoration: none }
+.cabecera nav a:hover, .seguir:hover, .final a:hover { text-decoration: underline }
+html:not([data-city]) .en-sede { display: none }
+.flecha { position: relative; display: inline-block; width: .56em; height: .56em; flex: none; border: solid currentColor; border-width: 2px 2px 0 0 }
+.flecha::after { content: ""; position: absolute; width: .74em; height: 2px; right: -1px; top: -1px; background: currentColor; transform: rotate(-45deg); transform-origin: right center }
+.red { border: 1px solid var(--tinta); border-radius: 999px; padding: 0 16px }
+.plancha { position: relative; overflow: clip; isolation: isolate; background: var(--coral) }
+.pliego { display: grid; place-items: center; position: relative; min-height: clamp(350px, 34vw, 540px) }
+.impreso { position: relative; z-index: 1; padding: 32px 0 36px; text-align: center; transform: rotate(-3deg); pointer-events: none }
+.descriptor { color: var(--tinta); text-transform: uppercase; font-size: clamp(.68rem, 1vw, .86rem); line-height: 1.25; letter-spacing: .09em; font-weight: 800; margin: 0 auto 14px }
+.impreso h1 { font-size: clamp(5.9rem, 12vw, 13rem); line-height: .77; color: var(--crema); text-shadow: .025em .025em 0 var(--tinta) }
+.impreso h1 em { font-style: normal }
+.calca { position: absolute; z-index: 2 }
+.calca span, .sello span { display: block }
+.calca img { width: 100%; height: auto; filter: drop-shadow(2px 4px 0 rgb(119 51 36 / .48)) }
+.vaca { width: 14%; left: 1.2%; top: 8%; transform: rotate(-11deg) }
+.gallina { width: 13%; left: 15%; bottom: 9%; transform: rotate(10deg) }
+.hamburguesa { position: absolute; width: 32%; right: -5.3%; bottom: 6%; transform: rotate(5deg) }
+.hamburguesa img { width: 100%; height: auto; filter: drop-shadow(2px 0 0 var(--crema)) drop-shadow(-2px 0 0 var(--crema)) drop-shadow(0 2px 0 var(--crema)) drop-shadow(0 -2px 0 var(--crema)) }
+.hamburguesa figcaption { position: absolute; bottom: 5%; left: 10%; padding: .25em .85em; border-radius: 50%; transform: rotate(-13deg); background: var(--sol); font: 650 clamp(.875rem,1.4vw,1.35rem)/1.5 var(--sans) }
+.banda { position: relative; background: var(--crema); border-block: 1px solid var(--tinta) }
+.banda::after { content: ""; position: absolute; bottom: -9px; height: 8px; width: 100%; background: radial-gradient(circle at top, var(--tinta) 2px, transparent 2.3px) left top / 14px 8px repeat-x; pointer-events:none }
+.selector { display: flex; justify-content: space-between; align-items: center; column-gap: 30px; padding-block: clamp(22px,3.2vw,48px) }
+.selector h2 { font-size: clamp(2.5rem,5vw,5.4rem); line-height: 1 }
+.selector p { margin-top: .45rem; font-size: 1.05rem }
+.botones { display: flex; gap: .6rem }
+.botones button, .carta-link { min-height: 48px; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.3rem; padding: .6rem 1.1rem; border: 1.5px solid var(--tinta); border-radius: 999px; background: var(--sol); color: var(--tinta); font: 700 1.12rem var(--sans); text-decoration: none; }
+.botones button:nth-child(2) { background: var(--cielo) }
+.botones button:hover, .carta-link:hover { box-shadow: 2px 2px 0 var(--tinta) }
+.ubicar,.cambiar { min-height: 44px; border: 0; padding: .4rem .1rem; background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 4px; font-weight: 550 }
+.ubicar { display: inline-flex; gap: .4rem; align-items: center }
+.mira { display:inline-block; border: 1.5px solid; width: 14px; height: 14px; border-radius: 50%; position: relative }
+.mira::after { content:""; position:absolute; inset: 3px; background:currentColor; border-radius:50% }
+.alternativa { padding-bottom: 1rem }
+.contenido { padding-block: clamp(36px, 5vw, 76px) }
+.contenido h2,.mensaje h2 { font-size: clamp(2.4rem,4.8vw,5rem); line-height: 1.03; margin-bottom: .35em }
+.franja-visita { background: #ffdbab; border-block: 1px solid var(--tinta) }
+.dish-card { border-color: #8f8172; border-radius: .4rem }
+.proposito { background: var(--coral); border-top: 1px solid var(--tinta) }
+.mensaje { display: flex; align-items: center; gap: clamp(20px,5vw,80px); padding-block: clamp(40px,5vw,68px); max-width: 1100px }
+.sello { width: clamp(75px,13vw,185px); margin-left: 5%; flex-shrink: 0; transform: rotate(-8deg) }
+.sello img { width: 100%; height: auto }
+.mensaje h2 { margin-bottom: 4px }
+.mensaje p { max-width: 47ch }
+.seguir { text-decoration: underline; text-underline-offset: 4px }
+footer { border-top: 1px solid var(--tinta) }
+.final { min-height: 78px }
+.final img { width: 86px; height: auto }
+@media(max-width: 740px) {
+  .cabecera { min-height: 60px }
+  .firma img { width: 85px }
+  .pliego { min-height: clamp(258px,47vw,345px) }
+  .impreso h1 { font-size: clamp(5.7rem,13vw,6.4rem) }
+  .vaca { width: 17%; left: 0; top: 4% }
+  .gallina { width: 18%; bottom: 6%; left: 4% }
+  .hamburguesa { right: -8%; width: 36%; bottom: 8% }
+  .selector { flex-wrap: wrap; gap: 12px }
+  .selector h2 { font-size: clamp(2.1rem,6vw,3.6rem) }
+  .sello { margin: 0 }
+}
+@media(max-width: 520px) {
+  .cabecera nav { gap: 10px }
+  .cabecera .red { padding: 0 10px }
+  html[data-city] .cabecera .red { display: none }
+  .descriptor { max-width: 14ch; padding-bottom: 3px }
+  .impreso { padding-top: 8px; left: -2% }
+  .impreso h1 { font-size: clamp(3rem,13.5vw,4.4rem) }
+  .pliego { width: 100%; min-height: 227px }
+  .vaca { width: 18%; left: .3%; top: 7% }
+  .gallina { width: 19%; left: 3%; bottom: 7% }
+  .hamburguesa { right: -4.5%; width: 32%; bottom: 20% }
+  .hamburguesa figcaption { bottom: -10%; left: 3% }
+  .selector { padding-block: 22px 15px }
+  .opciones { width: 100% }
+  .botones button { flex: 1 }
+  .mensaje { flex-direction: row-reverse; gap: 12px; align-items: center; padding-block: 35px }
+  .mensaje p { font-size: .96rem }
+  .mensaje h2 { font-size: 1.95rem }
+}
+@media(max-width: 350px) {
+  .ancho { width: calc(100% - 28px) }
+  .pliego { width: 100% }
+  .cabecera nav a { font-size: .93rem }
+  .final { gap: 10px }
+  .final img { width: 65px }
+}

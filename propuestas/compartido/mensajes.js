@@ -124,8 +124,13 @@
     }
 
     form.addEventListener('melos:consulta', event => {
-      if (!['visita', 'carta', 'entrega'].includes(event.detail)) return;
-      intent.value = event.detail;
+      const choice = typeof event.detail === 'string' ? {intent: event.detail} : event.detail;
+      if (!choice || !['visita', 'carta', 'entrega'].includes(choice.intent)) return;
+      if (choice.dish !== undefined) {
+        if (!dishNames.includes(choice.dish)) return;
+        dish.value = choice.dish;
+      }
+      intent.value = choice.intent;
       updateDraft();
     });
     draft.addEventListener('input', syncLinks);

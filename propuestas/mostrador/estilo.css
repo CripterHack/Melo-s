@@ -77,9 +77,6 @@ body:has([data-branch-content]:not([hidden])) .social-link{margin-left:20px}
 .section-head h2{margin:0;font:750 clamp(2.4rem,4.5vw,4.7rem)/1.1 var(--sans);letter-spacing:-.06em}
 .section-head>span{font:700 .88rem/1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
 .notice{padding:12px 5vw}
-@keyframes cow-step{0%,100%{transform:rotate(7deg)}45%{transform:translateY(-4px) rotate(10deg)}75%{transform:rotate(6deg)}}
-@keyframes chicken-nod{0%,100%{transform:rotate(8deg)}45%{transform:rotate(3deg)}70%{transform:rotate(10deg)}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.counter-art:hover .counter-cow{animation:cow-step .52s ease-in-out 1}.branch-art:hover .branch-chicken{animation:chicken-nod .42s ease-in-out 1}}
 @media(min-width:1500px){.counter-art .burger{width:79%;top:10%}.mast-inner{min-height:92px}}
 @media(max-width:800px){
   .gate{padding-inline:20px}.counter-grid{grid-template-columns:minmax(300px,.98fr) minmax(0,1fr);gap:15px}

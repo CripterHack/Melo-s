@@ -8,9 +8,11 @@
   <title>El picnic · Melo’s Vegan Snacks &amp; Burgers</title>
   <link rel="preload" as="image" href="escena.webp" type="image/webp">
   <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="../compartido/movimiento.css">
   <link rel="stylesheet" href="estilo.css">
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
+  <script defer src="../compartido/movimiento.js"></script>
 </head>
 <body class="picnic">
   <a class="skip" href="#principal">Saltar al contenido</a>
@@ -28,7 +30,7 @@
         <img class="melocoton" src="../assets/producto/melocoton.webp" alt="" width="850" height="823">
         <img class="galleta" src="../assets/producto/galleta.webp" alt="" width="737" height="850">
       </div>
-      <div class="sello"><img src="../assets/menu/sello-animales.webp" alt=""></div>
+      <div class="sello" data-melo-motion><img src="../assets/menu/sello-animales.webp" alt=""></div>
     </div>
     <div class="mantel">
       <section data-city-gate class="invitacion" aria-labelledby="entrada">
@@ -53,11 +55,11 @@
           </div>
         </section>
         <section class="seccion carta" id="menu">
-          <div class="encabezado"><h2>La carta.</h2><img class="personaje melo-paso" src="../assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308"></div>
+          <div class="encabezado"><h2>La carta.</h2><img class="personaje" data-melo-motion src="../assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308"></div>
           <div data-menu></div>
         </section>
         <section class="seccion visita" id="visita">
-          <div><h2>Ven a <span data-city-name></span>.</h2><img class="gallina melo-saludo" src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt="" loading="lazy"></div>
+          <div><h2>Ven a <span data-city-name></span>.</h2><img class="gallina" data-melo-motion src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt="" loading="lazy"></div>
           <div data-visit></div>
         </section>
         <section class="seccion recado" id="contacto">
