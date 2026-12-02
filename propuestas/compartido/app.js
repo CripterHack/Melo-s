@@ -1,4 +1,4 @@
-/* Shared by the three static landings. Prices and hours follow the CDMX Canva menu, v48. */
+/* Las propuestas comparten sucursales y carta. Precios y horarios de CDMX según el menú de Canva, v48. */
 (() => {
   "use strict";
 
@@ -128,6 +128,7 @@
 
   function renderMenu(mount, city) {
     const grid = node("div", "menu-grid");
+    grid.id = "platillos-" + city.key;
     if (city === cities.toluca) {
       grid.append(...tolucaDishes.map(item => renderCard(item, tolucaPhotos)));
       const note = node("p", "menu-note", "Pregunta por la carta de hoy, disponibilidad y precios de Toluca.");
@@ -154,6 +155,7 @@
     for (const category of menuCDMX) {
       const button = node("button", "", category.name);
       button.type = "button";
+      button.setAttribute("aria-controls", grid.id);
       button.addEventListener("click", () => select(category, true));
       tabs.append(button);
     }
@@ -180,16 +182,29 @@
   }
 
   let attempt = 0;
+  let locating = false;
   function report(message, pending = false) {
+    locating = pending;
     for (const status of all("[data-location-status]")) status.textContent = message;
-    for (const button of all("[data-locate]")) button.disabled = pending;
+    for (const button of all("[data-locate]")) button.setAttribute("aria-disabled", String(pending));
   }
 
-  function focusFirst(selector, fallback) {
-    const target = document.querySelector(selector) || document.querySelector(fallback);
+  function focusInView(target, section) {
     if (!target) return;
     if (!target.matches("button, a, input, select, textarea, [tabindex]")) target.tabIndex = -1;
     target.focus({preventScroll: true});
+    (section || target).scrollIntoView({block: section ? "start" : "nearest", inline: "nearest", behavior: "instant"});
+  }
+
+  function branchFragment() {
+    try {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target?.closest("[data-branch-content]")) return target;
+    } catch { /* Un fragmento inválido conserva la entrada habitual. */ }
+  }
+
+  function readCity() {
+    try { return localStorage.getItem(storageKey); } catch { /* Storage is optional. */ }
   }
 
   function showCity(city, source) {
@@ -208,24 +223,32 @@
     for (const panel of all("[data-branch-content]")) panel.hidden = false;
     try { localStorage.setItem(storageKey, city.key); } catch { /* Private browsing. */ }
     if (source !== "guardada") {
-      focusFirst("[data-branch-content] h1, [data-branch-content] [data-branch-title]", "[data-change-city]");
-      window.scrollTo({top: 0, behavior: "instant"});
+      const section = branchFragment();
+      if (section) {
+        focusInView(section.querySelector("h1, h2") || section, section);
+      } else {
+        focusInView(document.querySelector("[data-branch-content] h1, [data-branch-content] [data-branch-title]") ||
+          document.querySelector("[data-change-city]"));
+      }
     }
     document.dispatchEvent(new CustomEvent("melos:ciudad", {detail: {city: city.key, source}}));
   }
 
-  function chooseAgain() {
+  function showGate() {
     ++attempt;
     report("");
-    try { localStorage.removeItem(storageKey); } catch { /* Manual selection remains available. */ }
     delete document.documentElement.dataset.city;
     for (const panel of all("[data-branch-content]")) panel.hidden = true;
     for (const gate of all("[data-city-gate]")) gate.hidden = false;
+  }
+
+  function chooseAgain() {
+    try { localStorage.removeItem(storageKey); } catch { /* Manual selection remains available. */ }
+    showGate();
     if (location.hash) {
       try { history.replaceState(null, "", location.pathname + location.search); } catch { /* file:// preview */ }
     }
-    focusFirst("[data-city-gate] [data-choose-city]", "[data-city-gate]");
-    window.scrollTo({top: 0, behavior: "instant"});
+    focusInView(document.querySelector("[data-city-gate] [data-choose-city]"));
   }
 
   function distanceKm(a, b) {
@@ -245,22 +268,23 @@
   }
 
   function locate() {
+    if (locating) return;
     const request = ++attempt;
     if (!navigator.geolocation) {
-      report("Elige la ciudad que quieres visitar.");
+      report("Este navegador no ofrece ubicación. Elige tu ciudad.");
       return;
     }
     report("Buscando tu sucursal cercana…", true);
     const onError = error => {
       if (request !== attempt) return;
-      report(error.code === 1 ? "Puedes elegir tu ciudad aquí." : "No pudimos ubicarte. Elige tu ciudad.");
+      report(error.code === 1 ? "El acceso a tu ubicación está desactivado. Elige tu ciudad." : "No pudimos ubicarte. Elige tu ciudad.");
     };
     try {
       navigator.geolocation.getCurrentPosition(position => {
         if (request !== attempt) return;
         const city = nearbyCity(position.coords);
         if (city) showCity(city, "ubicacion");
-        else report("Elige la ciudad que quieres visitar.");
+        else report("No pudimos identificar una sucursal cercana. Elige tu ciudad.");
       }, onError, {enableHighAccuracy: false, timeout: 7000, maximumAge: 300000});
     } catch {
       onError({code: 2});
@@ -272,8 +296,27 @@
   for (const button of all("[data-locate]")) button.addEventListener("click", locate);
   for (const status of all("[data-location-status]")) status.setAttribute("role", "status");
 
-  let stored;
-  try { stored = localStorage.getItem(storageKey); } catch { /* Storage is optional. */ }
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    const stored = readCity();
+    if (stored === document.documentElement.dataset.city || stored === undefined) return;
+    if (Object.hasOwn(cities, stored)) showCity(cities[stored], "guardada");
+    else showGate();
+  });
+
+  // Si la visita empezó en la presentación, la tarjeta también sirve de punto de regreso.
+  const returnLink = document.querySelector("[data-gallery-return]");
+  if (returnLink && document.referrer) {
+    const presentation = new URL("../../", document.currentScript.src);
+    const from = new URL(document.referrer);
+    if (from.origin === presentation.origin &&
+        [presentation.pathname, presentation.pathname + "index.html"].includes(from.pathname)) {
+      presentation.hash = returnLink.hash;
+      returnLink.href = presentation.href;
+    }
+  }
+
+  const stored = readCity();
   if (Object.hasOwn(cities, stored)) {
     showCity(cities[stored], "guardada");
   } else if (navigator.permissions && navigator.geolocation) {

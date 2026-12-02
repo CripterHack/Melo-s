@@ -1,17 +1,17 @@
 # Melo’s · propuestas para el sitio web
 
-[Presentación del proyecto](https://cripterhack.github.io/Melo-s/) con ocho propuestas para Toluca y CDMX. El cartel es la dirección principal. El pliego, Las calcas y La marquesina comparten su paleta coral, sus fotografías y las ilustraciones originales. Cada propuesta permite elegir ciudad, consultar la carta y preparar un mensaje para Melo’s.
+[Presentación del proyecto](https://cripterhack.github.io/Melo-s/) con ocho propuestas para Toluca y CDMX. Las portadas se alternan en una sola galería para que sea fácil comparar su aspecto. Cada propuesta permite elegir ciudad, consultar la carta y preparar un mensaje para Melo’s.
 
 | Recorrido | Enlace |
 | --- | --- |
 | El cartel | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/) |
-| El pliego | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/pliegos/) |
-| Las calcas | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/calcas/) |
-| La marquesina | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/marquesina/) |
-| El picnic | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/picnic/) |
-| La sesión | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/sesion/) |
-| El mostrador | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/mostrador/) |
 | De barrio | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/barrio/) |
+| Las calcas | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/calcas/) |
+| El picnic | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/picnic/) |
+| El pliego | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/pliegos/) |
+| La sesión | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/sesion/) |
+| La marquesina | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/marquesina/) |
+| El mostrador | [Visitar](https://cripterhack.github.io/Melo-s/propuestas/mostrador/) |
 | Guía de identidad, componentes y movimiento | [Abrir la guía](https://cripterhack.github.io/Melo-s/identidad/) |
 | Material descargable | [PDF y archivos ZIP](archivos/) |
 
@@ -21,4 +21,8 @@ El sitio usa HTML, CSS y JavaScript con recursos locales. Desde la raíz se pued
 
 La rama de publicación es `main`. El [workflow de Pages](.github/workflows/pages.yml) prepara los archivos del sitio y los despliega mediante GitHub Actions. En la configuración de Pages, la fuente correspondiente es **GitHub Actions**.
 
+Para regenerar la descarga local se puede ejecutar `python3 scripts/empaquetar-propuestas.py`. El despliegue realiza el mismo paso.
+
 La portada describe qué se puede probar, qué información depende de cada sucursal y qué supondría una futura tienda de mercancía con WordPress y WooCommerce. La posible campaña para apoyar a santuarios se presenta como una propuesta.
+
+La [revisión de las ocho propuestas](docs/revision-de-propuestas.md) documenta los cambios por diseño y las pruebas realizadas.

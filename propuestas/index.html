@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fb5e54">
   <meta name="description" content="Snacks y hamburguesas veganas en Toluca y la Ciudad de México. Elige tu sucursal de Melo’s para consultar el menú y planear tu visita.">
-  <title>Melo’s · Vegan snacks &amp; burgers</title>
+  <title>El cartel · Melo’s Vegan Snacks &amp; Burgers</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/icono.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="El cartel · Melo’s Vegan Snacks &amp; Burgers">
+  <meta property="og:description" content="Snacks y hamburguesas veganas en Toluca y la Ciudad de México. Elige tu sucursal de Melo’s para consultar el menú y planear tu visita.">
+  <meta property="og:url" content="https://cripterhack.github.io/Melo-s/propuestas/">
+  <meta property="og:image" content="https://cripterhack.github.io/Melo-s/propuestas/vistas/cartel.webp">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="556">
+  <meta property="og:image:alt" content="Portada de El cartel">
   <link rel="stylesheet" href="./compartido/base.css">
   <link rel="stylesheet" href="./cartel.css">
   <link rel="stylesheet" href="./compartido/movimiento.css">
+  <noscript><style>.ct-pick .ct-interactive { display: none }</style></noscript>
   <script defer src="./compartido/mensajes.js"></script>
   <script defer src="./compartido/app.js"></script>
   <script defer src="./cartel.js"></script>
@@ -18,7 +29,7 @@
   <a class="ct-skip" href="#principal">Ir al contenido</a>
   <header class="ct-header">
     <div class="ct-mast">
-      <a class="ct-wordmark" href="#principal" aria-label="Melo’s, inicio"><img src="./assets/marca.png" alt="Melo’s"></a>
+      <a class="ct-wordmark" href="#principal" aria-label="Melo’s, inicio"><img src="./assets/marca.png" width="559" height="152" alt="Melo’s"></a>
       <button class="ct-city-trigger ct-selected" type="button" data-change-city><span class="melos-sr-only">Cambiar de sucursal. Selección actual:</span><span data-city-name>Sucursal</span><span aria-hidden="true">⌄</span></button>
       <nav aria-label="Navegación principal" class="ct-head-nav">
         <a href="#cocina" class="ct-pre-selection">Nuestra cocina</a>
@@ -34,36 +45,38 @@
       <section class="ct-poster" id="sucursal" aria-labelledby="ct-main-title">
         <div class="ct-poster-inner">
           <div class="ct-copy">
-            <p class="ct-kicker">Vegan snacks &amp; burgers</p>
+            <p class="ct-kicker" lang="en">Vegan snacks &amp; burgers</p>
             <h1 class="ct-headline" id="ct-main-title">Amor a<br>primera<br><em>mordida.</em></h1>
             <div class="ct-pick">
               <h2>¿Dónde te esperamos?</h2>
-              <p>Elige tu sucursal para ver la carta y cómo llegar.</p>
-              <div class="ct-buttons">
-                <button data-choose-city="toluca" type="button">Toluca <span aria-hidden="true">↗</span></button>
-                <button data-choose-city="cdmx" type="button">CDMX <span aria-hidden="true">↗</span></button>
+              <div class="ct-interactive">
+                <p>Elige tu sucursal para ver la carta y cómo llegar.</p>
+                <div class="ct-buttons" role="group" aria-label="Elige una sucursal">
+                  <button data-choose-city="toluca" type="button">Toluca <span aria-hidden="true">↗</span></button>
+                  <button data-choose-city="cdmx" type="button">CDMX <span aria-hidden="true">↗</span></button>
+                </div>
+                <button class="ct-locate" data-locate type="button"><span class="ct-target" aria-hidden="true"></span> Usar mi ubicación</button>
+                <p data-location-status role="status"></p>
               </div>
-              <button class="ct-locate" data-locate type="button"><span class="ct-target" aria-hidden="true"></span> Usar mi ubicación</button>
-              <p data-location-status role="status" aria-live="polite"></p>
+              <noscript><p>Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o pregunta por Toluca en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></noscript>
             </div>
           </div>
           <div class="ct-stage">
             <div class="ct-disc" aria-hidden="true"></div>
             <img class="ct-burger" src="./assets/producto/clasica.webp" width="850" height="709" alt="Meloburger clásica sostenida en una mano" fetchpriority="high">
-            <img class="ct-seal" data-melo-motion src="./assets/menu/sello-animales.webp" alt="Vegan for the animals">
+            <img class="ct-seal" data-melo-motion src="./assets/menu/sello-animales.webp" alt="Vegan for the animals" lang="en">
             <img class="ct-animal" data-melo-motion src="./assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
           </div>
         </div>
       </section>
-      <noscript><p class="ct-noscript">Puedes consultar la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o pedir información sobre Toluca en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></noscript>
     </div>
 
     <div data-branch-content hidden>
       <section class="ct-poster ct-local-poster" aria-labelledby="ct-branch-title">
         <div class="ct-poster-inner">
           <div class="ct-copy">
-            <p class="ct-kicker">Vegan snacks &amp; burgers</p>
-            <h1 class="ct-headline" id="ct-branch-title">¡Hola,<br><em data-city-name>Melo’s</em><em>!</em></h1>
+            <p class="ct-kicker" lang="en">Vegan snacks &amp; burgers</p>
+            <h1 class="ct-headline" id="ct-branch-title">¡Hola,<br><em><span data-city-name>Melo’s</span>!</em></h1>
             <p class="ct-deck">Hamburguesas, snacks y mucho amor por los animales.</p>
             <div class="ct-branch-actions">
               <a class="ct-action" href="#menu">Ver el menú <span aria-hidden="true">↓</span></a>
@@ -73,7 +86,7 @@
           <div class="ct-stage">
             <div class="ct-disc" aria-hidden="true"></div>
             <img class="ct-burger" src="./assets/producto/clasica.webp" alt="La Clásica de Melo’s con queso, vegetales y pan dorado" width="850" height="709">
-            <img class="ct-seal" data-melo-motion src="./assets/menu/sello-animales.webp" alt="Vegan for the animals">
+            <img class="ct-seal" data-melo-motion src="./assets/menu/sello-animales.webp" alt="Vegan for the animals" lang="en">
             <img class="ct-animal" data-melo-motion src="./assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308">
           </div>
         </div>
@@ -83,7 +96,7 @@
         <section class="ct-antojo" id="antojo" aria-labelledby="ct-craving-title">
           <div class="ct-antojo-inner">
             <div class="ct-editor">
-              <h2 class="ct-block-title" id="ct-craving-title">Arma tu <br>antojo.</h2>
+              <h2 class="ct-block-title" id="ct-craving-title">Arma tu <br><em>antojo.</em></h2>
               <fieldset class="ct-options">
                 <legend>¿Qué te gustaría pedir en <span data-city-name></span>?</legend>
                 <div data-antojos></div>
@@ -94,7 +107,7 @@
             <figure class="ct-craving-poster">
               <div class="ct-product-stage">
                 <img class="ct-craving-image" data-foto-antojo alt="" loading="lazy">
-                <img class="ct-craving-sticker" data-melo-motion src="./assets/menu/sello-animales.webp" width="100" height="100" alt="Vegan for the animals">
+                <img class="ct-craving-sticker" data-melo-motion src="./assets/menu/sello-animales.webp" width="100" height="100" alt="Vegan for the animals" lang="en">
               </div>
               <figcaption><span data-nombre-antojo></span><span data-city-name></span></figcaption>
             </figure>
@@ -128,8 +141,8 @@
     </section>
   </main>
   <footer class="ct-footer">
-    <img class="ct-footer-logo" src="./assets/marca.png" alt="Melo’s">
-    <div><a href="https://www.instagram.com/melos.vegan/">Instagram ↗</a><a href="./comparar.html">Comparar propuestas</a></div>
+    <img class="ct-footer-logo" src="./assets/marca.png" width="559" height="152" alt="Melo’s">
+    <div><a href="https://www.instagram.com/melos.vegan/">Instagram <span aria-hidden="true">↗</span></a><a data-gallery-return href="./comparar.html#propuesta-cartel">Volver a las propuestas</a></div>
   </footer>
 </body>
 </html>

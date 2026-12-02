@@ -1,30 +1,48 @@
-body { background: #fffaf1 }
-header,main { max-width: 1450px; margin-inline: auto; padding-inline: clamp(18px,4.5vw,78px) }
-header { display: flex; justify-content: space-between; align-items: center; min-height: 80px; gap: 1rem; border-bottom: 1px solid var(--tinta) }
-header img { width: 108px; display: block }
-header a { padding-block: .75rem }
-main { padding-block: clamp(36px,5vw,78px) }
-.intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6vw; align-items: end; margin-bottom: clamp(30px,4vw,58px) }
-h1,h2,h3,p { margin: 0 }
-h1,h2,h3 { font: 400 2rem/1 var(--display); letter-spacing: -.055em }
-h1 { font-size: clamp(3.25rem,7vw,7rem) }
-.intro p { font-size: clamp(1.05rem,1.6vw,1.4rem); max-width: 38ch }
-.galeria { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,3.5vw,50px) }
-.concepto { color: inherit; display: block; text-decoration: none }
-.vista { border: 1px solid #6f6254; background: var(--papel) }
-.vista img { width: 100%; height: auto; display: block }
-.nombre { display: flex; align-items: start; justify-content: space-between; gap: .8rem; margin: .8rem 0 .4rem }
-.nombre h2,.nombre h3 { font-size: clamp(1.85rem,3.3vw,3.5rem) }
-.flecha { font: 1.4rem system-ui,sans-serif }
-.concepto p { max-width: 48ch; font-size: 1.05rem }
-.concepto:hover .nombre,.concepto:focus-visible .nombre { text-decoration: underline }
-.archivo { margin-top: clamp(42px,7vw,85px); padding-top: 26px; border-top: 1px solid }
-.archivo > h2 { margin-bottom: 24px; font-size: clamp(2rem,4vw,3.3rem) }
-@media(min-width:1080px) {
-  .archivo .galeria { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px }
-  .archivo h3 { font-size: 1.7rem }
+/* Una tarjeta de enlace por propuesta, con la misma jerarquía en las dos galerías. */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3.5vw, 54px) clamp(20px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-@media(max-width:640px){
-  header { min-height: 64px }header img { width: 86px }
-  .intro,.galeria { grid-template-columns: 1fr }.intro { gap: 16px }
+.galeria li { min-width: 0 }
+.concepto { display: block; height: 100%; color: inherit; text-decoration: none; scroll-margin-block: 1.5rem }
+.vista { border: 1px solid #6f6254; background: var(--papel); overflow: hidden }
+.vista img { width: 100%; height: auto; display: block }
+.nombre { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 14px 0 6px }
+.nombre :is(h2,h3) { margin: 0; font: 400 clamp(1.75rem, 2.7vw, 2.65rem)/1.09 var(--display); letter-spacing: -.055em }
+.concepto p { margin: 0; max-width: 52ch; font: 400 1.0625rem/1.5 var(--sans) }
+.flecha {
+  position: relative; display: grid; place-items: center; flex: none;
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--tinta);
+}
+.flecha::before,.flecha::after { content: ""; position: absolute }
+.flecha::before { width: 9px; height: 9px; border-top: 2px solid; border-right: 2px solid; top: 9px; right: 9px }
+.flecha::after { width: 14px; height: 0; border-top: 2px solid; transform: rotate(-45deg) }
+.concepto:is(:hover,:focus-visible) .flecha { background: var(--tinta); color: var(--papel) }
+.concepto:is(:hover,:focus-visible) .nombre :is(h2,h3) { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em }
+.saltar {
+  position: absolute; top: 6px; left: 6px; z-index: 5; padding: .65rem .85rem;
+  color: var(--tinta); background: white; transform: translateY(-180%);
+}
+.saltar:focus { transform: none }
+.comparador { background: #fffaf0; overflow-wrap: anywhere }
+.comparador header,.comparador main { max-width: 1450px; margin-inline: auto; padding-inline: clamp(18px,4.5vw,78px) }
+.comparador header { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 1rem; border-bottom: 1px solid var(--tinta) }
+.comparador header img { width: 100px; height: auto; display: block }
+.comparador header a { display: inline-flex; align-items: center; min-height: 44px; padding-block: .65rem }
+.comparador main { padding-block: clamp(32px,5vw,74px) }
+.comparador .intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; gap: 6vw; padding-bottom: clamp(24px,3vw,44px) }
+.comparador h1 { margin: 0; font: 400 clamp(3.25rem,7vw,7rem)/.99 var(--display); letter-spacing: -.055em }
+.comparador .intro p { font-size: clamp(1.08rem,1.55vw,1.4rem); max-width: 38ch; margin: 0 }
+@media (min-width: 1200px) {
+  .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+@media (max-width: 640px) {
+  .galeria,.comparador .intro { grid-template-columns: 1fr }
+  .comparador .intro { gap: 16px }
+  .comparador header { min-height: 62px }
+  .comparador header img { width: 78px }
 }

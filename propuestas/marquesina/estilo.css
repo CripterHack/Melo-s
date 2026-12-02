@@ -1,14 +1,16 @@
-.marquesina { min-height: 100svh; display: flex; flex-direction: column; --vino: #4a191d; --crema: #fff4da; background: var(--crema); color: var(--vino) }
+.marquesina { min-height: 100svh; display: flex; flex-direction: column; --vino: #4a191d; --coral-claro: #ffa99d; --crema: #fff4da; background: var(--crema); color: var(--vino) }
+.marquesina main { flex: 1; display: flex; flex-direction: column }
 .ancho { width: min(91%, 1440px); margin-inline: auto }
 .salto { position: absolute; z-index: 8; top: 5px; left: 5px; padding: .65rem; background: var(--crema); transform: translateY(-160%) }
 .salto:focus { transform: none }
 :where(h1,h2,p) { margin: 0 }
-.mastil { background: var(--coral); border-bottom: 1px solid var(--vino) }
+.mastil { background: var(--coral-claro); border-bottom: 1px solid var(--vino) }
 .cabecera, .cabecera nav, .seleccion, .ciudades, .pie { display: flex; align-items: center; gap: 1rem }
-.cabecera { min-height: 70px }
+.cabecera,.cabecera nav,.ciudades,.pie { flex-wrap: wrap; row-gap: 0 }
+.cabecera { min-height: 70px; padding-block: 4px }
 .marca { display: flex; align-items: center; min-height: 44px }
 .marca img { width: clamp(94px, 8vw, 133px); height: auto }
-.descriptor,.origen { text-transform: uppercase; font-weight: 700; font-size: .78rem; letter-spacing: .085em; line-height: 1.15 }
+.descriptor,.origen { text-transform: uppercase; font-weight: 700; font-size: .83rem; letter-spacing: .085em; line-height: 1.15 }
 .descriptor { padding-left: .95rem; border-left: 1px solid }
 .cabecera nav { margin-left: auto; gap: clamp(10px,2vw,30px) }
 .cabecera a,.pie a,.localizar,.ver-carta { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; font-weight: 650 }
@@ -18,53 +20,56 @@
 html[data-city] .de-sede { display: inline-flex }
 .salida { width: 10px; height: 10px; border-top: 1.6px solid; border-right: 1.6px solid; position: relative }
 .salida::after { content: ""; position: absolute; right: -1px; top: 3px; width: 12px; height: 1.6px; background: currentColor; transform: rotate(-45deg) }
+.sin-js { padding-block: 1rem }
+.sin-js h1 { margin-bottom: .3em; font: 400 1.65rem/1.2 var(--display) }
 .boleteria { background: var(--crema); border-bottom: 1px solid var(--vino) }
 .seleccion { padding-block: 12px; flex-wrap: wrap }
-.seleccion h1 { margin-right: auto; font: 400 clamp(1.55rem,3vw,2.9rem)/1.1 var(--display); letter-spacing: -.06em }
+.seleccion h1 { min-width: 0; overflow-wrap: anywhere; margin-right: auto; font: 400 clamp(1.55rem,3vw,2.9rem)/1.1 var(--display); letter-spacing: -.06em }
 .ciudades { gap: 8px }
 .ciudades button,.ver-carta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1rem; gap: 1.2rem; font-weight: 700; border: 1px solid var(--vino); border-radius: 0; background: var(--vino); color: var(--crema); text-decoration: none }
 .ciudades button:hover,.ver-carta:hover { background: var(--sol); color: var(--vino) }
 .localizar { background: transparent; border: 0; padding: .4rem; text-decoration: underline; text-underline-offset: .2rem; color: inherit }
 .mira { width: 12px; height: 12px; border: 1.5px solid; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--crema); background: currentColor }
 .estado:not(:empty) { width: 100%; font-size: .95rem }
-.cartelera { background: var(--coral); padding-block: clamp(16px,2.4vw,36px); border-bottom: 1px solid }
-.marco { border: 2px solid var(--vino); box-shadow: 5px 5px 0 var(--vino); }
-.luces { height: 14px; background: radial-gradient(circle at center, #ffdf80 0 2.2px, transparent 2.8px) left center/24px 100% repeat-x, var(--vino) }
-.panel { position: relative; isolation: isolate; overflow: hidden; background: var(--coral) }
-.panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0 calc(25% - 1px), #68252833 calc(25% - 1px) 25%); z-index: -1 }
-.lamina { display: none; position: relative; min-height: clamp(360px,34vw,528px); align-items: center }
+.cartelera { flex: 1; display: flex; flex-direction: column; background: var(--coral); padding-block: clamp(16px,2.4vw,36px); border-bottom: 1px solid }
+.marco { flex: 1; display: flex; flex-direction: column; container-type: inline-size; border: 2px solid var(--vino); box-shadow: 5px 5px 0 var(--vino); }
+.luces { flex: none; height: 14px; background: radial-gradient(circle at center, #ffdf80 0 2.2px, transparent 2.8px) left center/24px 100% repeat-x, var(--vino) }
+.panel { flex: 1; display: grid; position: relative; isolation: isolate; overflow: hidden; background: var(--coral) }
+.panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0 calc(25% - 1px), #fff4da44 calc(25% - 1px) 25%); z-index: -1 }
+.lamina { display: none; position: relative; grid-template-columns: minmax(0,1fr) minmax(0,1.07fr); align-items: stretch; min-height: clamp(360px,34vw,528px) }
 .marco:has(input[value="big"]:checked) .big,
 .marco:has(input[value="melocoton"]:checked) .melocoton,
-.marco:has(input[value="helado"]:checked) .helado { display: flex }
-.titulos { position: relative; z-index: 1; padding: clamp(20px,3vw,52px) 0 clamp(24px,3vw,52px) clamp(26px,4.3vw,75px); width: 50% }
-.origen { margin-bottom: 15px; font-size: clamp(.7rem, .9vw, .88rem) }
-.lamina h2 { color: var(--crema); font: 400 clamp(6rem,9.6vw,11.2rem)/.79 var(--display); letter-spacing: -.077em; word-break: normal }
+.marco:has(input[value="helado"]:checked) .helado { display: grid }
+.titulos { position: relative; z-index: 1; align-self: center; min-width: 0; padding: clamp(24px,3.5vw,52px) 0 clamp(28px,3.5vw,52px) clamp(24px,4.3vw,75px) }
+.origen { display: table; max-width: 100%; margin-bottom: 15px; padding: .38em .75em; background: var(--vino); color: var(--crema); font-size: .82rem; overflow-wrap: anywhere }
+.lamina h2 { color: var(--vino); font: 400 clamp(4.7rem,9.3cqw,10.1rem)/.88 var(--display); letter-spacing: -.073em; overflow-wrap: anywhere }
 .lamina h2 span { color: var(--vino) }
-.lamina.melocoton h2,.lamina.helado h2 { font-size: clamp(4rem,7.7vw,8.7rem); overflow-wrap: anywhere }
-.sabor { margin: clamp(15px,2.1vw,30px) 0 0; max-width: 29ch; font-weight: 550; font-size: clamp(.95rem,1.35vw,1.24rem); line-height: 1.25 }
-.fotografia { position: absolute; top: 0; right: -2%; bottom: 0; width: 56%; display: flex; align-items: center; justify-content: flex-end }
-.fotografia::before { content: ""; z-index: -1; position: absolute; width: 80%; aspect-ratio: 1; right: 5%; top: 50%; transform: translateY(-50%); border: clamp(3px,.7vw,11px) double var(--vino); border-radius: 50%; background: var(--sol) }
-.fotografia img { width: 100%; height: 100%; object-fit: contain; object-position: right center }
+.lamina.melocoton h2,.lamina.helado h2,html[data-city="toluca"] .lamina h2 { font-size: clamp(3.15rem,7.5cqw,8.5rem) }
+.sabor { width: fit-content; max-width: 31ch; margin: clamp(16px,2.1vw,30px) 0 0; padding: .5em .8em; border-left: 3px solid var(--vino); background: var(--crema); font-weight: 550; font-size: clamp(1rem,1.35vw,1.24rem); line-height: 1.35; overflow-wrap: anywhere }
+.fotografia { position: relative; min-width: 0; align-self: stretch; display: grid; place-items: center }
+.fotografia::before { content: ""; z-index: -1; position: absolute; width: 90%; aspect-ratio: 1; top: 50%; right: -1%; transform: translateY(-50%); border: clamp(3px,.7vw,11px) double var(--vino); border-radius: 50%; background: var(--sol) }
+.fotografia img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: contain; object-position: right center }
 .big .fotografia img,.melocoton .fotografia img { object-position: left center; transform: scaleX(-1) }
-.helado .fotografia { right: 1% }
 .helado .fotografia img { object-position: center bottom; clip-path: inset(0 18% 0 0) }
+html[data-city="toluca"] .fotografia img { position: relative; width: 81%; height: auto; border: 6px solid var(--crema); outline: 1px solid var(--vino); box-shadow: 4px 5px 0 var(--vino); transform: rotate(3deg); clip-path: none }
 .sello,.vaca { position: absolute; z-index: 2 }
 .sello { width: clamp(52px,6vw,90px); top: 7%; right: 3% }
-.vaca { width: clamp(58px,7vw,105px); bottom: 4%; right: 46% }
+.vaca { width: clamp(58px,7vw,105px); bottom: 4%; right: 40% }
 .sello img,.vaca img,.personaje img { display: block; width: 100%; height: auto }
-.franja { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 0; border: 0; border-top: 2px solid var(--vino); min-width: 0; background: var(--crema) }
+.franja { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 0; border: 0; border-bottom: 2px solid var(--vino); min-width: 0; background: var(--crema) }
 .franja label { display: flex; align-items: center; justify-content: center; gap: .65rem; min-height: 56px; cursor: pointer; line-height: 1.1; text-align: center; font-size: clamp(.95rem,1.5vw,1.45rem); font-weight: 650 }
 .franja label+label { border-left: 1px solid }
 .franja label:has(:checked) { background: var(--vino); color: var(--crema) }
 .franja input { margin: 0; accent-color: var(--vino); width: 15px; height: 15px; flex: none }
 .franja label:has(:checked) input { accent-color: var(--sol) }
-.franja label:has(:focus-visible) { outline: 3px solid #1259a3; outline-offset: -4px }
+.franja label:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: -5px }
+.franja label:has(:focus-visible) input { outline: none; box-shadow: none }
 .modulo { padding-block: clamp(30px,5vw,72px) }
 .titulo-seccion { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 5px double }
-.titulo-seccion h2 { font: 400 clamp(2.25rem,5vw,5rem)/1 var(--display); letter-spacing: -.07em }
+.titulo-seccion h2 { min-width: 0; overflow-wrap: anywhere; font: 400 clamp(2.25rem,5vw,5rem)/1 var(--display); letter-spacing: -.07em }
 .personaje { width: 62px; margin-left:auto }
-.visita { background: var(--coral); border-block: 1px solid }
-footer { flex: 1; background: var(--vino); color: var(--crema) }
+.visita { background: var(--coral-claro); border-block: 1px solid }
+footer { flex: none; background: var(--vino); color: var(--crema) }
 .pie { justify-content: space-between; padding-block: 14px }
 .firma-pie { display: flex; align-items: center; gap: 1rem }
 .firma-pie > img { width: clamp(83px, 10vw, 155px); height: auto }
@@ -81,45 +86,39 @@ footer { flex: 1; background: var(--vino); color: var(--crema) }
 @media(max-width:620px){
   .cabecera { min-height: 54px; flex-wrap: wrap; gap: 6px 10px }
   .marca img { width: 83px }
-  .descriptor { font-size: .61rem; padding-left: .65rem }
-  .cabecera nav { gap: 12px; font-size: .91rem }
+  .descriptor { font-size: .81rem; padding-left: .65rem }
+  .cabecera nav { gap: 0 12px; font-size: .96rem }
   html[data-city] .descriptor { display: none }
   html[data-city] .instagram { display: none }
   .seleccion { padding-block: 12px 10px; gap: 6px 9px }
   .seleccion h1 { width: 100%; margin-bottom: 2px; font-size: 1.7rem }
   .ciudades button,.ver-carta { gap: .55rem; padding-inline: .75rem }
   .localizar { font-size: .87rem }
-  .lamina { min-height: clamp(280px,68vw,370px) }
-  .titulos { width: 51%; padding: 18px 0 18px 14px }
-  .origen { font-size: .67rem; letter-spacing: .04em; max-width: 14ch; margin-bottom: 13px }
-  .lamina h2 { font-size: clamp(3.75rem,13vw,5.5rem) }
-  .lamina.melocoton h2,.lamina.helado h2 { font-size: clamp(2.45rem,8.5vw,3.4rem) }
-  .sabor { font-size: .88rem; margin-top: 17px }
-  .fotografia { width: 52%; right: -1% }
-  .fotografia::before { width: 108%; right: -14%; top: 46% }
-  .fotografia img { height: 89%; object-position: center right }
-  .vaca { width: 39px; right: 15%; bottom: 5.5% }
-  .sello { width: 39px; top: 7%; right: 5% }
-  .franja label { min-height: 46px; gap: .35rem; font-size: .9rem }
-  .franja input { width: 12px; height: 12px }
   .luces { height: 10px; background-size: 17px 100%, auto }
 }
-@media(max-width:370px){
+@container (max-width: 36rem) {
+  .lamina { min-height: 0; grid-template-columns: minmax(0,1fr) }
+  .titulos { padding: clamp(15px,4.5cqw,26px) clamp(14px,5cqw,26px) 0 }
+  .origen { margin-bottom: 11px }
+  .lamina h2,.lamina.melocoton h2,.lamina.helado h2,html[data-city="toluca"] .lamina h2 { font-size: clamp(2.55rem,15.2cqw,5.3rem); line-height: 1 }
+  .lamina br { display: none }
+  .sabor { margin-top: 9px }
+  .fotografia { justify-self: end; width: 77%; min-height: clamp(138px,49cqw,230px); margin-top: 9px }
+  .fotografia::before { width: 98%; top: 68%; right: -9% }
+  .sello { width: clamp(37px,10cqw,56px); top: auto; left: 5%; bottom: clamp(75px,22cqw,100px) }
+  .vaca { width: clamp(40px,12cqw,65px); left: 6%; right: auto; bottom: 3% }
+  .franja label { min-height: 46px; padding: .38em .22em; gap: .3rem; font-size: .95rem; overflow-wrap: anywhere }
+  .franja input { width: 14px; height: 14px }
+  html[data-city="toluca"] .fotografia img { width: 79%; margin-block: 12px }
+}
+@container (max-width: 17rem) {
+  .franja { grid-template-columns: minmax(0,1fr) }
+  .franja label { justify-content: start; padding: .4em .8em; text-align: left }
+  .franja label+label { border-left: 0; border-top: 1px solid }
+}
+@media(max-width:370px) {
   .seleccion { gap: 4px 6px }
   .ciudades { gap: 5px }
-  .ciudades button { padding-inline: .6rem; font-size: .91rem }
+  .ciudades button { padding-inline: .6rem }
   .localizar { padding-inline: 0 }
-}
-@media (max-width:620px) and (min-height:670px) {
-  .lamina { min-height: clamp(345px,calc(100svh - 350px),525px) }
-  .titulos { align-self: start; width: 75%; padding-top: 24px }
-  .origen { max-width: none }
-  .lamina h2 { font-size: clamp(4.1rem,15vw,5.7rem) }
-  .lamina.melocoton h2,.lamina.helado h2 { font-size: clamp(2.7rem,10.3vw,4.2rem) }
-  .sabor { max-width: 17ch; margin-top: 12px }
-  .fotografia { top: auto; bottom: 0; width: 77%; height: 57% }
-  .fotografia::before { right: -12%; top: 60% }
-  .fotografia img { height: 100% }
-  .sello { width: 48px }
-  .vaca { left: 6%; right: auto; width: 48px }
 }

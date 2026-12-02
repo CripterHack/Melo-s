@@ -6,12 +6,24 @@
   <meta name="theme-color" content="#fb5e54">
   <meta name="description" content="Explora la marquesina de Melo’s. Elige Toluca o CDMX para ver la carta de tu sucursal y planear tu visita.">
   <title>La marquesina · Melo’s Vegan Snacks &amp; Burgers</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/icono.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="La marquesina · Melo’s Vegan Snacks &amp; Burgers">
+  <meta property="og:description" content="Explora la marquesina de Melo’s. Elige Toluca o CDMX para ver la carta de tu sucursal y planear tu visita.">
+  <meta property="og:url" content="https://cripterhack.github.io/Melo-s/propuestas/marquesina/">
+  <meta property="og:image" content="https://cripterhack.github.io/Melo-s/propuestas/vistas/marquesina.webp">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="556">
+  <meta property="og:image:alt" content="Portada de La marquesina">
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="./estilo.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
+  <script defer src="./cartelera.js"></script>
+  <noscript><style>[data-city-gate] { display: none }</style></noscript>
 </head>
 <body class="marquesina">
   <a class="salto" href="#inicio">Ir al contenido</a>
@@ -40,34 +52,34 @@
         <a class="ver-carta" href="#menu">Ver la carta <span aria-hidden="true">↓</span></a>
         <button class="localizar" type="button" data-change-city>Cambiar de ciudad</button>
       </div>
-      <noscript><p class="ancho">Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o pregunta por Toluca en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></noscript>
+      <noscript><div class="ancho sin-js"><h1>¿Dónde te esperamos?</h1><p>Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o pregunta por Toluca en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></div></noscript>
     </section>
 
     <section class="cartelera" aria-label="Productos destacados de la carta de CDMX">
       <div class="ancho marco">
         <div class="luces" aria-hidden="true"></div>
+        <fieldset class="franja">
+          <legend class="melos-sr-only">Elige el producto de la marquesina</legend>
+          <label><input type="radio" name="producto" value="big" aria-controls="producto-big" aria-describedby="sabor-big" checked><span>Big Melo</span></label>
+          <label><input type="radio" name="producto" value="melocoton" aria-controls="producto-melocoton" aria-describedby="sabor-melocoton"><span>Melocotón</span></label>
+          <label><input type="radio" name="producto" value="helado" aria-controls="producto-helado" aria-describedby="sabor-helado"><span>Helado</span></label>
+        </fieldset>
         <div class="panel">
-          <article class="lamina big">
-            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Big<br>Melo<span>.</span></h2><p class="sabor">Doble carne vegetal, doble queso y cebolla caramelizada.</p></div>
+          <article class="lamina big" id="producto-big" data-toluca-foto="clasica" data-toluca-nombre="Clásica">
+            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Big <br>Melo<span aria-hidden="true">.</span></h2><p class="sabor" id="sabor-big">Doble carne vegetal, doble queso y cebolla caramelizada.</p></div>
             <div class="fotografia"><img src="../assets/producto/big-melo.webp" width="850" height="492" alt="La Big Melo con doble queso, presentada en una mano" fetchpriority="high"></div>
           </article>
-          <article class="lamina melocoton">
-            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Melo<wbr>cotón<span>.</span></h2><p class="sabor">Poio frito con salsa de melocotón y un toque picante.</p></div>
-            <div class="fotografia"><img src="../assets/producto/melocoton.webp" width="850" height="823" alt="Meloburger Melocotón con poio frito y lechuga"></div>
+          <article class="lamina melocoton" id="producto-melocoton" data-toluca-foto="papas" data-toluca-nombre="Papas Melo’s">
+            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Melo<wbr>cotón<span aria-hidden="true">.</span></h2><p class="sabor" id="sabor-melocoton">Poio frito con salsa de melocotón y un toque picante.</p></div>
+            <div class="fotografia"><img src="../assets/producto/melocoton.webp" width="850" height="823" loading="lazy" decoding="async" alt="Meloburger Melocotón con poio frito y lechuga"></div>
           </article>
-          <article class="lamina helado">
-            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Helado<span>.</span></h2><p class="sabor">Un cono sencillo o doble para cerrar la comida.</p></div>
-            <div class="fotografia"><img src="../assets/producto/helado.webp" width="850" height="701" alt="Cono de helado de la carta de Melo’s"></div>
+          <article class="lamina helado" id="producto-helado" data-toluca-foto="meloparty" data-toluca-nombre="Meloparty">
+            <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Helado<span aria-hidden="true">.</span></h2><p class="sabor" id="sabor-helado">Un cono sencillo o doble para cerrar la comida.</p></div>
+            <div class="fotografia"><img src="../assets/producto/helado.webp" width="850" height="701" loading="lazy" decoding="async" alt="Cono de helado de la carta de Melo’s"></div>
           </article>
           <div class="sello" data-melo-motion><img src="../assets/menu/sello-animales.webp" alt="Vegan for the animals"></div>
           <div class="vaca" data-melo-motion><img src="../assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308"></div>
         </div>
-        <fieldset class="franja">
-          <legend class="melos-sr-only">Elige el producto de la marquesina</legend>
-          <label><input type="radio" name="producto" value="big" checked><span>Big Melo</span></label>
-          <label><input type="radio" name="producto" value="melocoton"><span>Melocotón</span></label>
-          <label><input type="radio" name="producto" value="helado"><span>Helado</span></label>
-        </fieldset>
         <div class="luces" aria-hidden="true"></div>
       </div>
     </section>
@@ -78,6 +90,6 @@
       <section class="modulo" id="contacto"><div class="ancho"><div class="titulo-seccion"><h2>Tu recadito.</h2></div><div data-contact></div></div></section>
     </div>
   </main>
-  <footer><div class="ancho pie"><div class="firma-pie"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"><span class="gallina-pie" data-melo-motion><img src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt=""></span></div><a href="../comparar.html">Comparar propuestas <span class="salida" aria-hidden="true"></span></a></div></footer>
+  <footer><div class="ancho pie"><div class="firma-pie"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"><span class="gallina-pie" data-melo-motion><img src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt=""></span></div><a data-gallery-return href="../comparar.html#propuesta-marquesina">Comparar propuestas <span class="salida" aria-hidden="true"></span></a></div></footer>
 </body>
 </html>

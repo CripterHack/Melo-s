@@ -6,9 +6,20 @@
   <meta name="theme-color" content="#10291f">
   <meta name="description" content="Las Meloburgers en primer plano. Elige Toluca o CDMX para consultar la carta de Melo’s, planear tu visita o escribirnos.">
   <title>La sesión · Melo’s Vegan Snacks &amp; Burgers</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/icono.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="La sesión · Melo’s Vegan Snacks &amp; Burgers">
+  <meta property="og:description" content="Las Meloburgers en primer plano. Elige Toluca o CDMX para consultar la carta de Melo’s, planear tu visita o escribirnos.">
+  <meta property="og:url" content="https://cripterhack.github.io/Melo-s/propuestas/sesion/">
+  <meta property="og:image" content="https://cripterhack.github.io/Melo-s/propuestas/vistas/sesion.webp">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="556">
+  <meta property="og:image:alt" content="Portada de La sesión">
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
   <link rel="stylesheet" href="estilo.css">
+  <noscript><style>.s-choice { display: none }</style></noscript>
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
@@ -30,6 +41,10 @@
 
   <main id="inicio">
     <section class="s-spotlight" aria-labelledby="s-titulo">
+      <picture class="s-scene" aria-hidden="true">
+        <source media="(max-width: 560px)" srcset="escena-movil.webp">
+        <img src="escena.webp" width="1024" height="688" alt="">
+      </picture>
       <div class="s-hero-inner">
         <div class="s-copy">
           <p class="s-kicker">Meloburger</p>
@@ -37,12 +52,12 @@
           <p class="s-ingredients">Carne vegetal, queso y cebolla caramelizada.</p>
         </div>
         <div class="s-photo">
-          <img class="s-burger" data-melo-motion src="../assets/producto/clasica.webp" width="850" height="709" fetchpriority="high" alt="Una mano sostiene la Meloburger Clásica con queso y vegetales.">
+          <img class="s-burger" data-melo-motion src="../assets/producto/clasica.webp" srcset="clasica-movil.webp 568w, ../assets/producto/clasica.webp 850w" sizes="(max-width: 560px) 66vw, (min-width: 1573px) 756px, 49vw" width="850" height="709" fetchpriority="high" alt="Una mano sostiene la Meloburger Clásica con queso y vegetales.">
         </div>
       </div>
     </section>
 
-    <div id="elegir" class="s-lobby">
+    <div id="elegir" class="s-lobby" tabindex="-1">
       <div class="s-bound s-choice" data-city-gate>
         <div class="s-question">
           <p class="s-kicker">Encuentra tu Melo’s</p>
@@ -75,6 +90,6 @@
     </div>
   </main>
 
-  <footer><div class="s-bound s-footer"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"><a href="../comparar.html">Comparar propuestas <span class="s-arrow" aria-hidden="true">↗</span></a></div></footer>
+  <footer><div class="s-bound s-footer"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"><a data-gallery-return href="../comparar.html#propuesta-sesion">Comparar propuestas <span class="s-arrow" aria-hidden="true">↗</span></a></div></footer>
 </body>
 </html>

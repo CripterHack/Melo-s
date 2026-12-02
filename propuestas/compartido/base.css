@@ -1,12 +1,12 @@
 @font-face {
   font-family: Outfit;
-  src: url("../assets/fuentes/Outfit.ttf") format("truetype");
+  src: url("../assets/fuentes/Outfit.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Young Serif";
-  src: url("../assets/fuentes/young-400.ttf") format("truetype");
+  src: url("../assets/fuentes/young-400.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -30,8 +30,9 @@ button { cursor: pointer }
 a { color: inherit; text-underline-offset: .2em }
 [hidden] { display: none !important }
 :focus-visible { outline: 3px solid #174e98; outline-offset: 3px; box-shadow: 0 0 0 3px #fffef8 }
-[data-location-status]:empty { display: none }
+[data-location-status][role="status"]:empty { display: block; position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%) }
 [data-location-status] { max-width: 44ch; line-height: 1.4 }
+[data-locate][aria-disabled="true"] { cursor: progress }
 section[id] { scroll-margin-top: 1.25rem }
 
 /* Las propuestas comparten los mismos datos y componentes. */
@@ -39,10 +40,10 @@ section[id] { scroll-margin-top: 1.25rem }
 .menu-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.25rem 0 1.7rem }
 .menu-tabs button { min-height: 44px; padding: .5rem 1rem; font: 600 .96rem var(--sans); border: 1.25px solid currentColor; border-radius: 3rem; background: transparent; color: inherit }
 .menu-tabs button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta) }
-.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); align-items: stretch; gap: 1rem }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: stretch; gap: 1rem }
 .dish-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 130px; padding: 1.25rem; border: 1px solid var(--regla-suave); background: var(--papel); color: var(--tinta); border-radius: .65rem }
 .dish-card img, img.dish-photo { display: block; object-fit: contain; width: 100%; height: clamp(145px, 16vw, 190px); margin: .45rem auto 1rem }
-.dish-info { display: grid; gap: .45rem; align-content: start }
+.dish-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; align-content: start; overflow-wrap: anywhere }
 .dish-info h3 { font: 400 clamp(1.35rem, 2.2vw, 1.8rem)/1.06 var(--display); letter-spacing: -.035em; margin: 0 }
 .dish-info p { margin: 0 }
 .dish-description { font: 400 1rem/1.45 var(--sans) }
@@ -51,7 +52,7 @@ section[id] { scroll-margin-top: 1.25rem }
 .menu-note, .message-hint, .message-status { font: 400 .94rem/1.45 var(--sans) }
 .menu-note { max-width: 70ch }
 .visit-address { font: 600 1.2rem/1.32 var(--sans); font-style: normal; max-width: 31ch }
-.visit-hours { margin: 1rem 0; line-height: 1.55 }
+.visit-hours { container: horarios / inline-size; min-width: 0; margin: 1rem 0; line-height: 1.55 }
 .visit-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650 }
 .message-form { display: grid; gap: 1rem; font: 400 1rem/1.4 var(--sans); width: 100%; max-width: 56rem }
 .message-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem }
@@ -74,8 +75,12 @@ section[id] { scroll-margin-top: 1.25rem }
   .menu-tabs button { padding-inline: .75rem }
 }
 .melos-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-.visit-times { display: grid; grid-template-columns: auto auto; gap: .2rem 2rem; justify-content: start }
+.visit-times { display: grid; grid-template-columns: minmax(0,max-content) minmax(0,max-content); gap: .2rem 1rem; overflow-wrap: anywhere }
 .visit-times dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums }
+@container horarios (max-width: 13rem) {
+  .visit-times { grid-template-columns: minmax(0, 1fr); row-gap: 0 }
+  .visit-times dd { margin-bottom: .6rem; text-align: start }
+}
 
 /* La nota manuscrita de las campañas se convierte en un recado que sí se puede editar. */
 .message-form { max-width: 67rem; grid-template-columns: minmax(0, .85fr) minmax(0, 1.45fr); align-items: start; column-gap: clamp(20px, 4vw, 65px); row-gap: .7rem }
@@ -91,7 +96,8 @@ section[id] { scroll-margin-top: 1.25rem }
   background: var(--cielo) url("../assets/figuras/gallina-con-vaso.png") center / auto 85% no-repeat;
   border: 2px dashed var(--verde);
 }
-.message-recipient { padding: 0 64px .7rem 0; margin: 0 0 .9rem; border-bottom: 1px solid #b9ad99; color: var(--verde); font: 400 clamp(1.35rem, 2.5vw, 2.2rem)/1.15 var(--display); letter-spacing: -.035em }
+.message-recipient { padding: 0 64px .7rem 0; margin: 0 0 .9rem; border-bottom: 1px solid #b9ad99; color: var(--verde); font: 400 clamp(1.35rem, 2.5vw, 2.2rem)/1.15 var(--display); letter-spacing: -.035em; overflow-wrap: anywhere }
+.message-field, .message-actions :is(a, button), .menu-tabs button, .visit-address { max-width: 100%; overflow-wrap: anywhere }
 .message-form .message-postcard textarea { min-height: 8.25rem; line-height: 1.55; background: #fffdf6 }
 .message-hint,.message-actions,.message-status { grid-column: 1; margin-block: 0 }
 .message-actions button:disabled { opacity: .65; cursor: default }

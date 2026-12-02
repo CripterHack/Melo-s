@@ -4,6 +4,7 @@
 
   const deliveryChat = 'https://wa.me/527205916652';
   const instagramProfile = 'https://www.instagram.com/melos.vegan/';
+  const sessions = new Map();
 
   function makeElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -42,6 +43,8 @@
   }
 
   function mountGenerator(mount, city, dishNames = []) {
+    if (!sessions.has(city.key)) sessions.set(city.key, {intent: 'entrega', dish: '', drafts: new Map()});
+    const session = sessions.get(city.key);
     const form = makeElement('form', 'message-form');
     form.setAttribute('aria-label', 'Generador de mensajes para Melo’s ' + city.name);
     form.addEventListener('submit', event => event.preventDefault());
@@ -69,11 +72,14 @@
     const copy = makeElement('button', '', 'Copiar mensaje');
     copy.type = 'button';
     const hint = makeElement('p', 'message-hint');
+    hint.id = 'indicacion-mensaje-' + city.key;
+    draft.setAttribute('aria-describedby', hint.id);
     const status = makeElement('p', 'message-status');
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
 
-    const drafts = new Map();
+    intent.value = session.intent;
+    dish.value = session.dish;
     let currentChoice;
     let revision = 0;
 
@@ -81,9 +87,18 @@
       const message = draft.value.trim();
       copy.disabled = !message;
       whatsapp.hidden = intent.value !== 'entrega' || !message;
-      whatsapp.href = deliveryChat + '?text=' + encodeURIComponent(message);
+      const destination = new URL(deliveryChat);
+      destination.searchParams.set('text', message);
+      whatsapp.href = destination.href;
       instagram.hidden = intent.value === 'entrega';
-      status.textContent = '';
+      let guidance = 'Escribe tu recadito para poder compartirlo.';
+      if (message) {
+        guidance = intent.value === 'entrega'
+          ? 'El WhatsApp de entregas de Melo’s se abrirá con tu mensaje listo para revisar.'
+          : 'Copia tu mensaje y pégalo en un mensaje directo a @melos.vegan.';
+      }
+      if (hint.textContent !== guidance) hint.textContent = guidance;
+      if (status.textContent) status.textContent = '';
       revision++;
     }
 
@@ -91,13 +106,10 @@
       const canPickDish = intent.value !== 'visita' && dish.length > 1;
       const dishName = canPickDish ? dish.value : '';
       dishField.hidden = !canPickDish;
-      const next = JSON.stringify([intent.value, dishName]);
-      if (currentChoice !== undefined) drafts.set(currentChoice, draft.value);
-      currentChoice = next;
-      draft.value = drafts.get(next) ?? createDraft(city.name, intent.value, dishName);
-      hint.textContent = intent.value === 'entrega'
-        ? 'El WhatsApp de entregas de Melo’s se abrirá con tu mensaje listo para revisar.'
-        : 'Copia tu mensaje y pégalo en un mensaje directo a @melos.vegan.';
+      session.intent = intent.value;
+      session.dish = dish.value;
+      currentChoice = JSON.stringify([intent.value, dishName]);
+      draft.value = session.drafts.get(currentChoice) ?? createDraft(city.name, intent.value, dishName);
       syncLinks();
     }
 
@@ -129,11 +141,16 @@
       if (choice.dish !== undefined) {
         if (!dishNames.includes(choice.dish)) return;
         dish.value = choice.dish;
+      } else if (choice.intent === 'carta') {
+        dish.value = '';
       }
       intent.value = choice.intent;
       updateDraft();
     });
-    draft.addEventListener('input', syncLinks);
+    draft.addEventListener('input', () => {
+      session.drafts.set(currentChoice, draft.value);
+      syncLinks();
+    });
     intent.addEventListener('change', updateDraft);
     dish.addEventListener('change', updateDraft);
     copy.addEventListener('click', copyDraft);

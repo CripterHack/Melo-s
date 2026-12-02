@@ -1,25 +1,24 @@
-body { --crema: #fffaf0; --bosque: #193f34; background: var(--crema); color: var(--tinta) }
+body { --crema: #fffaf0; --bosque: #193f34; background: var(--crema); color: var(--tinta); overflow-wrap: anywhere }
 .ancho { width: min(100% - clamp(36px, 9vw, 150px), 1390px); margin-inline: auto }
 html { scroll-padding-top: 1rem }
 .cabecera { border-bottom: 1px solid var(--tinta) }
-.mastil, nav, .nombre, .encabezado, .recursos { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem }
+.mastil, .mastil nav, .encabezado, .recursos { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem }
 .mastil { min-height: 72px }
 .logo { display: flex; width: 104px; min-height: 44px; align-items: center }
 .logo img { width: 100%; height: auto }
-nav a,.recursos a { font-weight: 550; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px }
-nav a { text-decoration: none }
-nav a:hover, .nombre:hover { text-decoration: underline }
-.saltar { position: absolute; top: 4px; left: 4px; z-index: 5; padding: .6rem; background: white; transform: translateY(-160%) }
-.saltar:focus { transform: none }
+.mastil nav a,.recursos a { font-weight: 550; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px }
+.mastil nav a { text-decoration: none; padding-inline: .25rem }
+.mastil nav a:hover { text-decoration: underline }
 h1,h2,h3,p,figure,dl,dd { margin: 0 }
-h1,h2,.nombre h3 { font: 400 2rem/1 var(--display); letter-spacing: -.055em }
+h1,h2 { font: 400 2rem/1 var(--display); letter-spacing: -.055em }
 h1 { font-size: clamp(4rem,7.5vw,8rem); line-height: .91; margin: 16px 0 20px }
 h1 em { font-style: normal; color: var(--bosque) }
 h2 { font-size: clamp(2.4rem,4vw,4.6rem) }
 .portada { border-bottom: 1px solid; background: #ffefd6; overflow: hidden }
-.apertura { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px,7vw,120px); padding-block: clamp(30px,3.4vw,62px) }
+.apertura { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); align-items: center; gap: clamp(24px,7vw,120px); padding-block: clamp(30px,3.4vw,62px) }
 .ubicaciones,.rotulo,.plato figcaption { font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase }
 .ubicaciones { display: flex; align-items:center; gap: 10px }
+.apertura > *, .alcance > *, .futuro > *, .capacidades > div > * { min-width: 0 }
 .ubicaciones span { color: #a73024; font-size: 1.1rem }
 .bajada { max-width: 38ch; font-size: clamp(1.03rem,1.35vw,1.28rem); line-height: 1.4 }
 .boton { display: inline-flex; min-height: 44px; padding: .78rem 1.22rem; border-radius: 40px; align-items: center; gap: 18px; background: var(--bosque); color: var(--papel); font-weight: 650; text-decoration: none; margin-top: 20px }
@@ -29,23 +28,11 @@ h2 { font-size: clamp(2.4rem,4vw,4.6rem) }
 .circulo { position: absolute; background: var(--sol); width: 56%; aspect-ratio: 1; left: 29%; top: -6%; border-radius: 50% }
 .burger { position: absolute; width: 84%; height: 105%; object-fit: contain; right: -4%; top: 6%; }
 .vaca { position: absolute; left: 6%; bottom: 10%; width: 13%; height: auto }
-.plato figcaption { padding: 8px 13px; border-top: 1px solid; display: flex; justify-content: space-between; gap: 12px }
+.plato figcaption { padding: 8px 13px; border-top: 1px solid; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25em 12px }
 .plato figcaption span { font-weight: 450; text-transform: none; letter-spacing: 0 }
 .seccion, .alcance,.futuro { padding-block: clamp(38px,5vw,82px) }
 .encabezado { align-items: end; margin-bottom: 23px }
 .encabezado p { max-width: 32ch }
-.galeria { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(15px,2.2vw,34px) }
-.concepto { display: block; text-decoration: none }
-.vista { border: 1px solid #534b3f; overflow: hidden; background: var(--papel); }
-.vista img { display: block; width: 100%; height: auto }
-.nombre { margin: 16px 0 9px; gap: .6rem }
-.nombre h3 { font-size: clamp(1.6rem,2.6vw,2.75rem) }
-.flecha { display: grid; place-items: center; width: 33px; height: 33px; flex: none; color: var(--tinta); border: 1px solid; border-radius: 50%; position: relative; font-size: 0 }
-.flecha::before, .flecha::after { content: ""; position: absolute }
-.flecha::before { width: 10px; height: 10px; border-top: 2px solid; border-right: 2px solid; top: 9px; right: 9px }
-.flecha::after { width: 15px; height: 2px; background: currentColor; transform: rotate(-45deg) }
-.concepto:hover .flecha,.concepto:focus-visible .flecha { color: var(--papel); background: var(--bosque) }
-.concepto p { max-width: 41ch; line-height: 1.48 }
 .franja { background: var(--bosque); color: var(--papel) }
 .alcance { display: grid; grid-template-columns: .85fr 1.35fr; gap: clamp(28px,6vw,100px) }
 .nota { margin-top: 18px; max-width: 30ch }
@@ -62,25 +49,21 @@ h2 { font-size: clamp(2.4rem,4vw,4.6rem) }
 footer { border-top: 1px solid var(--tinta) }
 .recursos { padding-block: 18px }
 .recursos h2 { font: 650 1.15rem var(--sans); letter-spacing: 0 }
-.recursos div { display: flex; gap: clamp(12px,2.4vw,32px); flex-wrap: wrap }
+.recursos nav { display: flex; gap: clamp(12px,2.4vw,32px); flex-wrap: wrap }
 @media(max-width: 760px) {
   .ancho { width: calc(100% - 36px) }
-  .mastil { min-height: 61px; gap: 8px }
-  nav { gap: 12px } nav a { font-size: .88rem }
+  .mastil { min-height: 61px; gap: 8px; flex-wrap: wrap; padding-block: 5px }
+  .mastil nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px }
+  .mastil nav a { font-size: .94rem }
   .logo { width: 74px }
-  .apertura { gap: 24px; grid-template-columns: 1.05fr .95fr }
-  .galeria { grid-template-columns: 1fr }
-  .concepto { display: grid; grid-template-columns: minmax(100px, .85fr) 1.2fr; gap: 0 18px; align-content: start; padding-top: 17px; border-top: 1px solid #b6a997 }
-  .vista { grid-row: 1 / span 2; align-self: start }
-  .nombre { margin: 0 0 8px; align-self: start }
-  .concepto p { font-size: .95rem }
+  .apertura { gap: 24px }
   .encabezado,.recursos { align-items: start; flex-direction: column; gap: 12px }
   .encabezado p { max-width: 100% }
   .alcance, .futuro { grid-template-columns: 1fr }
   .alcance h2 br { display:none }
   .nota { max-width: 50ch }
-  .lamina { min-height: 195px }
-  .lamina img { max-height: 140px; width: auto }
+  .lamina { min-height: 195px; padding-inline-end: clamp(78px,25%,170px) }
+  .lamina img { width: clamp(57px,19%,105px); height: auto }
 }
 @media(max-width: 510px) {
   .apertura { grid-template-columns: 1fr; gap: 26px; padding-block: 26px 28px }
@@ -91,23 +74,12 @@ footer { border-top: 1px solid var(--tinta) }
   .vaca { width: 10% }
   .plato { max-width: 390px; width: calc(100% - 9px); justify-self: center }
   .bajada { max-width: 33ch }
-  .galeria { gap: 25px }
-  .concepto { display: block; border: none; padding-top: 0 }
-  .nombre { margin: 12px 0 6px }
-  .nombre h3 { font-size: 2rem }
   .capacidades>div { grid-template-columns: 1fr; gap: 6px }
-  .recursos div { gap: 0 18px }
+  .recursos nav { gap: 0 18px }
   .plato figcaption { padding-block: 6px }
 }
-@media(max-width:350px){nav{gap:8px}.logo{width:60px}nav a{font-size:.81rem}}
-.acciones { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; align-items: center; margin-top: 20px }
-.acciones .boton { margin-top: 0 }
-.acciones > a { display: inline-flex; align-items: center; min-height: 44px }
-.archivo { padding-top: 24px; border-top: 1px solid #a69b88 }
-@media (min-width: 761px) {
-  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(30px, 4vw, 56px) }
-}
-@media (min-width: 1080px) {
-  .archivo .galeria { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px }
-  .archivo .nombre h3 { font-size: 1.7rem }
+@media(max-width:350px) { .logo { width: 60px } .mastil nav a { font-size: .88rem } }
+@media (forced-colors: active) {
+  .franja { background: Canvas; color: CanvasText; border-block: 1px solid }
+  .boton { background: Canvas; color: LinkText; border: 1px solid; text-decoration: underline }
 }

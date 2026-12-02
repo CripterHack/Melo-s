@@ -43,14 +43,15 @@
 
   choices.addEventListener("change", event => showChoice(event.target));
   document.addEventListener("melos:ciudad", event => loadCity(event.detail.city));
-  prepareLink.addEventListener("click", () => {
+  prepareLink.addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const choice = choices.querySelector("input:checked");
     const form = document.querySelector("[data-contact] form");
     if (!choice || !form) return;
     form.dispatchEvent(new CustomEvent("melos:consulta", {
       detail: { intent: "entrega", dish: choice.value }
     }));
-    requestAnimationFrame(() => form.querySelector("textarea").focus({preventScroll: true}));
+    requestAnimationFrame(() => form.querySelector("textarea").focus());
   });
 
   loadCity(document.documentElement.dataset.city);
