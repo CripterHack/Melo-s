@@ -4,7 +4,15 @@
 
 Se revisaron la presentación, el comparador y las ocho propuestas. Cada diseño se probó desde el selector inicial y con ambas sucursales. La versión de referencia fue el commit `095d9e5`.
 
-## Ampliación de comunidad y contacto
+## Contenido común para comparar los diseños
+
+Las ocho propuestas comparten carta, visita, servicios, recaditos por platillo, galería local, feed de Instagram, invitación a etiquetar a Melo’s en stories y memorama. Las cuatro fotografías de las sedes y las ocho publicaciones de Instagram se muestran en el mismo orden. Cada restaurante se identifica en las fotos, con sus créditos. El memorama ofrece tres o cuatro parejas, incorporando la hamburguesa corazón de la carta.
+
+La comparación se centra en composición, tipografía, color, personajes y tratamiento de las imágenes. Los destacados especiales de cada portada siguen siendo expresiones visuales del catálogo de platillos común.
+
+Se verificaron las dos modalidades del memorama y el contacto en ambas ciudades en Chromium, Firefox y WebKit. Las ocho propuestas permiten copiar `@melos.vegan` o consultar el perfil oficial, y la galería y la invitación en stories permanecen disponibles sin JavaScript. El empaquetado automático comprueba la presencia de las secciones comunes antes del despliegue.
+
+## Ampliación de comunidad y contacto (etapa anterior)
 
 Cada propuesta abre el álbum con una publicación distinta. Las ocho piezas provienen de @melos.vegan o de colaboraciones verificadas de la cuenta. Las fotos de la selección se sirven localmente, con fecha, sucursal cuando consta, crédito y enlace a la pieza original. El visitante puede pedir que se cargue el perfil oficial dentro de la página. Los textos editoriales retoman historias concretas, como la respuesta de la cocina a quienes pidieron las Flaming Hot en Toluca y la invitación de la familia Melo’s para la apertura en la Roma. [Inventario con fuentes](../propuestas/assets/instagram/README.md)
 

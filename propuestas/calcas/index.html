@@ -76,7 +76,7 @@
     </div>
 
     <nav class="tira-calcas" aria-label="Explorar la familia Melo’s">
-      <div class="ancho"><a href="#comunidad">Ver el álbum</a><a class="enlace-juego" href="#memorama">Jugar memorama</a></div>
+      <div class="ancho"><a href="#galeria">Galería</a><a href="#comunidad">Instagram</a><a class="enlace-juego" href="#juego">Jugar memorama</a><a href="#stories">Comparte tu visita</a></div>
     </nav>
     <div data-branch-content hidden>
       <section class="ancho contenido" id="menu"><h2>La carta de <span data-city-name></span>.</h2><div data-menu></div></section>
@@ -97,16 +97,49 @@
         <div><h2 id="animales">Por los animales.</h2><p>Por ellos cocinamos vegano, en Toluca y en la Roma.</p></div>
       </div>
     </section>
-    <section class="juego-calcas" id="memorama" aria-labelledby="titulo-memorama">
-      <div class="ancho juego-doble">
+    <section class="juego-calcas" id="juego" aria-labelledby="titulo-memorama">
+      <div class="ancho juego-doble" id="memorama">
         <div><h2 id="titulo-memorama">El memorama de las calcas.</h2><p>¿Reconoces a la gallina con su vaso? Voltea las calcas y reúne las parejas de la carta.</p></div>
         <div data-juego-melos></div>
+      </div>
+    </section>
+    <section class="galeria-local" data-edicion="calcas" id="galeria" aria-labelledby="fotos-local-titulo">
+      <div class="fotos-inner">
+        <div class="fotos-cabecera">
+          <h2 class="fotos-titulo" id="fotos-local-titulo">De cerca, en Melo’s.</h2>
+          <div class="fotos-intro"><p>Un vistazo a nuestras mesas, los espacios y los antojos en Toluca y la Roma.</p><a href="#comunidad">Más historias en Instagram <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="fotos-sedes">
+          <section class="fotos-sede"><h3>Toluca · Morelos</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+            </div>
+          </section>
+          <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
     <section class="ancho contenido album-calcas" id="comunidad" aria-labelledby="album-titulo">
       <div class="album-cabecera"><div><h2 id="album-titulo">El álbum de Melo’s.</h2><p>Las Flaming Hot se quedaron en la carta de Toluca porque ustedes las pidieron. ¿Qué otro antojo te gustaría ver en la carta?</p></div>
         <a href="https://www.instagram.com/melos.vegan/">Cuéntanos en @melos.vegan <span aria-hidden="true">↗</span></a></div>
-      <div data-feed-melos data-portada="Df8A3iStiYL"></div>
+      <div data-feed-melos></div>
+    </section>
+    <section class="story-calcas" id="stories" aria-labelledby="story-calcas-titulo">
+      <div class="ancho story-calcas-tarjeta">
+        <div class="story-calcas-icon"><img src="../assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="" data-melo-motion loading="lazy"></div>
+        <div>
+          <h2 id="story-calcas-titulo">¡Que salgas en la foto!</h2>
+          <p>Cuando vengas a Melo’s, comparte una foto de tu visita en tus stories de Instagram y etiqueta a @melos.vegan.</p>
+          <div class="story-actions"><a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan <span aria-hidden="true">↗</span></a><button type="button" data-copy-handle hidden>Copiar @melos.vegan</button></div>
+          <p class="story-status" data-story-status role="status"></p>
+        </div>
+      </div>
     </section>
   </main>
   <footer><div class="ancho final"><img src="../assets/marca.png" width="559" height="152" alt="Melo’s"><a data-gallery-return href="../comparar.html#propuesta-calcas">Comparar propuestas <i class="flecha" aria-hidden="true"></i></a></div></footer>

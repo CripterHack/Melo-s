@@ -18,14 +18,16 @@
   <meta property="og:image:alt" content="Portada de El pliego">
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/comunidad.css">
+  <link rel="stylesheet" href="../compartido/juego.css">
   <link rel="stylesheet" href="estilo.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
-  <noscript><style>.edition-gate .picker { display: none }</style></noscript>
+  <noscript><style>.edition-gate .picker, .pasatiempo, .al-pasatiempo { display: none }</style></noscript>
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
   <script defer src="../compartido/publicaciones.js"></script>
   <script defer src="../compartido/comunidad.js"></script>
+  <script defer src="../compartido/juego.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir al contenido</a>
@@ -33,7 +35,7 @@
     <div class="mast-inner">
       <a class="wordmark" href="#principal" aria-label="Melo’s, inicio"><img src="../assets/marca.png" alt="Melo’s" width="559" height="152"></a>
       <span class="descriptor" lang="en">Vegan snacks<br>&amp; burgers</span>
-      <a class="insta" href="#comunidad">Fotogalería <span aria-hidden="true">↓</span></a>
+      <a class="insta" href="#galeria">Fotogalería <span aria-hidden="true">↓</span></a>
     </div>
   </header>
   <main id="principal" tabindex="-1">
@@ -74,6 +76,9 @@
       </div>
     </section>
 
+    <nav class="sumario" aria-label="Más de Melo’s">
+      <div class="inner"><a href="#galeria">Galería</a><a href="#comunidad">Instagram</a><a class="al-pasatiempo" href="#juego">Jugar memorama</a><a href="#stories">Comparte tu visita</a></div>
+    </nav>
     <div data-branch-content hidden>
       <section class="chapter menu" id="menu"><div class="inner">
         <div class="section-lead"><h2>La carta.</h2><p>Sucursal <b data-city-name></b></p></div>
@@ -108,11 +113,54 @@
         <div data-contact></div>
       </div></section>
     </div>
+    <section class="galeria-local" data-edicion="pliegos" id="galeria" aria-labelledby="fotos-local-titulo">
+      <div class="fotos-inner">
+        <div class="fotos-cabecera">
+          <h2 class="fotos-titulo" id="fotos-local-titulo">Dos sedes, una familia.</h2>
+          <div class="fotos-intro"><p>Un vistazo a nuestras mesas, los espacios y los antojos en Toluca y la Roma.</p><a href="#comunidad">Más historias en Instagram <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="fotos-sedes">
+          <section class="fotos-sede"><h3>Toluca · Morelos</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+            </div>
+          </section>
+          <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
     <section class="chapter cronica" id="comunidad" aria-labelledby="cronica-titulo">
       <div class="inner">
         <div class="section-lead"><h2 id="cronica-titulo">Crónica en fotos.</h2><a href="https://www.instagram.com/melos.vegan/">@melos.vegan en Instagram <span aria-hidden="true">↗</span></a></div>
         <p class="cronica-entrada">En Toluca invitamos a estudiantes a cocinar con nosotros. En la Roma guardamos el recuerdo de los primeros días. Abre una publicación para conocer su historia.</p>
-        <div data-feed-melos data-portada="DfiJUeSOlKl"></div>
+        <div data-feed-melos></div>
+      </div>
+    </section>
+    <section class="chapter pasatiempo" id="juego" aria-labelledby="pasatiempo-titulo">
+      <div class="inner pasatiempo-columnas">
+        <div>
+          <h2 id="pasatiempo-titulo">El pasatiempo de Melo’s.</h2>
+          <p>En este memorama se esconden los personajes de nuestra carta. Voltea las cartas y encuentra sus parejas.</p>
+        </div>
+        <div data-juego-melos></div>
+      </div>
+    </section>
+    <section class="chapter story-pliego" id="stories" aria-labelledby="story-pliego-titulo">
+      <div class="inner postal-story">
+        <div class="story-pliego-texto">
+          <h2 id="story-pliego-titulo">Una postal de tu visita.</h2>
+          <p>Cocinamos vegano por amor a los animales.</p>
+          <p>Cuando vengas a Melo’s, comparte una foto de tu visita en tus stories de Instagram y etiqueta a @melos.vegan.</p>
+          <div class="story-actions"><a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan <span aria-hidden="true">↗</span></a><button type="button" data-copy-handle hidden>Copiar @melos.vegan</button></div>
+          <p class="story-status" data-story-status role="status"></p>
+        </div>
+        <div class="sello-story"><img src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt="" loading="lazy" data-melo-motion></div>
       </div>
     </section>
   </main>

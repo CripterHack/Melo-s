@@ -147,3 +147,38 @@ html[data-city="cdmx"] .b-cdmx { display:block; }
 .b-recado a, .b-opinion a { display: inline-flex; gap: .35em; align-items: center; min-height: 44px; max-width: 100%; text-underline-offset: .2em; }
 .b-recado a { margin-right: 1rem; overflow-wrap: anywhere; font-weight: 600 }
 .b-opinion { margin: -.5rem 0 1rem }
+
+.b-stories { --comunidad-papel: var(--b-paper); --comunidad-tinta: var(--b-leaf); background: #ffdbc4 }
+.b-story-card {
+  display: grid; grid-template-columns: minmax(0,.58fr) minmax(0,1fr); align-items: center;
+  gap: clamp(24px,5vw,82px);
+}
+.b-story-stamp {
+  min-width: 0; width: min(86%, 320px); justify-self: center; transform: rotate(-5deg);
+  padding: 9px 9px 22px; border: 1px solid var(--b-leaf);
+  box-shadow: 5px 6px 0 #38655d; background: var(--b-paper);
+}
+.b-story-art {
+  display: grid; place-items: center; min-height: 12rem; aspect-ratio: 1.14;
+  border: 1px solid var(--b-leaf); background: var(--b-blue);
+}
+.b-story-art img { display: block; width: 57%; height: auto; margin: 1.2rem; }
+.b-story-copy h2, .b-juego h2 { padding: 0; border: 0; margin: 0 0 1rem; text-wrap: balance }
+.b-story-copy > p:first-of-type, .b-juego-grid > div:first-child > p {
+  margin: 0 0 1rem; font-size: clamp(1.1rem,1.45vw,1.4rem); line-height: 1.5; max-width: 40ch;
+}
+.b-juego { background: #f9e9ce; --comunidad-acento: var(--b-leaf) }
+.b-juego-grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,22rem),1fr));
+  gap: clamp(22px,5vw,75px); align-items: center;
+}
+.b-juego:has([data-juego-melos]:empty), .barrio main:has([data-juego-melos]:empty) .b-ir-juego { display: none }
+@media (max-width: 680px) {
+  .b-story-card { grid-template-columns: minmax(0,1fr) }
+  .b-story-stamp { width: min(68%, 240px); grid-row: 2 }
+  .b-story-art { min-height: auto }
+}
+@media (scripting:none) { .b-juego, .b-ir-juego { display: none } }
+.b-family-story a { margin-inline-end: .9rem; }
+.b-story-copy, .b-family-story, .b-juego-grid { min-width: 0; overflow-wrap: anywhere }
+.b-family-story a { max-width: 100% }

@@ -20,14 +20,22 @@ class Pagina(HTMLParser):
         self.archivo = archivo
         self.tarjetas = []
         self.cambios = []
+        self.ids = set()
+        self.modulos = set()
+        self.consultas = set()
         self.texto = archivo.read_bytes().decode("utf-8")
         self.feed(self.texto)
         self.close()
 
     def handle_starttag(self, etiqueta, atributos):
+        datos = dict(atributos)
+        if "id" in datos:
+            self.ids.add(datos["id"])
+        self.modulos.update(nombre for nombre in datos if nombre.startswith("data-"))
         if etiqueta != "a":
             return
-        datos = dict(atributos)
+        if datos.get("data-consulta"):
+            self.consultas.add(datos["data-consulta"])
         url = urlsplit(datos.get("href") or "")
         if url.scheme or url.netloc or not url.path:
             return
@@ -65,6 +73,15 @@ def empaquetar(salida):
     galeria = Pagina(PROPUESTAS / "comparar.html")
     if not galeria.tarjetas or galeria.tarjetas != Pagina(RAIZ / "index.html").tarjetas:
         raise ValueError("La presentación y el comparador deben enlazar las mismas propuestas en el mismo orden.")
+
+    secciones = {"menu", "visita", "servicios", "contacto", "galeria", "comunidad", "stories", "juego"}
+    modulos = {"data-menu", "data-visit", "data-contact", "data-feed-melos", "data-juego-melos", "data-copy-handle"}
+    for _, destino in galeria.tarjetas:
+        propuesta = Pagina(destino if destino.is_file() else destino / "index.html")
+        faltantes = (secciones - propuesta.ids) | (modulos - propuesta.modulos)
+        faltantes |= {"catering", "personalizado"} - propuesta.consultas
+        if faltantes:
+            raise ValueError(f"{destino.relative_to(RAIZ)}: faltan {', '.join(sorted(faltantes))}")
 
     salida = salida.resolve()
     salida.parent.mkdir(parents=True, exist_ok=True)

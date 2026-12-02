@@ -88,3 +88,79 @@ html:has(.ig-visor[open]) { overflow: hidden }
   .ig-visor { border-color: CanvasText }
   .ig-visor::backdrop { background: CanvasText; opacity: .7 }
 }
+
+.story-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+}
+.story-actions :is(a, button) {
+  min-height: 44px; max-width: 100%; display: inline-flex; align-items: center;
+  overflow-wrap: anywhere; font: 650 .95rem/1.4 var(--sans);
+}
+.story-actions button {
+  color: var(--comunidad-tinta, #29231f); background: var(--comunidad-papel, #fffaf0);
+  border: 1px solid currentColor; border-radius: 2rem; padding: .55rem 1rem;
+}
+.story-actions button:hover { text-decoration: underline }
+[data-story-status] { margin: .45rem 0 0; font: 500 .94rem/1.5 var(--sans); overflow-wrap: anywhere }
+[data-story-status]:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0 }
+
+/* Álbum de las dos sucursales, con la misma selección y créditos en los ocho sitios. */
+.galeria-local {
+  --foto-papel: #fffaf0; --foto-tinta: #29231f; --foto-fondo: #fff0db;
+  color: var(--foto-tinta); background: var(--foto-fondo);
+  padding: clamp(2rem, 5vw, 5rem) 0; border-block: 1px solid currentColor;
+  overflow-wrap: anywhere;
+}
+.galeria-local[data-edicion="cartel"] { --foto-fondo: #ff7064; --foto-tinta: #160d0c }
+.galeria-local[data-edicion="barrio"] { --foto-fondo: #b6e8ed; --foto-tinta: #163c31 }
+.galeria-local[data-edicion="calcas"] { --foto-fondo: #fff7db; --foto-papel: #fffef8; --foto-tinta: #2d241e }
+.galeria-local[data-edicion="picnic"] { --foto-fondo: #ffcf4d; --foto-tinta: #351b16 }
+.galeria-local[data-edicion="pliegos"] { --foto-fondo: #f6e8ce; --foto-tinta: #2f211b }
+.galeria-local[data-edicion="sesion"] { --foto-fondo: #193c30; --foto-tinta: #fff4da; --foto-papel: #fff4da }
+.galeria-local[data-edicion="marquesina"] { --foto-fondo: #3b171a; --foto-tinta: #fff8e8; --foto-papel: #fff8e8 }
+.galeria-local[data-edicion="mostrador"] { --foto-fondo: #e8eee3; --foto-tinta: #1a3d32 }
+.galeria-local .fotos-inner {
+  width: min(100% - clamp(32px, 8vw, 128px), 1250px); margin-inline: auto;
+}
+.galeria-local .fotos-cabecera {
+  display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap;
+  gap: .75rem 2rem; margin-bottom: clamp(1.1rem, 3vw, 2.1rem);
+}
+.galeria-local .fotos-titulo {
+  font: 400 clamp(2.25rem, 5vw, 4.7rem)/1.04 var(--display);
+  letter-spacing: -.045em; overflow-wrap: anywhere; margin: 0;
+}
+.galeria-local .fotos-cabecera p { font: 400 1rem/1.5 var(--sans); max-width: 36ch; margin: 0 }
+.galeria-local .fotos-sedes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1.5rem;
+}
+.galeria-local .fotos-sede { min-width: 0; border-top: 1px solid currentColor; padding-top: .85rem }
+.galeria-local .fotos-sede h3 {
+  font: 650 1rem/1.35 var(--sans); letter-spacing: .04em; margin: 0 0 .85rem;
+}
+.galeria-local .fotos-pareja {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .7rem; align-items: start;
+}
+.galeria-local .fotos-pareja figure {
+  margin: 0; min-width: 0; background: var(--foto-papel); color: #29231f;
+  border: 1px solid #635749; overflow: hidden;
+}
+.galeria-local .fotos-pareja img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1/1;
+  object-fit: cover; background: #ead9be;
+}
+.galeria-local .fotos-pareja figcaption { padding: .7rem .75rem .35rem; display: grid; gap: .15rem }
+.galeria-local .fotos-pareja strong { font: 600 1rem/1.35 var(--sans) }
+.galeria-local .fotos-pareja a {
+  min-height: 44px; display: inline-flex; align-items: center; width: fit-content;
+  color: #29231f; font: 500 .86rem/1.35 var(--sans); text-underline-offset: .18em;
+}
+.galeria-local[data-edicion="barrio"] figure { padding: .35rem .35rem 0; box-shadow: .15rem .18rem 0 #163c31 }
+.galeria-local[data-edicion="calcas"] figure { border-radius: .85rem; box-shadow: .2rem .2rem 0 #f8c631 }
+.galeria-local[data-edicion="picnic"] figure { border: 2px dashed #884135 }
+.galeria-local[data-edicion="pliegos"] figure { border: 1px solid #2f211b }
+.galeria-local:is([data-edicion="sesion"],[data-edicion="marquesina"]) figure { border-width: 3px }
+.galeria-local[data-edicion="mostrador"] figure { box-shadow: .2rem .2rem 0 #2e5343 }
+.galeria-local .fotos-intro { max-width: 36ch; min-width: 0 }
+.galeria-local .fotos-intro a { display: inline-flex; align-items: center; min-height: 44px; font: 650 .94rem/1.35 var(--sans); color: inherit; gap: .4em }

@@ -137,3 +137,39 @@ html[data-city="toluca"] .edicion-cdmx { display: none }
 .cronica .ig-ficha { border-bottom: 3px double }
 .cronica :is(.ig-filtro,.ig-control) { border-radius: 0 }
 .spread-copy h1 { overflow-wrap: anywhere; hyphens: manual }
+
+.sumario { padding-inline: var(--margen); border-block: 1px solid; background: #fff8eb }
+.sumario .inner { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem,3vw,2.5rem) }
+.sumario a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650 }
+.pasatiempo { background: #ffe3bc; border-bottom: 3px double }
+.pasatiempo-columnas {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,24rem),1fr));
+  align-items: start; gap: clamp(22px,5vw,75px)
+}
+.pasatiempo-columnas h2,.postal-story h2 {
+  max-width: 18ch; font: 400 clamp(2.35rem,5.2vw,5.25rem)/1.04 var(--display);
+  letter-spacing: -.06em; overflow-wrap: anywhere;
+}
+.pasatiempo-columnas p,.postal-story p { max-width: 48ch; margin-top: .7rem; font-size: clamp(1rem,1.45vw,1.22rem) }
+.pasatiempo [data-juego-melos] { border-radius: 0; box-shadow: 4px 4px 0 var(--tinta) }
+.pasatiempo:has([data-juego-melos]:empty),
+main:has([data-juego-melos]:empty) .al-pasatiempo { display: none }
+.story-pliego { background: #fff8eb; padding-block: clamp(25px,4vw,58px) }
+.postal-story {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(4.5rem,.24fr);
+  align-items: center; border: 4px double var(--tinta); background: #ffdfb2;
+}
+.story-pliego-texto,.sello-story { min-width: 0; padding: clamp(18px,3vw,45px) }
+.story-pliego-texto { border-right: 1px solid }
+.sello-story { justify-self: center }
+.sello-story img { display: block; width: min(100%,9rem); height: auto; transform: rotate(7deg) }
+.postal-story .story-actions { margin-top: .9rem }
+@media(max-width:620px) {
+  .postal-story { grid-template-columns: minmax(0,1fr) }
+  .story-pliego-texto { border-right: 0; border-bottom: 1px solid }
+  .sello-story { justify-self: start; padding: .75rem 1rem }
+  .sello-story img { width: 4.3rem }
+}
+
+.pasatiempo :is(.memoria-muestras li,.memoria-carta,.memoria-accion,.memoria-nivel select),
+.postal-story .story-actions button { border-radius: 0 }

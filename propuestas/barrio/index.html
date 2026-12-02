@@ -19,12 +19,14 @@
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
   <link rel="stylesheet" href="../compartido/comunidad.css">
+  <link rel="stylesheet" href="../compartido/juego.css">
   <link rel="stylesheet" href="estilo.css">
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
   <script defer src="../compartido/publicaciones.js"></script>
   <script defer src="../compartido/comunidad.js"></script>
+  <script defer src="../compartido/juego.js"></script>
 </head>
 <body class="barrio">
   <a class="b-skip" href="#portada">Ir al contenido</a>
@@ -32,7 +34,7 @@
     <div class="b-mast-inner">
       <a class="b-logo" href="#portada" aria-label="Melo’s, inicio"><img src="../assets/marca.png" width="559" height="152" alt="Melo’s"></a>
       <nav aria-label="Navegación principal" class="b-nav">
-        <a href="#comunidad">Álbum del barrio</a>
+        <a href="#comunidad">Instagram y álbum</a>
         <a class="b-instagram" href="https://www.instagram.com/melos.vegan/">Instagram <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -104,6 +106,28 @@
       </section>
       <section id="contacto" class="b-section b-contact"><div class="b-section-inner"><h2>Escríbe&shy;nos.</h2><p class="b-opinion">¿Ya pasaste por la sucursal? <a href="#contacto" data-consulta="comentario">Contarnos cómo te fue</a></p><div data-contact></div></div></section>
     </div>
+    <section class="galeria-local" data-edicion="barrio" id="galeria" aria-labelledby="fotos-local-titulo">
+      <div class="fotos-inner">
+        <div class="fotos-cabecera">
+          <h2 class="fotos-titulo" id="fotos-local-titulo">Un álbum de dos barrios.</h2>
+          <div class="fotos-intro"><p>Un vistazo a nuestras mesas, los espacios y los antojos en Toluca y la Roma.</p><a href="#comunidad">Más historias en Instagram <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="fotos-sedes">
+          <section class="fotos-sede"><h3>Toluca · Morelos</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+            </div>
+          </section>
+          <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
     <section id="comunidad" class="b-album" aria-labelledby="b-album-titulo">
       <div class="b-family" id="familia">
         <div class="b-family-inner">
@@ -111,10 +135,38 @@
           <div class="b-family-story">
             <p>De las banderillas Flaming Hot que pidieron en Toluca al día que abrimos en la Roma. Este álbum guarda un pedacito de lo que hemos vivido con ustedes.</p>
             <a href="https://www.instagram.com/melos.vegan/">Visitar @melos.vegan en Instagram <span aria-hidden="true">↗</span></a>
+            <a href="#galeria">Galería de las sucursales</a>
+            <a href="#stories">Comparte tu visita</a>
+            <a class="b-ir-juego" href="#juego">Jugar al memorama</a>
           </div>
         </div>
       </div>
-      <div class="b-section-inner b-album-posts"><div data-feed-melos data-portada="DfpZnT9xmsm"></div></div>
+      <div class="b-section-inner b-album-posts"><div data-feed-melos></div></div>
+    </section>
+    <section id="stories" class="b-stories b-section" aria-labelledby="b-stories-titulo">
+      <div class="b-section-inner b-story-card">
+        <div class="b-story-stamp" aria-hidden="true">
+          <div class="b-story-art"><img data-melo-motion src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt="" loading="lazy"></div>
+        </div>
+        <div class="b-story-copy">
+          <h2 id="b-stories-titulo">Una postal <em>de tu visita.</em></h2>
+          <p>Cocinamos vegano por amor a los animales. Cuando pases por Melo’s, comparte una foto de tu visita en tus stories y etiqueta a <strong>@melos.vegan</strong>.</p>
+          <div class="story-actions">
+            <a href="https://www.instagram.com/melos.vegan/">Ir a @melos.vegan <span aria-hidden="true">↗</span></a>
+            <button type="button" data-copy-handle hidden>Copiar @melos.vegan</button>
+          </div>
+          <p data-story-status role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section id="juego" class="b-juego b-section" aria-labelledby="b-juego-titulo">
+      <div class="b-section-inner b-juego-grid">
+        <div>
+          <h2 id="b-juego-titulo">La banda, <em>de dos en dos.</em></h2>
+          <p>¿Te echas un memorama? Voltea dos cartas y reúne a la familia de Melo’s.</p>
+        </div>
+        <div data-juego-melos></div>
+      </div>
     </section>
   </main>
   <footer class="b-footer"><span>Melo’s · <span lang="en">Vegan snacks &amp; burgers</span></span><a data-gallery-return href="../comparar.html#propuesta-barrio"><span aria-hidden="true">←</span> Volver a las propuestas</a></footer>

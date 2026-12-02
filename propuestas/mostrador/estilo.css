@@ -160,3 +160,36 @@ html[data-city="toluca"] .kitchen-cdmx { display:none }
   .art-top strong { font-size: min(clamp(2.65rem,9vw,3.7rem),18cqi) }
 }
 .m-servicios-link { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-weight: 600 }
+
+.m-stories { --comunidad-papel: var(--crema); --comunidad-tinta: var(--bosque); background: var(--mostaza); border-block: 1px solid var(--bosque) }
+.m-story-ticket {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.43fr);
+  align-items: center; gap: clamp(16px,4vw,64px);
+  background: var(--crema); color: var(--bosque); border: 1px solid var(--bosque);
+  border-block: 5px double var(--bosque); box-shadow: 5px 5px 0 var(--bosque);
+  padding: clamp(20px,4vw,60px); width: min(100%,960px); margin-inline: auto;
+}
+.m-story-ticket h2 { font: 750 clamp(2.1rem,4.8vw,4.6rem)/1.06 var(--sans); letter-spacing: -.055em; margin: 0 0 .9rem; overflow-wrap: anywhere }
+.m-story-ticket > div > p:first-of-type, .m-juego .m-pizarron-inner > p {
+  max-width: 41ch; font-size: clamp(1.05rem,1.6vw,1.35rem); line-height: 1.45; margin: 0 0 1rem;
+}
+.m-story-sticker { border: 2px dashed var(--bosque); padding: 18px; transform: rotate(6deg); width: min(100%,190px); justify-self: center; background: var(--azulejo) }
+.m-story-sticker img { width: 100%; height: auto }
+.m-juego {
+  background-color: var(--azulejo);
+  background-image: linear-gradient(90deg,var(--junta) 1px,transparent 1px),linear-gradient(var(--junta) 1px,transparent 1px);
+  background-size: 64px 64px; --comunidad-acento: var(--mostaza);
+}
+.m-juego .m-pizarron-inner {
+  background: var(--crema); padding: clamp(24px,4vw,55px);
+  border-inline: 1px solid var(--bosque);
+}
+.m-juego:has([data-juego-melos]:empty), main:has([data-juego-melos]:empty) .m-ir-juego { display: none }
+.m-juego [data-juego-melos] { border-radius: 0 }
+.m-stories .story-actions :is(a,button) { border-radius: 0 }
+@media(max-width: 650px) {
+  .m-story-ticket { grid-template-columns: minmax(0,1fr) }
+  .m-story-sticker { width: min(43%, 118px); padding: 10px }
+}
+@media (scripting:none) { .m-juego,.m-ir-juego { display: none } }
+.m-story-ticket > div, .m-boletin, .m-juego .m-pizarron-inner { min-width: 0; overflow-wrap: anywhere }

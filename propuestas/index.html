@@ -18,15 +18,17 @@
   <meta property="og:image:alt" content="Portada de El cartel">
   <link rel="stylesheet" href="./compartido/base.css">
   <link rel="stylesheet" href="./compartido/comunidad.css">
+  <link rel="stylesheet" href="./compartido/juego.css">
   <link rel="stylesheet" href="./cartel.css">
   <link rel="stylesheet" href="./compartido/movimiento.css">
-  <noscript><style>.ct-pick .ct-interactive { display: none }</style></noscript>
+  <noscript><style>.ct-pick .ct-interactive, .ct-juego, .ct-al-juego { display: none }</style></noscript>
   <script defer src="./compartido/mensajes.js"></script>
   <script defer src="./compartido/app.js"></script>
   <script defer src="./cartel.js"></script>
   <script defer src="./compartido/movimiento.js"></script>
   <script defer src="./compartido/publicaciones.js"></script>
   <script defer src="./compartido/comunidad.js"></script>
+  <script defer src="./compartido/juego.js"></script>
 </head>
 <body class="cartel">
   <a class="ct-skip" href="#principal">Ir al contenido</a>
@@ -39,7 +41,7 @@
         <a href="#menu" class="ct-selected">Menú</a>
         <a href="#visita" class="ct-selected">Visítanos</a>
         <a href="#contacto" class="ct-selected">Contacto</a>
-        <a href="#comunidad" class="ct-ig" aria-label="Galería de la familia Melo’s"><span class="ct-instagram" aria-hidden="true"></span><span>Galería</span></a>
+        <a href="#galeria" class="ct-ig" aria-label="Galería de la familia Melo’s"><span class="ct-instagram" aria-hidden="true"></span><span>Galería</span></a>
       </nav>
     </div>
   </header>
@@ -73,6 +75,10 @@
         </div>
       </section>
     </div>
+
+    <nav class="ct-mas" aria-label="Más de Melo’s">
+      <a href="#galeria">Galería</a><a href="#comunidad">Instagram</a><a class="ct-al-juego" href="#juego">Jugar memorama</a><a href="#stories">Comparte tu visita</a>
+    </nav>
 
     <div data-branch-content hidden>
       <section class="ct-poster ct-local-poster" aria-labelledby="ct-branch-title">
@@ -156,6 +162,28 @@
       </div>
       <p class="ct-food-note">Fotografías de la carta de CDMX. La oferta varía por sucursal.</p>
     </section>
+    <section class="galeria-local" data-edicion="cartel" id="galeria" aria-labelledby="fotos-local-titulo">
+      <div class="fotos-inner">
+        <div class="fotos-cabecera">
+          <h2 class="fotos-titulo" id="fotos-local-titulo">Nos vemos en Melo’s.</h2>
+          <div class="fotos-intro"><p>Un vistazo a nuestras mesas, los espacios y los antojos en Toluca y la Roma.</p><a href="#comunidad">Más historias en Instagram <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="fotos-sedes">
+          <section class="fotos-sede"><h3>Toluca · Morelos</h3>
+            <div class="fotos-pareja">
+              <figure><img src="./barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="./barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+            </div>
+          </section>
+          <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
+            <div class="fotos-pareja">
+              <figure><img src="./barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="./assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
     <section class="ct-galeria" id="comunidad" aria-labelledby="ct-familia">
       <div class="ct-galeria-inner">
         <div class="ct-galeria-cabecera">
@@ -163,7 +191,27 @@
             <p>Aquí guardamos las banderillas Flaming Hot que pidió Toluca y los recuerdos de la apertura en la Roma. Si estuviste ahí, cuéntanos qué probaste.</p></div>
           <a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan en Instagram <span aria-hidden="true">↗</span></a>
         </div>
-        <div data-feed-melos data-portada="De2jh4Ckdin"></div>
+        <div data-feed-melos></div>
+      </div>
+    </section>
+    <section class="ct-juego" id="juego" aria-labelledby="ct-juego-titulo">
+      <div class="ct-juego-inner">
+        <div>
+          <h2 class="ct-block-title" id="ct-juego-titulo">Amor a primera pareja.</h2>
+          <p>Voltea las cartas del memorama y encuentra a los personajes de Melo’s. ¿Ya conoces a toda la familia?</p>
+        </div>
+        <div data-juego-melos></div>
+      </div>
+    </section>
+    <section class="ct-stories" id="stories" aria-labelledby="ct-stories-titulo">
+      <div class="ct-stories-inner">
+        <div class="ct-story-icon"><img src="./assets/menu/carita.webp" width="550" height="550" alt="" loading="lazy" data-melo-motion></div>
+        <div>
+          <h2 class="ct-block-title" id="ct-stories-titulo">¡Nos vemos en tus stories!</h2>
+          <p>Cuando vengas a Melo’s, comparte una foto de tu visita en tus stories de Instagram y etiqueta a @melos.vegan.</p>
+          <div class="story-actions"><a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan <span aria-hidden="true">↗</span></a><button type="button" data-copy-handle hidden>Copiar @melos.vegan</button></div>
+          <p class="story-status" data-story-status role="status"></p>
+        </div>
       </div>
     </section>
   </main>

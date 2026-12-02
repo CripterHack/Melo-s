@@ -114,7 +114,11 @@
     info.append(node("h3", "", item.name), node("p", "dish-description", item.description));
     if (item.price) info.append(node("p", "dish-price", item.price));
     if (item.recommended) info.append(node("p", "dish-pick", "★ Recomendación Melosa"));
-    card.append(info);
+    const pedido = link("Preparar recado", "#contacto", "dish-message");
+    pedido.dataset.consulta = "entrega";
+    pedido.dataset.platillo = item.name;
+    pedido.setAttribute("aria-label", "Preparar recado para " + item.name);
+    card.append(info, pedido);
     return card;
   }
 

@@ -90,7 +90,7 @@
     </section>
 
     <nav class="programa" aria-label="Más de Melo’s"><div class="ancho">
-      <a href="#comunidad">Galería de la cocina</a><a class="al-juego" href="#memorama">Memorama</a><a class="de-sede" href="#servicios">Catering y encargos</a>
+      <a href="#galeria">Galería</a><a href="#comunidad">Instagram</a><a class="al-juego" href="#juego">Jugar memorama</a><a href="#stories">Comparte tu visita</a><a class="de-sede" href="#servicios">Catering y encargos</a>
     </div></nav>
     <div data-branch-content hidden>
       <section class="modulo" id="menu"><div class="ancho"><div class="titulo-seccion"><h2>La carta de <span data-city-name></span>.</h2></div><div data-menu></div></div></section>
@@ -106,17 +106,55 @@
       </section>
       <section class="modulo" id="contacto"><div class="ancho"><div class="titulo-seccion"><h2>Tu recadito.</h2></div><div data-contact></div></div></section>
     </div>
+    <section class="galeria-local" data-edicion="marquesina" id="galeria" aria-labelledby="fotos-local-titulo">
+      <div class="fotos-inner">
+        <div class="fotos-cabecera">
+          <h2 class="fotos-titulo" id="fotos-local-titulo">Dentro de Melo’s.</h2>
+          <div class="fotos-intro"><p>Un vistazo a nuestras mesas, los espacios y los antojos en Toluca y la Roma.</p><a href="#comunidad">Más historias en Instagram <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="fotos-sedes">
+          <section class="fotos-sede"><h3>Toluca · Morelos</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+            </div>
+          </section>
+          <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
     <section class="modulo fotos-cartelera" id="comunidad" aria-labelledby="fotos-titulo">
       <div class="ancho">
         <div class="titulo-seccion"><h2 id="fotos-titulo">Del otro lado del mostrador.</h2></div>
         <div class="fotos-programa"><p>Asómate a la cocina y al día en que abrimos las puertas en la Roma. ¿Ya viniste? Nos encantará leer cómo te fue.</p><a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan en Instagram <span aria-hidden="true">↗</span></a></div>
-        <div data-feed-melos data-portada="DgbDF6pR9Ul"></div>
+        <div data-feed-melos></div>
       </div>
     </section>
-    <section class="modulo intermedio" id="memorama" aria-labelledby="intermedio-titulo">
-      <div class="ancho sala-juego">
+    <section class="modulo intermedio" id="juego" aria-labelledby="intermedio-titulo">
+      <div class="ancho sala-juego" id="memorama">
         <div class="intermedio-texto"><h2 id="intermedio-titulo">Un intermedio para jugar.</h2><p>La vaca y la gallina de la carta también salen en nuestro memorama. ¿Encuentras a sus parejas?</p></div>
         <div data-juego-melos></div>
+      </div>
+    </section>
+    <section class="modulo story-marquesina" id="stories" aria-labelledby="story-marquesina-titulo">
+      <div class="ancho ticket-story">
+        <div class="luces" aria-hidden="true"></div>
+        <div class="story-marquesina-interior">
+          <div>
+            <h2 id="story-marquesina-titulo">¡Luces, cámara, mordida!</h2>
+            <p>Cocinamos vegano por amor a los animales.</p>
+          <p>Cuando vengas a Melo’s, comparte una foto de tu visita en tus stories de Instagram y etiqueta a @melos.vegan.</p>
+            <div class="story-actions"><a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan <span aria-hidden="true">↗</span></a><button type="button" data-copy-handle hidden>Copiar @melos.vegan</button></div>
+            <p class="story-status" data-story-status role="status"></p>
+          </div>
+          <img src="../assets/menu/hamburguesa-corazon.webp" width="550" height="546" alt="" loading="lazy" data-melo-motion>
+        </div>
+        <div class="luces" aria-hidden="true"></div>
       </div>
     </section>
   </main>

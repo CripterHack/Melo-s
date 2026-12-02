@@ -1,6 +1,6 @@
 # Melo’s · propuestas para el sitio web
 
-[Presentación del proyecto](https://cripterhack.github.io/Melo-s/) con ocho propuestas para Toluca y CDMX. Las portadas se alternan en una sola galería para que sea fácil comparar su aspecto. Cada propuesta permite elegir ciudad, consultar la carta, explorar el álbum de @melos.vegan y preparar consultas de catering, encargos, visitas y entregas.
+[Presentación del proyecto](https://cripterhack.github.io/Melo-s/) con ocho propuestas para Toluca y CDMX. Las portadas se alternan en una sola galería para que sea fácil comparar su aspecto. Cada propuesta permite elegir ciudad, consultar la carta, preparar recados, recorrer las fotos de ambas sedes, explorar Instagram y jugar al memorama. La galería facilita comparar sus estilos con el mismo contenido.
 
 | Recorrido | Enlace |
 | --- | --- |

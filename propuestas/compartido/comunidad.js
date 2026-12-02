@@ -2,6 +2,21 @@
 (() => {
   'use strict';
 
+  // También se puede copiar la mención para usarla como sticker de Instagram.
+  for (const control of document.querySelectorAll('[data-copy-handle]')) {
+    const estado = control.closest('#stories')?.querySelector('[data-story-status]');
+    if (!estado) continue;
+    control.hidden = false;
+    control.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('@melos.vegan');
+        estado.textContent = '¡Listo! Pega @melos.vegan en una mención de tu story.';
+      } catch {
+        estado.textContent = 'Copia @melos.vegan a mano y agrégalo a tu story.';
+      }
+    });
+  }
+
   const feed = window.melosInstagram;
   if (!feed?.publicaciones?.length) return;
   const sedes = {toluca: 'Toluca', cdmx: 'CDMX'};
@@ -39,8 +54,7 @@
   }
 
   function montar(mount, indice) {
-    const inicio = Math.max(0, feed.publicaciones.findIndex(post => post.id === mount.dataset.portada));
-    const seleccion = feed.publicaciones.slice(inicio).concat(feed.publicaciones.slice(0, inicio));
+    const seleccion = feed.publicaciones;
     let resultados = seleccion;
     let visibles = 0;
     let actual = 0;

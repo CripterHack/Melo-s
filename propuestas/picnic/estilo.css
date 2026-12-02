@@ -184,3 +184,25 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: .25
 
 .picnic-juego:has([data-juego-melos]:empty),
 .picnic main:has([data-juego-melos]:empty) .picnic-ir-juego { display: none }
+
+.picnic-stories {
+  --comunidad-papel: var(--nata); --comunidad-tinta: var(--tomate);
+  color: #3f2c1e; border-block: 1px solid var(--tinta);
+  background: repeating-linear-gradient(135deg,#fff3dc 0 12px,#ffd99a 12px 24px);
+}
+.picnic-story-sheet {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.55fr); gap: clamp(18px,5vw,70px);
+  align-items: center; width: min(var(--ancho), 1050px); margin-block: clamp(25px,4vw,65px);
+  padding: clamp(24px,4vw,55px); background: var(--nata);
+  border: 2px dashed #ae6338; box-shadow: 3px 4px 0 #b78123; border-radius: 10px;
+}
+.picnic-story-sheet h2 { color: var(--tomate); font-size: clamp(2.35rem,4.4vw,4.5rem); text-wrap: balance; overflow-wrap: anywhere }
+.picnic-story-sheet > div > p:first-of-type { font-size: clamp(1.05rem,1.5vw,1.35rem); max-width: 42ch; margin-block: .9rem 1.15rem }
+.picnic-story-art { display: grid; place-items: center; min-width: 0 }
+.picnic-story-art img { width: min(66%, 170px); height: auto; transform: rotate(9deg) }
+@media (max-width: 650px) {
+  .picnic-story-sheet { grid-template-columns: minmax(0,1fr) }
+  .picnic-story-art img { width: min(32%, 110px) }
+  .picnic-story-sheet h2 br { display: none }
+}
+.picnic-story-sheet > div, .picnic-intro, .picnic-juego-intro { min-width: 0; overflow-wrap: anywhere }

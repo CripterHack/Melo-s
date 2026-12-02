@@ -164,3 +164,21 @@ footer { border-top: 1px solid var(--tinta) }
 .album-calcas .ig-marco { border-radius: .78rem .78rem 0 0 }
 .juego-calcas:has([data-juego-melos]:empty),
 main:has([data-juego-melos]:empty) .enlace-juego { display: none }
+
+.story-calcas { padding-block: clamp(24px,4vw,55px); background: #ffc1b5; border-top: 1px solid }
+.story-calcas-tarjeta {
+  display: grid; grid-template-columns: minmax(4.5rem,.25fr) minmax(0,1fr); align-items: center;
+  gap: clamp(16px,4vw,50px); padding: clamp(20px,4vw,50px);
+  border: 2px solid var(--tinta); border-radius: 1.35rem;
+  box-shadow: 4px 4px 0 var(--tinta); background: var(--sol);
+}
+.story-calcas-icon img { display:block; width: min(100%,8rem); height: auto; margin-inline: auto; transform: rotate(-8deg) }
+.story-calcas h2 { font-size: clamp(2.3rem,5vw,4.7rem); max-width: 20ch; line-height: 1.05; overflow-wrap: anywhere }
+.story-calcas p { max-width: 50ch; margin-top: .55rem; font-size: clamp(1rem,1.45vw,1.22rem) }
+.story-calcas .story-actions { margin-top: .95rem }
+@media(max-width:600px) {
+  .story-calcas-tarjeta { grid-template-columns: minmax(0,1fr); gap: .75rem }
+  .story-calcas-icon img { width: 3.8rem; margin-inline: 0 }
+}
+
+.juego-calcas { background: var(--cielo) }

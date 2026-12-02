@@ -278,7 +278,8 @@
       document.querySelector('[data-city-gate] [data-choose-city]')?.focus();
       return;
     }
-    form.dispatchEvent(new CustomEvent('melos:consulta', {detail: link.dataset.consulta}));
+    const detail = {intent: link.dataset.consulta, dish: link.dataset.platillo};
+    form.dispatchEvent(new CustomEvent('melos:consulta', {detail}));
     form.elements.motivo.focus();
   });
 

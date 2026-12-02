@@ -35,7 +35,7 @@
     <div class="membrete">
       <span class="descriptor" lang="en">Vegan snacks<br>&amp; burgers</span>
       <a class="firma" href="#principal" aria-label="Melo’s, inicio"><img src="../assets/marca.png" width="559" height="152" alt="Melo’s"></a>
-      <a class="instagram" href="#comunidad">Álbum<span aria-hidden="true">↓</span></a>
+      <a class="instagram" href="#comunidad">Instagram<span aria-hidden="true">↓</span></a>
     </div>
   </header>
   <main id="principal" tabindex="-1">
@@ -97,6 +97,28 @@
         </section>
       </div>
     </div>
+    <section class="galeria-local" data-edicion="picnic" id="galeria" aria-labelledby="fotos-local-titulo">
+      <div class="fotos-inner">
+        <div class="fotos-cabecera">
+          <h2 class="fotos-titulo" id="fotos-local-titulo">Así se ve nuestra mesa.</h2>
+          <div class="fotos-intro"><p>Un vistazo a nuestras mesas, los espacios y los antojos en Toluca y la Roma.</p><a href="#comunidad">Más historias en Instagram <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="fotos-sedes">
+          <section class="fotos-sede"><h3>Toluca · Morelos</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+            </div>
+          </section>
+          <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
     <section id="comunidad" class="picnic-album" aria-labelledby="picnic-album-titulo">
       <div class="seccion">
         <div class="picnic-intro">
@@ -106,10 +128,26 @@
           </div>
           <div class="picnic-enlaces">
             <a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan en Instagram <span aria-hidden="true">↗</span></a>
+            <a href="#galeria">Galería de las sucursales</a>
+            <a href="#stories">Comparte tu visita</a>
             <a class="picnic-ir-juego" href="#juego">Jugar al memorama</a>
           </div>
         </div>
-        <div data-feed-melos data-portada="DfciUcePwRd"></div>
+        <div data-feed-melos></div>
+      </div>
+    </section>
+    <section id="stories" class="picnic-stories" aria-labelledby="picnic-stories-titulo">
+      <div class="seccion picnic-story-sheet">
+        <div>
+          <h2 id="picnic-stories-titulo">¡Foto para<br>el recuerdo!</h2>
+          <p>Cocinamos vegano por amor a los animales. Cuando te sientes a la mesa de Melo’s, comparte una foto de tu visita en tus stories y etiqueta a <strong>@melos.vegan</strong>.</p>
+          <div class="story-actions">
+            <a href="https://www.instagram.com/melos.vegan/">Ir a @melos.vegan <span aria-hidden="true">↗</span></a>
+            <button type="button" data-copy-handle hidden>Copiar @melos.vegan</button>
+          </div>
+          <p data-story-status role="status"></p>
+        </div>
+        <div class="picnic-story-art" aria-hidden="true"><img data-melo-motion src="../assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="" loading="lazy"></div>
       </div>
     </section>
     <section id="juego" class="picnic-juego" aria-labelledby="picnic-juego-titulo">

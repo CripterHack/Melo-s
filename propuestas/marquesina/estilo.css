@@ -170,3 +170,25 @@ footer { flex: none; background: var(--vino); color: var(--crema) }
 .fotos-cartelera :is(.ig-filtro,.ig-control) { border-radius: 0 }
 .intermedio:has([data-juego-melos]:empty),
 main:has([data-juego-melos]:empty) .al-juego { display: none }
+
+.story-marquesina { background: #ffdda1; border-top: 1px solid }
+.ticket-story { border: 2px solid var(--vino); background: var(--coral-claro); box-shadow: 4px 4px 0 var(--vino) }
+.story-marquesina-interior {
+  padding: clamp(18px,3vw,42px); display: grid; grid-template-columns: minmax(0,1fr) minmax(4.5rem,.24fr);
+  align-items:center; gap: clamp(16px,3vw,48px);
+}
+.story-marquesina h2 {
+  max-width: 20ch; font: 400 clamp(2.45rem,5vw,5.15rem)/1.04 var(--display);
+  letter-spacing: -.055em; overflow-wrap: anywhere;
+}
+.story-marquesina p { max-width: 51ch; margin: .7rem 0 0; font-size: clamp(1rem,1.45vw,1.22rem) }
+.story-marquesina-interior > img { width: min(100%,9rem); height: auto; justify-self: center; transform: rotate(8deg) }
+.story-marquesina .story-actions { margin-top: 1rem }
+@media(max-width:600px) {
+  .story-marquesina-interior { grid-template-columns: minmax(0,1fr); gap: .75rem }
+  .story-marquesina-interior > img { width: 4.3rem; justify-self: start; grid-row: 1 }
+}
+
+.intermedio [data-juego-melos] { border-radius: 0; border: 4px double var(--vino) }
+.intermedio :is(.memoria-carta,.memoria-muestras li,.memoria-accion,.memoria-nivel select),
+.ticket-story .story-actions button { border-radius: 0 }

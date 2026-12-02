@@ -2,14 +2,15 @@
   "use strict";
 
   const assets = new URL("../assets/", document.currentScript.src);
-  const figuras = [
+  const coleccion = [
     {nombre: "Vaca con banderilla", imagen: "vaca", ancho: 180},
     {nombre: "Gallina con vaso", imagen: "gallina", ancho: 232},
-    {nombre: "Carita feliz", imagen: "carita", ancho: 252}
+    {nombre: "Carita feliz", imagen: "carita", ancho: 252},
+    {nombre: "Burger corazón", imagen: "corazon", ancho: 252, alto: 250}
   ];
 
   function ilustracion(figura) {
-    const imagen = new Image(figura.ancho, 252);
+    const imagen = new Image(figura.ancho, figura.alto || 252);
     imagen.src = new URL("juego/" + figura.imagen + ".webp", assets).href;
     imagen.alt = "";
     imagen.loading = "lazy";
@@ -17,7 +18,7 @@
     return imagen;
   }
 
-  function barajar() {
+  function barajar(figuras) {
     const cartas = [...figuras, ...figuras];
     for (let i = cartas.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -26,8 +27,15 @@
     return cartas;
   }
 
-  function montar(mesa) {
+  function montar(mesa, numero) {
     mesa.innerHTML = `
+      <fieldset class="memoria-nivel">
+        <legend>Elige tu partida</legend>
+        <div class="memoria-opciones">
+          <label><input type="radio" name="memoria-nivel-${numero}" value="3" checked><span>3 parejas</span></label>
+          <label><input type="radio" name="memoria-nivel-${numero}" value="4"><span>4 parejas</span></label>
+        </div>
+      </fieldset>
       <ul class="memoria-muestras" aria-label="Figuras del memorama"></ul>
       <div class="memoria-cartas" role="group" aria-label="Cartas del memorama" hidden></div>
       <p class="memoria-estado" role="status" aria-atomic="true"></p>
@@ -39,6 +47,7 @@
         <p>Si pudieras sumar un animal a las calcas de Melo’s, ¿cuál sería?</p>
         <a href="https://ig.me/m/melos.vegan">Proponer un animal por Instagram</a>
       </div>`;
+    const nivel = mesa.querySelector(".memoria-nivel");
     const muestras = mesa.querySelector(".memoria-muestras");
     const tablero = mesa.querySelector(".memoria-cartas");
     const estado = mesa.querySelector(".memoria-estado");
@@ -46,18 +55,34 @@
     const cuenta = mesa.querySelector(".memoria-cuenta");
     const final = mesa.querySelector(".memoria-final");
 
-    for (const figura of figuras) {
-      const muestra = document.createElement("li");
-      muestra.dataset.figura = figura.imagen;
-      const etiqueta = document.createElement("span");
-      etiqueta.textContent = figura.nombre;
-      muestra.append(ilustracion(figura), etiqueta);
-      muestras.append(muestra);
-    }
-
+    let figuras = [];
     let mazo = [];
     let turno = [];
     const parejas = new Set();
+
+    function preparar(anunciar = false) {
+      const cantidad = nivel.querySelector(":checked").value;
+      figuras = coleccion.slice(0, Number(cantidad));
+      mesa.dataset.parejas = cantidad;
+      mazo = [];
+      turno = [];
+      parejas.clear();
+      muestras.replaceChildren(...figuras.map(figura => {
+        const muestra = document.createElement("li");
+        muestra.dataset.figura = figura.imagen;
+        const etiqueta = document.createElement("span");
+        etiqueta.textContent = figura.nombre;
+        muestra.append(ilustracion(figura), etiqueta);
+        return muestra;
+      }));
+      muestras.hidden = false;
+      tablero.hidden = true;
+      tablero.replaceChildren();
+      cuenta.hidden = true;
+      final.hidden = true;
+      accion.textContent = "Barajar y jugar";
+      estado.textContent = anunciar ? "Elegiste " + figuras.length + " parejas. Baraja las cartas para jugar." : "";
+    }
 
     function pintar(indice) {
       const carta = tablero.children[indice];
@@ -97,7 +122,7 @@
       turno = [];
       cuenta.textContent = "Parejas " + parejas.size + " de " + figuras.length;
       if (parejas.size === figuras.length) {
-        estado.textContent = "¡La familia está completa! Encontraste las tres parejas.";
+        estado.textContent = "¡La familia está completa! Encontraste las " + (figuras.length === 3 ? "tres" : "cuatro") + " parejas.";
         accion.textContent = "Volver a jugar";
         final.hidden = false;
       } else {
@@ -106,7 +131,7 @@
     }
 
     function empezar() {
-      mazo = barajar();
+      mazo = barajar(figuras);
       turno = [];
       parejas.clear();
       muestras.hidden = true;
@@ -142,7 +167,9 @@
       tablero.firstElementChild.scrollIntoView({block: "nearest", inline: "nearest"});
     }
 
+    nivel.addEventListener("change", () => preparar(true));
     accion.addEventListener("click", empezar);
+    preparar();
   }
 
   document.querySelectorAll("[data-juego-melos]").forEach(montar);

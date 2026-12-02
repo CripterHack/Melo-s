@@ -19,12 +19,14 @@
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
   <link rel="stylesheet" href="../compartido/comunidad.css">
+  <link rel="stylesheet" href="../compartido/juego.css">
   <link rel="stylesheet" href="./estilo.css">
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
   <script defer src="../compartido/publicaciones.js"></script>
   <script defer src="../compartido/comunidad.js"></script>
+  <script defer src="../compartido/juego.js"></script>
 </head>
 <body class="mostrador">
   <a class="skip" href="#principal">Saltar al contenido</a>
@@ -35,7 +37,7 @@
       <nav aria-label="Navegación de sucursal" class="branch-nav">
         <a href="#menu">Carta</a><a href="#visita">Visítanos</a><a href="#contacto">Contacto</a>
       </nav>
-      <a class="social-link" href="#comunidad">Pizarrón <span aria-hidden="true">↓</span></a>
+      <a class="social-link" href="#comunidad">Instagram <span aria-hidden="true">↓</span></a>
     </div>
   </header>
   <main id="principal" tabindex="-1">
@@ -115,14 +117,62 @@
         </section>
       </div>
     </div>
+    <section class="galeria-local" data-edicion="mostrador" id="galeria" aria-labelledby="fotos-local-titulo">
+      <div class="fotos-inner">
+        <div class="fotos-cabecera">
+          <h2 class="fotos-titulo" id="fotos-local-titulo">Vistas del mostrador.</h2>
+          <div class="fotos-intro"><p>Un vistazo a nuestras mesas, los espacios y los antojos en Toluca y la Roma.</p><a href="#comunidad">Más historias en Instagram <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="fotos-sedes">
+          <section class="fotos-sede"><h3>Toluca · Morelos</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+            </div>
+          </section>
+          <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
+            <div class="fotos-pareja">
+              <figure><img src="../barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
     <section id="comunidad" class="m-pizarron" aria-labelledby="m-pizarron-titulo">
       <div class="m-pizarron-inner">
         <div class="section-head"><h2 id="m-pizarron-titulo">El pizarrón de Melo’s</h2></div>
         <div class="m-boletin">
           <p>Ustedes pidieron las banderillas picantes en Toluca y les hicimos caso. Aquí guardamos esa historia y otras del mostrador.</p>
           <a href="https://www.instagram.com/melos.vegan/">Ver el Instagram de Melo’s <span aria-hidden="true">↗</span></a>
+          <a href="#galeria">Galería de las sucursales</a>
+          <a href="#stories">Comparte tu visita</a>
+          <a class="m-ir-juego" href="#juego">Jugar al memorama</a>
         </div>
-        <div data-feed-melos data-portada="DfoVgDSRChy"></div>
+        <div data-feed-melos></div>
+      </div>
+    </section>
+    <section id="stories" class="m-stories" aria-labelledby="m-stories-titulo">
+      <div class="m-pizarron-inner">
+        <div class="m-story-ticket">
+          <div>
+            <h2 id="m-stories-titulo">¡Que quede en el carrete!</h2>
+            <p>Cocinamos vegano por amor a los animales. Cuando visites un mostrador de Melo’s, comparte una foto en tus stories y etiqueta a <strong>@melos.vegan</strong>.</p>
+            <div class="story-actions">
+              <a href="https://www.instagram.com/melos.vegan/">Ir a @melos.vegan <span aria-hidden="true">↗</span></a>
+              <button type="button" data-copy-handle hidden>Copiar @melos.vegan</button>
+            </div>
+            <p data-story-status role="status"></p>
+          </div>
+          <div class="m-story-sticker"><img data-melo-motion src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt="" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+    <section id="juego" class="m-juego" aria-labelledby="m-juego-titulo">
+      <div class="m-pizarron-inner">
+        <div class="section-head"><h2 id="m-juego-titulo">Un memorama para la espera.</h2></div>
+        <p>Voltea dos cartas y encuentra a cada personaje de Melo’s con su pareja.</p>
+        <div data-juego-melos></div>
       </div>
     </section>
   </main>
