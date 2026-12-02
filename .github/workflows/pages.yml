@@ -16,7 +16,7 @@ jobs:
   preparar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Generar propuestas descargables
         run: python3 scripts/empaquetar-propuestas.py
       - name: Preparar sitio estático
@@ -24,7 +24,7 @@ jobs:
           mkdir _site
           cp -a index.html presentacion.css propuestas identidad archivos _site/
       - name: Subir artefacto de Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -41,4 +41,4 @@ jobs:
     steps:
       - name: Desplegar
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

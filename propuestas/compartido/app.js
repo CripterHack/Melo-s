@@ -295,6 +295,7 @@
   for (const button of all("[data-change-city]")) button.addEventListener("click", chooseAgain);
   for (const button of all("[data-locate]")) button.addEventListener("click", locate);
   for (const status of all("[data-location-status]")) status.setAttribute("role", "status");
+  for (const button of all("[data-choose-city], [data-locate]")) button.disabled = false;
 
   window.addEventListener("pageshow", event => {
     if (!event.persisted) return;

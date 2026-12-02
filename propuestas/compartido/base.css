@@ -26,6 +26,7 @@ body { margin: 0; font: 400 1rem/1.45 var(--sans); color: var(--tinta); backgrou
 img { max-width: 100% }
 button, input, select, textarea { font: inherit }
 button, a { -webkit-tap-highlight-color: transparent }
+button:is([data-choose-city], [data-locate]):disabled { cursor: progress; opacity: .65 }
 button { cursor: pointer }
 a { color: inherit; text-underline-offset: .2em }
 [hidden] { display: none !important }
