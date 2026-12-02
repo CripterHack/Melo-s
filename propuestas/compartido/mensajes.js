@@ -1,10 +1,23 @@
-/* Generador local. La biografía de @melos.vegan publica este WhatsApp para entregas. */
+/* Los recaditos se preparan en el dispositivo. El WhatsApp de la biografía es para entregas. */
 (() => {
   'use strict';
 
   const deliveryChat = 'https://wa.me/527205916652';
+  const instagramChat = 'https://ig.me/m/melos.vegan';
   const instagramProfile = 'https://www.instagram.com/melos.vegan/';
+  const intents = new Map([
+    ['entrega', 'Pedir a domicilio'],
+    ['carta', 'Preguntar por la carta'],
+    ['visita', 'Planear mi visita'],
+    ['catering', 'Preguntar por catering'],
+    ['personalizado', 'Consultar un servicio a la medida'],
+    ['comentario', 'Contarles cómo me fue']
+  ]);
+  const dateFormat = new Intl.DateTimeFormat('es-MX', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
   const sessions = new Map();
+  let pendingIntent;
 
   function makeElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -28,74 +41,127 @@
   }
 
   function createDraft(cityName, intent, dishName) {
-    const greeting = '¡Hola, Melo’s! ';
-    if (intent === 'visita') {
-      return greeting + 'Quiero visitar su sucursal de ' + cityName + '. ¿Me confirman su horario de hoy? ¡Gracias!';
+    const hello = '¡Hola, Melo’s ' + cityName + '! ';
+    switch (intent) {
+      case 'visita':
+        return hello + 'Quiero pasar a comer. ¿Me confirman su horario de hoy?';
+      case 'carta':
+        return hello + (dishName
+          ? '¿Tienen ' + dishName + ' hoy? ¿Me pasan el precio?'
+          : '¿Me comparten la carta actual de la sucursal?');
+      case 'catering':
+        return hello + 'Estoy organizando una reunión. ¿Podemos platicar sobre opciones de catering vegano y una cotización?';
+      case 'personalizado':
+        return hello + 'Tengo una idea para un servicio a la medida. ¿Me ayudan a ver qué se puede armar?';
+      case 'comentario':
+        return hello + 'Pasé por la sucursal y quería contarles cómo me fue.';
+      default:
+        return hello + (dishName ? 'Quisiera pedir ' + dishName + ' a domicilio.' : 'Quiero pedir a domicilio.') +
+          ' ¿Me ayudan a revisar si entregan en mi colonia?';
     }
-    if (intent === 'carta') {
-      if (dishName) {
-        return greeting + '¿Tienen ' + dishName + ' en su sucursal de ' + cityName + ' hoy? Me gustaría conocer el precio. ¡Gracias!';
-      }
-      return greeting + '¿Me comparten la carta actual de su sucursal de ' + cityName + '? ¡Gracias!';
-    }
-    const craving = dishName ? ' Se me antoja ' + dishName + '.' : '';
-    return greeting + 'Quiero pedir a domicilio de la sucursal de ' + cityName + '.' + craving + ' ¿Me ayudan a revisar si entregan en mi colonia?';
+  }
+
+  // Al cambiar un dato sólo se actualiza su renglón. El resto sigue siendo texto libre.
+  function updateLine(message, label, value) {
+    const prefix = label + ' · ';
+    const lines = message.split('\n');
+    const index = lines.findIndex(line => line.startsWith(prefix));
+    if (index === -1) return value ? [message, prefix + value].filter(Boolean).join('\n') : message;
+    if (value) lines[index] = prefix + value;
+    else lines.splice(index, 1);
+    return lines.join('\n');
   }
 
   function mountGenerator(mount, city, dishNames = []) {
-    if (!sessions.has(city.key)) sessions.set(city.key, {intent: 'entrega', dish: '', drafts: new Map()});
+    if (!sessions.has(city.key)) {
+      sessions.set(city.key, {intent: 'entrega', dish: '', drafts: new Map(), plans: {catering: {}, personalizado: {}}});
+    }
     const session = sessions.get(city.key);
     const form = makeElement('form', 'message-form');
-    form.setAttribute('aria-label', 'Generador de mensajes para Melo’s ' + city.name);
+    form.setAttribute('aria-label', 'Recadito para Melo’s ' + city.name);
     form.addEventListener('submit', event => event.preventDefault());
 
     const fields = makeElement('div', 'message-fields');
     const intent = document.createElement('select');
-    intent.add(new Option('Pedir a domicilio', 'entrega'));
-    intent.add(new Option('Preguntar por la carta', 'carta'));
-    intent.add(new Option('Planear mi visita', 'visita'));
+    intent.name = 'motivo';
+    for (const [value, label] of intents) intent.add(new Option(label, value));
 
     const dish = document.createElement('select');
+    dish.name = 'platillo';
     dish.add(new Option('Sin elegir', ''));
     for (const name of new Set(dishNames)) {
       if (name) dish.add(new Option(name, name));
     }
     const dishField = field('Mi antojo (opcional)', dish);
-    fields.append(field('¿Qué te gustaría hacer?', intent), dishField);
+    const plan = makeElement('fieldset', 'message-plan');
+    plan.append(makeElement('legend', '', 'Detalles del plan (opcionales)'));
+
+    const date = document.createElement('input');
+    date.type = 'date';
+    date.name = 'fecha';
+    const people = document.createElement('input');
+    people.type = 'number';
+    people.name = 'personas';
+    people.min = '1';
+    people.step = '1';
+    people.inputMode = 'numeric';
+    const idea = document.createElement('input');
+    idea.type = 'text';
+    idea.name = 'idea';
+    const error = makeElement('p', 'message-error', 'Escribe un número entero mayor que cero o deja este campo vacío.');
+    error.id = 'aviso-personas-' + city.key;
+    people.setAttribute('aria-describedby', error.id);
+    const planFields = makeElement('div', 'message-plan-fields');
+    planFields.append(field('¿Para cuándo?', date), field('¿Cuántas personas?', people), error, field('¿Qué tienes en mente?', idea));
+    plan.append(planFields);
+    fields.append(field('¿Qué te trae por aquí?', intent), dishField, plan);
 
     const draft = document.createElement('textarea');
-    draft.rows = 4;
+    draft.rows = 6;
+    draft.name = 'recadito';
     draft.maxLength = 1600;
     const actions = makeElement('div', 'message-actions');
     const whatsapp = channelLink('Abrir WhatsApp', deliveryChat);
-    const instagram = channelLink('Abrir Instagram', instagramProfile);
-    const copy = makeElement('button', '', 'Copiar mensaje');
+    const instagram = channelLink('Abrir mensaje en Instagram', instagramChat);
+    const profile = channelLink('Ver el perfil de @melos.vegan', instagramProfile);
+    profile.className = 'message-profile';
+    const copy = makeElement('button', '', 'Copiar mi recado');
     copy.type = 'button';
     const hint = makeElement('p', 'message-hint');
     hint.id = 'indicacion-mensaje-' + city.key;
     draft.setAttribute('aria-describedby', hint.id);
     const status = makeElement('p', 'message-status');
     status.setAttribute('role', 'status');
-    status.setAttribute('aria-live', 'polite');
 
-    intent.value = session.intent;
+    if (location.hash !== '#contacto') pendingIntent = undefined;
+    intent.value = pendingIntent || session.intent;
     dish.value = session.dish;
     let currentChoice;
     let revision = 0;
 
     function syncLinks() {
       const message = draft.value.trim();
-      copy.disabled = !message;
-      whatsapp.hidden = intent.value !== 'entrega' || !message;
-      const destination = new URL(deliveryChat);
-      destination.searchParams.set('text', message);
-      whatsapp.href = destination.href;
-      instagram.hidden = intent.value === 'entrega';
-      let guidance = 'Escribe tu recadito para poder compartirlo.';
+      const isDelivery = intent.value === 'entrega';
+      const validPeople = plan.hidden || people.validity.valid;
+      error.hidden = validPeople;
+      people.setAttribute('aria-invalid', String(!validPeople));
+      copy.disabled = !message || !validPeople;
+      whatsapp.hidden = !isDelivery || !message;
+      if (whatsapp.hidden) {
+        whatsapp.removeAttribute('href');
+      } else {
+        const destination = new URL(deliveryChat);
+        destination.searchParams.set('text', message);
+        whatsapp.href = destination.href;
+      }
+      instagram.hidden = isDelivery;
+      profile.hidden = isDelivery;
+      form.dataset.channel = isDelivery ? 'whatsapp' : 'instagram';
+      let guidance = 'Escribe lo que quieras contarle al equipo.';
       if (message) {
-        guidance = intent.value === 'entrega'
-          ? 'El WhatsApp de entregas de Melo’s se abrirá con tu mensaje listo para revisar.'
-          : 'Copia tu mensaje y pégalo en un mensaje directo a @melos.vegan.';
+        guidance = isDelivery
+          ? 'Abre WhatsApp para revisar tu recadito y enviarlo al equipo de entregas.'
+          : 'Copia tu recadito y pégalo en el chat de @melos.vegan. Desde ahí puedes enviárselo al equipo.';
       }
       if (hint.textContent !== guidance) hint.textContent = guidance;
       if (status.textContent) status.textContent = '';
@@ -103,14 +169,46 @@
     }
 
     function updateDraft() {
-      const canPickDish = intent.value !== 'visita' && dish.length > 1;
+      const canPickDish = (intent.value === 'entrega' || intent.value === 'carta') && dish.length > 1;
       const dishName = canPickDish ? dish.value : '';
+      const details = session.plans[intent.value];
       dishField.hidden = !canPickDish;
+      plan.hidden = !details;
+      plan.disabled = !details;
+      if (details) {
+        date.value = details.fecha || '';
+        people.value = details.personas || '';
+        idea.value = details.idea || '';
+        idea.placeholder = intent.value === 'catering' ? 'Ej. una comida de equipo' : 'Ej. una cajita para regalar';
+      }
       session.intent = intent.value;
       session.dish = dish.value;
       currentChoice = JSON.stringify([intent.value, dishName]);
       draft.value = session.drafts.get(currentChoice) ?? createDraft(city.name, intent.value, dishName);
       syncLinks();
+    }
+
+    function storeDraft() {
+      session.drafts.set(currentChoice, draft.value);
+      syncLinks();
+    }
+
+    function updatePlan(event) {
+      const input = event.target;
+      const details = session.plans[intent.value];
+      if (!details) return;
+      details[input.name] = input.value;
+      let value = input.value.trim();
+      let label = 'Mi idea';
+      if (input === date) {
+        label = 'Fecha';
+        if (date.valueAsDate) value = dateFormat.format(date.valueAsDate);
+      } else if (input === people) {
+        label = 'Personas';
+        if (!people.validity.valid) value = '';
+      }
+      draft.value = updateLine(draft.value, label, value);
+      storeDraft();
     }
 
     async function copyDraft() {
@@ -127,7 +225,7 @@
         try {
           copied = document.execCommand('copy');
         } catch {
-          // Se conserva la selección para el menú de copia nativo.
+          // El texto queda seleccionado para copiarlo desde el menú del dispositivo.
         }
         status.textContent = copied
           ? 'Mensaje copiado.'
@@ -137,7 +235,7 @@
 
     form.addEventListener('melos:consulta', event => {
       const choice = typeof event.detail === 'string' ? {intent: event.detail} : event.detail;
-      if (!choice || !['visita', 'carta', 'entrega'].includes(choice.intent)) return;
+      if (!choice || !intents.has(choice.intent)) return;
       if (choice.dish !== undefined) {
         if (!dishNames.includes(choice.dish)) return;
         dish.value = choice.dish;
@@ -147,21 +245,42 @@
       intent.value = choice.intent;
       updateDraft();
     });
-    draft.addEventListener('input', () => {
-      session.drafts.set(currentChoice, draft.value);
-      syncLinks();
-    });
+    draft.addEventListener('input', storeDraft);
+    plan.addEventListener('input', updatePlan);
     intent.addEventListener('change', updateDraft);
     dish.addEventListener('change', updateDraft);
     copy.addEventListener('click', copyDraft);
-    actions.append(whatsapp, instagram, copy);
+    actions.append(whatsapp, copy, instagram);
     const postcard = makeElement('div', 'message-postcard');
-    const recipient = makeElement('p', 'message-recipient', 'Para Melo’s · ' + city.name);
-    postcard.append(recipient, field('Tu recadito · puedes editarlo', draft));
-    form.append(fields, postcard, hint, actions, status);
+    const recipient = makeElement('p', 'message-recipient', 'Para el equipo de Melo’s ' + city.name);
+    postcard.append(recipient, field('Tu recadito (puedes editarlo)', draft), hint, actions, profile, status);
+    form.append(fields, postcard);
     mount.replaceChildren(form);
     updateDraft();
+    if (pendingIntent) {
+      pendingIntent = undefined;
+      document.addEventListener('melos:ciudad', () => intent.focus(), {once: true});
+    }
   }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[data-consulta][href="#contacto"]');
+    if (!link || !intents.has(link.dataset.consulta) || event.defaultPrevented ||
+        event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== '#contacto') {
+      try { history.pushState(history.state, '', '#contacto'); }
+      catch { location.hash = 'contacto'; }
+    }
+    const form = document.querySelector('[data-contact] .message-form');
+    if (!form || !document.documentElement.dataset.city) {
+      pendingIntent = link.dataset.consulta;
+      document.querySelector('[data-city-gate] [data-choose-city]')?.focus();
+      return;
+    }
+    form.dispatchEvent(new CustomEvent('melos:consulta', {detail: link.dataset.consulta}));
+    form.elements.motivo.focus();
+  });
 
   window.melosMensaje = mountGenerator;
 })();

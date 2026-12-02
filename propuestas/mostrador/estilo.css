@@ -124,3 +124,39 @@ html[data-city="toluca"] .kitchen-cdmx { display:none }
 @media(min-width:641px) { .kitchen-toluca { height:0; min-height:100%; } }
 @media(max-width:640px) { .kitchen-toluca { height:auto; } .toluca-photo { height:auto; aspect-ratio:2.4; } }
 @media (scripting:none) { .city-options,.locate,.intro {display:none} }
+
+.m-pizarron {
+  --comunidad-papel: var(--crema); --comunidad-tinta: var(--bosque); --comunidad-acento: var(--mostaza); --comunidad-suave: #e3eada;
+  background: var(--azulejo); color: var(--bosque); border-top: 1px solid var(--bosque);
+}
+.m-pizarron-inner { width: min(calc(100% - clamp(2rem,9vw,9rem)),1400px); margin-inline: auto; padding-block: clamp(34px,5vw,76px) }
+.m-pizarron .section-head { margin-bottom: .65rem }
+.m-boletin {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 2rem; padding-block: .45rem 1.5rem;
+}
+.m-boletin p { max-width: 48ch; margin: 0; line-height: 1.5 }
+.m-boletin a, .m-encargo-links a, .m-opinion a { display: inline-flex; align-items: center; min-height: 44px; gap: .4em; max-width: 100%; font-weight: 650 }
+.m-encargo-grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: clamp(20px,5vw,70px); align-items: start;
+}
+.m-encargo-copy p { max-width: 41ch; font-size: clamp(1.1rem,1.6vw,1.4rem); line-height: 1.45; margin: 0 0 1.1rem }
+.m-encargo-links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.25rem }
+.m-encargo-links a { overflow-wrap: anywhere }
+.m-nota { padding: clamp(16px,2.6vw,36px); border: 1px solid var(--bosque); border-top: 4px solid var(--bosque); background: #ffe695; box-shadow: 4px 4px 0 var(--bosque) }
+.m-nota h3 { margin: 0 0 .65rem; font: 700 1.2rem/1.2 var(--sans) }
+.m-nota dl { margin: 0 }
+.m-nota dl div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.7fr); gap: 1rem; padding-block: .5em; border-top: 1px dashed var(--bosque) }
+.m-nota dt { font: 650 .91rem/1.5 ui-monospace, monospace; }
+.m-nota dd { margin: 0 }
+.m-opinion { margin: -.5rem 0 1rem }
+@media (max-width: 440px) {
+  .m-nota dl div { grid-template-columns: minmax(0,1fr); gap: 0 }
+}
+.counter-art { container-type: inline-size }
+.art-top { max-width: calc(100% - 2 * clamp(22px,2.4vw,42px)) }
+.art-top strong { font-size: min(clamp(3rem,5.6vw,6.6rem),18cqi) }
+@media (max-width: 640px) {
+  .art-top { max-width: calc(100% - 32px) }
+  .art-top strong { font-size: min(clamp(2.65rem,9vw,3.7rem),18cqi) }
+}
+.m-servicios-link { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-weight: 600 }

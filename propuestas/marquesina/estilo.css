@@ -122,3 +122,51 @@ footer { flex: none; background: var(--vino); color: var(--crema) }
   .ciudades button { padding-inline: .6rem }
   .localizar { padding-inline: 0 }
 }
+
+.programa { border-bottom: 1px solid var(--vino); background: #ffdda1 }
+.programa .ancho, .fotos-programa { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem clamp(14px,3vw,42px) }
+.programa a, .fotos-programa a, .boleto-talon a {
+  display: inline-flex; align-items: center; min-height: 44px; font-weight: 650;
+  gap: .3em; max-width: 100%; overflow-wrap: anywhere;
+}
+.funcion { padding-bottom: 0 }
+.boleto { display: flex; flex-wrap: wrap; border: 3px double; background: #ffcf70; box-shadow: 4px 5px 0 var(--vino) }
+.boleto-plan, .boleto-talon { min-width: 0; padding: clamp(17px,3.5vw,52px) }
+.boleto-plan { flex: 2 1 23rem }
+.boleto-plan h2, .intermedio h2 {
+  max-width: 19ch; font: 400 clamp(2.45rem, 5.4vw, 5.75rem)/1 var(--display);
+  letter-spacing: -.055em; overflow-wrap: anywhere;
+}
+.boleto-plan p, .intermedio-texto p, .fotos-programa p {
+  margin-top: .75rem; font-size: clamp(1rem,1.5vw,1.24rem); max-width: 56ch;
+}
+.boleto-talon {
+  flex: 1 1 18rem; display: flex; flex-direction: column; align-items: start;
+  justify-content: center; gap: .45rem; background: #fff4da; border-left: 2px dashed;
+}
+.boleto-talon a:first-child { padding: .65rem 1rem; color: var(--crema); background: var(--vino); text-decoration: none }
+.boleto-talon a:first-child:hover { text-decoration: underline }
+.fotos-cartelera { border-block: 1px solid; background: #fff0d3 }
+.fotos-programa { align-items: baseline; justify-content: space-between; margin-bottom: 1.4rem }
+.fotos-programa p { margin: 0 }
+.intermedio {
+  --comunidad-tinta: #351419; --comunidad-papel: #fff4da; --comunidad-suave: #ffe2b0;
+  background: var(--vino); color: var(--crema);
+}
+.sala-juego {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  align-items: start; gap: clamp(20px,4vw,66px);
+}
+.sala-juego > div { min-width: 0 }
+.intermedio-texto { padding-top: .9rem; border-top: 4px double }
+.intermedio-texto p { max-width: 33ch }
+.sala-juego [data-juego-melos] { background: var(--crema); color: var(--vino); padding: clamp(12px,2vw,28px) }
+@media (max-width: 760px) {
+  .boleto { display: grid; grid-template-columns: minmax(0, 1fr) }
+  .boleto-talon { border: 0; border-top: 2px dashed }
+}
+.fotos-cartelera { --comunidad-tinta: #4a191d; --comunidad-papel: #fff4da; --comunidad-suave: #ffcf70 }
+.fotos-cartelera .ig-ficha { border: 3px double }
+.fotos-cartelera :is(.ig-filtro,.ig-control) { border-radius: 0 }
+.intermedio:has([data-juego-melos]:empty),
+main:has([data-juego-melos]:empty) .al-juego { display: none }

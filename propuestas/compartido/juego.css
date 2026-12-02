@@ -1,0 +1,160 @@
+[data-juego-melos] {
+  --memoria-papel: #fff8e9;
+  --memoria-tinta: #35251f;
+  --memoria-rojo: #972f2c;
+  container: memorama / inline-size;
+  width: 100%;
+  max-width: 42rem;
+  min-width: 0;
+  padding: clamp(.85rem, 2.7vw, 1.8rem);
+  border: 1.5px solid var(--memoria-tinta);
+  border-radius: .85rem;
+  box-shadow: .23rem .23rem 0 var(--comunidad-acento, #fa6958);
+  color: var(--memoria-tinta);
+  background: var(--memoria-papel);
+  font-family: var(--sans, Outfit, sans-serif);
+}
+[data-juego-melos]:empty { display: none }
+[data-juego-melos] [hidden] { display: none !important }
+[data-juego-melos] :is(button, a):focus-visible {
+  outline: 3px solid #092c60;
+  outline-offset: 3px;
+}
+.memoria-muestras, .memoria-cartas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(.4rem, 1.6vw, .85rem);
+}
+.memoria-cartas { grid-auto-rows: 1fr }
+.memoria-muestras { margin: 0; padding: 0; list-style: none }
+.memoria-muestras li, .memoria-carta {
+  position: relative;
+  min-width: 0;
+  border: 1.5px solid var(--memoria-tinta);
+  border-radius: .55rem;
+}
+[data-juego-melos] [data-figura="vaca"] { --memoria-frente: #ffb29e }
+[data-juego-melos] [data-figura="gallina"] { --memoria-frente: #a5e2f1 }
+[data-juego-melos] [data-figura="carita"] { --memoria-frente: #ffe9aa }
+.memoria-muestras li, .memoria-cara {
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: .45rem;
+  padding: clamp(.65rem, 2vw, 1rem) .4rem;
+  background: var(--memoria-frente);
+}
+.memoria-muestras img, .memoria-cara img {
+  display: block;
+  width: auto;
+  height: clamp(3.5rem, 16cqi, 6.75rem);
+  max-width: 90%;
+  object-fit: contain;
+}
+.memoria-muestras li span, .memoria-cara span {
+  color: var(--memoria-tinta);
+  font: 650 .9rem/1.2 var(--sans, Outfit, sans-serif);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.memoria-carta {
+  display: grid;
+  isolation: isolate;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: clamp(5.75rem, 25cqi, 10rem);
+  padding: 0;
+  cursor: pointer;
+  text-align: center;
+  color: var(--memoria-tinta);
+  background: repeating-linear-gradient(135deg, #fbd3c4 0 6px, #fff3dc 6px 13px);
+}
+.memoria-dorso, .memoria-cara { grid-area: 1 / 1 }
+.memoria-vista .memoria-dorso { visibility: hidden }
+.memoria-vista .memoria-cara { visibility: visible }
+.memoria-dorso {
+  align-self: center;
+  justify-self: center;
+  width: 64%;
+  max-width: 6.5rem;
+  aspect-ratio: 2.25;
+  border: 1px solid var(--memoria-rojo);
+  border-radius: 50%;
+  background: #fff8e9 url("../assets/marca.png") center / 73% auto no-repeat;
+  transform: rotate(-8deg);
+}
+.memoria-posicion {
+  position: absolute;
+  z-index: 1;
+  top: .23rem;
+  left: .3rem;
+  padding: .05em .3em;
+  border-radius: .2rem;
+  color: var(--memoria-tinta);
+  background: var(--memoria-papel);
+  font: 700 .76rem/1.2 var(--sans, Outfit, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+.memoria-cara { visibility: hidden; align-self: stretch; border-radius: inherit; padding-block: 1.15rem .45rem }
+.memoria-cara img { height: clamp(2.3rem, 12cqi, 4.9rem) }
+.memoria-cara span { font-size: .82rem }
+.memoria-carta.memoria-pareja { cursor: default }
+.memoria-pareja .memoria-posicion::after { content: " ✓"; font-weight: 800 }
+.memoria-estado, .memoria-final p {
+  margin: .9rem 0 0;
+  color: var(--memoria-tinta);
+  font: 500 1rem/1.4 var(--sans, Outfit, sans-serif);
+  overflow-wrap: anywhere;
+}
+.memoria-estado:empty { margin: 0 }
+.memoria-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .9rem;
+  margin-top: .8rem;
+}
+.memoria-accion, .memoria-final a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .6rem 1.05rem;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--memoria-tinta);
+  border-radius: 1.7rem;
+  font: 650 1rem/1.25 var(--sans, Outfit, sans-serif);
+  text-align: center;
+  cursor: pointer;
+}
+.memoria-accion { background: var(--memoria-tinta); color: var(--memoria-papel) }
+.memoria-cuenta { color: var(--memoria-tinta); font: 600 .95rem/1.3 var(--sans, Outfit, sans-serif); font-variant-numeric: tabular-nums }
+.memoria-final { margin-top: 1rem; padding-top: .1rem; border-top: 1px dashed var(--memoria-tinta) }
+.memoria-final a { margin-top: .5rem; color: var(--memoria-tinta); background: #ffda65; text-decoration-thickness: .08em; text-underline-offset: .13em }
+@container memorama (max-width: 18rem) {
+  .memoria-cartas { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@container memorama (max-width: 14rem) {
+  .memoria-muestras { grid-template-columns: 1fr }
+  .memoria-muestras li { grid-template: auto / 2.4rem 1fr; align-items: center; justify-items: start; padding: .4rem .65rem }
+  .memoria-muestras li img { width: 2.4rem; height: 2.8rem }
+  .memoria-muestras li span { text-align: start }
+}
+@media (hover: hover) {
+  .memoria-carta:not(.memoria-pareja):hover { border-color: var(--memoria-rojo); box-shadow: inset 0 0 0 1px var(--memoria-rojo) }
+  .memoria-accion:hover, .memoria-final a:hover { text-decoration: underline }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .memoria-vista .memoria-cara img { animation: memoria-asoma .22s ease-out }
+  @keyframes memoria-asoma { from { transform: scale(.88) rotate(-4deg) } to { transform: none } }
+}
+@media (forced-colors: active) {
+  .memoria-carta, .memoria-muestras li, .memoria-dorso, .memoria-accion, .memoria-final a { border-color: ButtonText }
+  .memoria-dorso { background: Canvas; }
+  .memoria-dorso::after { content: "?"; color: ButtonText; font-weight: bold; }
+  [data-juego-melos] :is(button, a):focus-visible { outline-color: Highlight }
+}

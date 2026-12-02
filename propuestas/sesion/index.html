@@ -18,23 +18,26 @@
   <meta property="og:image:alt" content="Portada de La sesión">
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
+  <link rel="stylesheet" href="../compartido/comunidad.css">
   <link rel="stylesheet" href="estilo.css">
   <noscript><style>.s-choice { display: none }</style></noscript>
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
+  <script defer src="../compartido/publicaciones.js"></script>
+  <script defer src="../compartido/comunidad.js"></script>
 </head>
 <body>
   <a class="s-skip" href="#elegir">Ir a la sucursal</a>
   <header class="s-header">
     <div class="s-bound s-mast">
       <a class="s-logo" href="#inicio" aria-label="Melo’s, inicio"><img src="../assets/marca-blanca.png" alt="Melo’s" width="559" height="152"></a>
-      <span class="s-descriptor">Vegan snacks<br>&amp; burgers</span>
+      <span class="s-descriptor" lang="en">Vegan snacks<br>&amp; burgers</span>
       <nav aria-label="Navegación principal">
         <a class="s-branch-link" href="#menu">Carta</a>
         <a class="s-branch-link" href="#visita">Visita</a>
         <a class="s-branch-link" href="#contacto">Contacto</a>
-        <a href="https://www.instagram.com/melos.vegan/" class="s-social">Instagram <span class="s-arrow" aria-hidden="true">↗</span></a>
+        <a href="#comunidad" class="s-social">Galería</a>
       </nav>
     </div>
   </header>
@@ -70,12 +73,12 @@
           <button disabled type="button" data-choose-city="cdmx"><span><b>CDMX</b><small>Roma Norte</small></span><span class="s-arrow" aria-hidden="true">↗</span></button>
         </div>
       </div>
-      <noscript><p class="s-bound s-nojs">Consulta el <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">menú de CDMX</a> o escribe a <a href="https://www.instagram.com/melos.vegan/">Melo’s en Instagram</a>.</p></noscript>
+      <noscript><p class="s-bound s-nojs">Consulta el <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">menú de CDMX</a>. Para Toluca, catering u otros encargos, <a href="https://ig.me/m/melos.vegan">escríbenos en Instagram</a>.</p></noscript>
 
       <div data-branch-content hidden>
         <div class="s-bound s-welcome">
           <div><p class="s-kicker">Tu sucursal</p><h2 data-branch-title tabindex="-1">Melo’s <span data-city-name></span>.</h2></div>
-          <div class="s-local-actions"><a class="s-primary" href="#menu">Ver la carta <span class="s-arrow" aria-hidden="true">↓</span></a><button type="button" data-change-city>Cambiar de ciudad</button></div>
+          <div class="s-local-actions"><a class="s-primary" href="#menu">Ver la carta <span class="s-arrow" aria-hidden="true">↓</span></a><a class="s-servicios-link" href="#servicios">Catering y encargos</a><button type="button" data-change-city>Cambiar de ciudad</button></div>
         </div>
       </div>
     </div>
@@ -86,8 +89,40 @@
         <div><p class="s-kicker">Melo’s · <span data-city-name></span></p><h2>Ven a vernos.</h2><img class="s-cow" data-melo-motion src="../assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="" loading="lazy"></div>
         <div data-visit></div>
       </div></section>
+      <section id="servicios" class="s-section s-encargos" aria-labelledby="s-encargo-titulo">
+        <div class="s-bound s-encargo-grid">
+          <div>
+            <p class="s-kicker">Catering y encargos · <span data-city-name></span></p>
+            <h2 id="s-encargo-titulo">¿Qué tienes en mente?</h2>
+            <p class="s-encargo-lead">¿La comida de la oficina corre por tu cuenta? Dinos qué se les antoja. También puedes escribirnos por ese pedido que no encuentras en la carta.</p>
+          </div>
+          <div class="s-consultas">
+            <details open>
+              <summary>¿Qué les cuento de mi evento?</summary>
+              <p>La fecha, la zona y cuántas personas esperas nos ayudan a revisar las opciones de catering contigo.</p>
+              <a href="#contacto" data-consulta="catering">Consultar catering</a>
+            </details>
+            <details>
+              <summary>¿Y si necesito algo en particular?</summary>
+              <p>Dinos qué platillo te llamó la atención. Si hay una alergia o un ingrediente que quieras evitar, menciónalo para que el equipo revise la preparación contigo.</p>
+              <a href="#contacto" data-consulta="personalizado">Preguntar por un encargo</a>
+            </details>
+          </div>
+        </div>
+      </section>
       <section id="contacto" class="s-section s-contact"><div class="s-bound"><h2>Escríbenos.</h2><div data-contact></div></div></section>
     </div>
+    <section id="comunidad" class="s-section s-contactos" aria-labelledby="s-galeria-titulo">
+      <div class="s-bound">
+        <div class="s-hoja">
+          <div><p class="s-kicker">El carrete de Melo’s</p><h2 id="s-galeria-titulo">Fuera de cuadro.</h2></div>
+          <div><p>Detrás de la foto de una burger hay una cocina y gente que viene a probarla. Asómate a sus historias en nuestro Instagram.</p>
+            <a href="https://www.instagram.com/melos.vegan/">Ir al perfil de @melos.vegan <span class="s-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div data-feed-melos data-portada="DgSkXM1qHEV"></div>
+      </div>
+    </section>
   </main>
 
   <footer><div class="s-bound s-footer"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"><a data-gallery-return href="../comparar.html#propuesta-sesion">Comparar propuestas <span class="s-arrow" aria-hidden="true">↗</span></a></div></footer>

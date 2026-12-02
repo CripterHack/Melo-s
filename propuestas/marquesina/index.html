@@ -4,32 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fb5e54">
-  <meta name="description" content="Explora la marquesina de Melo’s. Elige Toluca o CDMX para ver la carta de tu sucursal y planear tu visita.">
+  <meta name="description" content="Recorre los antojos de Melo’s en Toluca y CDMX, descubre la cocina en fotos y pregunta por un menú para compartir en tu próxima reunión.">
   <title>La marquesina · Melo’s Vegan Snacks &amp; Burgers</title>
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icono.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="La marquesina · Melo’s Vegan Snacks &amp; Burgers">
-  <meta property="og:description" content="Explora la marquesina de Melo’s. Elige Toluca o CDMX para ver la carta de tu sucursal y planear tu visita.">
+  <meta property="og:description" content="Recorre los antojos de Melo’s en Toluca y CDMX, descubre la cocina en fotos y pregunta por un menú para compartir en tu próxima reunión.">
   <meta property="og:url" content="https://cripterhack.github.io/Melo-s/propuestas/marquesina/">
   <meta property="og:image" content="https://cripterhack.github.io/Melo-s/propuestas/vistas/marquesina.webp">
   <meta property="og:image:width" content="900">
   <meta property="og:image:height" content="556">
   <meta property="og:image:alt" content="Portada de La marquesina">
   <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="../compartido/comunidad.css">
+  <link rel="stylesheet" href="../compartido/juego.css">
   <link rel="stylesheet" href="./estilo.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
+  <script defer src="../compartido/publicaciones.js"></script>
+  <script defer src="../compartido/comunidad.js"></script>
+  <script defer src="../compartido/juego.js"></script>
   <script defer src="./cartelera.js"></script>
-  <noscript><style>[data-city-gate] { display: none }</style></noscript>
+  <noscript><style>[data-city-gate], .intermedio, .al-juego { display: none !important }</style></noscript>
 </head>
 <body class="marquesina">
   <a class="salto" href="#inicio">Ir al contenido</a>
   <header class="mastil"><div class="ancho cabecera">
     <a class="marca" href="#inicio" aria-label="Melo’s, inicio"><img src="../assets/marca.png" alt="Melo’s" width="559" height="152"></a>
-    <span class="descriptor">Vegan snacks<br>&amp; burgers</span>
+    <span class="descriptor" lang="en">Vegan snacks<br>&amp; burgers</span>
     <nav aria-label="Navegación principal">
       <a class="de-sede" href="#menu">Carta</a><a class="de-sede" href="#visita">Visita</a><a class="de-sede" href="#contacto">Contacto</a>
       <a class="instagram" href="https://www.instagram.com/melos.vegan/">Instagram <span class="salida" aria-hidden="true"></span></a>
@@ -52,7 +57,7 @@
         <a class="ver-carta" href="#menu">Ver la carta <span aria-hidden="true">↓</span></a>
         <button class="localizar" type="button" data-change-city>Cambiar de ciudad</button>
       </div>
-      <noscript><div class="ancho sin-js"><h1>¿Dónde te esperamos?</h1><p>Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o pregunta por Toluca en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></div></noscript>
+      <noscript><div class="ancho sin-js"><h1>¿Dónde te esperamos?</h1><p>Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a>. Para Toluca, catering u otros encargos, <a href="https://ig.me/m/melos.vegan">escríbenos en Instagram</a>.</p></div></noscript>
     </section>
 
     <section class="cartelera" aria-label="Productos destacados de la carta de CDMX">
@@ -77,18 +82,43 @@
             <div class="titulos"><p class="origen">En la carta de CDMX</p><h2>Helado<span aria-hidden="true">.</span></h2><p class="sabor" id="sabor-helado">Un cono sencillo o doble para cerrar la comida.</p></div>
             <div class="fotografia"><img src="../assets/producto/helado.webp" width="850" height="701" loading="lazy" decoding="async" alt="Cono de helado de la carta de Melo’s"></div>
           </article>
-          <div class="sello" data-melo-motion><img src="../assets/menu/sello-animales.webp" alt="Vegan for the animals"></div>
+          <div class="sello" data-melo-motion><img src="../assets/menu/sello-animales.webp" alt="Vegan for the animals" lang="en"></div>
           <div class="vaca" data-melo-motion><img src="../assets/figuras/vaca-con-banderilla.png" alt="" width="934" height="1308"></div>
         </div>
         <div class="luces" aria-hidden="true"></div>
       </div>
     </section>
 
+    <nav class="programa" aria-label="Más de Melo’s"><div class="ancho">
+      <a href="#comunidad">Galería de la cocina</a><a class="al-juego" href="#memorama">Memorama</a><a class="de-sede" href="#servicios">Catering y encargos</a>
+    </div></nav>
     <div data-branch-content hidden>
       <section class="modulo" id="menu"><div class="ancho"><div class="titulo-seccion"><h2>La carta de <span data-city-name></span>.</h2></div><div data-menu></div></div></section>
       <section class="modulo visita" id="visita"><div class="ancho"><div class="titulo-seccion"><h2>Ven a vernos.</h2><div class="personaje" data-melo-motion><img src="../assets/figuras/gallina-con-vaso.png" alt="" width="984" height="1067"></div></div><div data-visit></div></div></section>
+      <section class="modulo funcion" id="servicios" aria-labelledby="funcion-titulo">
+        <div class="ancho boleto">
+          <div class="boleto-plan">
+            <h2 id="funcion-titulo">¿Qué se festeja?</h2>
+            <p>Un cumpleaños con la familia, un convivio con el equipo… Si estás pensando en comida vegana para tu evento, pregunta por catering en <span data-city-name></span>. Cuéntanos la fecha y cuánta gente viene.</p>
+          </div>
+          <div class="boleto-talon"><a href="#contacto" data-consulta="catering">Consultar catering</a><a href="#contacto" data-consulta="personalizado">Preguntar por un pedido especial</a></div>
+        </div>
+      </section>
       <section class="modulo" id="contacto"><div class="ancho"><div class="titulo-seccion"><h2>Tu recadito.</h2></div><div data-contact></div></div></section>
     </div>
+    <section class="modulo fotos-cartelera" id="comunidad" aria-labelledby="fotos-titulo">
+      <div class="ancho">
+        <div class="titulo-seccion"><h2 id="fotos-titulo">Del otro lado del mostrador.</h2></div>
+        <div class="fotos-programa"><p>Asómate a la cocina y al día en que abrimos las puertas en la Roma. ¿Ya viniste? Nos encantará leer cómo te fue.</p><a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan en Instagram <span aria-hidden="true">↗</span></a></div>
+        <div data-feed-melos data-portada="DgbDF6pR9Ul"></div>
+      </div>
+    </section>
+    <section class="modulo intermedio" id="memorama" aria-labelledby="intermedio-titulo">
+      <div class="ancho sala-juego">
+        <div class="intermedio-texto"><h2 id="intermedio-titulo">Un intermedio para jugar.</h2><p>La vaca y la gallina de la carta también salen en nuestro memorama. ¿Encuentras a sus parejas?</p></div>
+        <div data-juego-melos></div>
+      </div>
+    </section>
   </main>
   <footer><div class="ancho pie"><div class="firma-pie"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"><span class="gallina-pie" data-melo-motion><img src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt=""></span></div><a data-gallery-return href="../comparar.html#propuesta-marquesina">Comparar propuestas <span class="salida" aria-hidden="true"></span></a></div></footer>
 </body>

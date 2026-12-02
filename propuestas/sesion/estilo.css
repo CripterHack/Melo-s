@@ -151,3 +151,39 @@ html:not([data-city]) .s-mast .s-branch-link { display: none }
   .s-mast { gap: .1rem 6px }
   .s-descriptor { padding-left: 7px; letter-spacing: .07em }
 }
+
+.s-contactos {
+  --comunidad-papel: #fff4da; --comunidad-tinta: #142c21; --comunidad-acento: #f8c769; --comunidad-suave: #f5e9ce;
+  background: #102319; color: var(--crema); border-top: 1px solid #79917e;
+}
+.s-hoja {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap: .8rem 5%;
+  align-items: end; border-block: 1px solid #91a38e; margin-bottom: clamp(18px,3vw,42px);
+  padding-block: clamp(18px,2.8vw,40px);
+}
+.s-hoja .s-kicker,.s-encargos .s-kicker { margin: 0 0 .7rem; color: var(--ambar) }
+.s-hoja h2 { margin: 0; text-wrap: balance; }
+.s-hoja > div:last-child p, .s-encargo-lead { max-width: 43ch; line-height: 1.48; margin: 0; font-size: clamp(1.03rem,1.5vw,1.35rem) }
+.s-hoja a, .s-consultas a {
+  display: inline-flex; align-items: center; gap: .45em; min-height: 44px;
+  color: inherit; text-underline-offset: .2em; font-weight: 650;
+}
+.s-encargos { background: #203c30; color: var(--crema); border-block: 1px solid #8c9a7f }
+.s-encargo-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap: clamp(18px,5vw,84px); align-items: start }
+.s-encargos h2 { overflow-wrap: anywhere; font-size: clamp(2.5rem,5vw,5rem); margin-bottom: 1rem }
+.s-consultas { border-bottom: 1px solid #a2b599 }
+.s-consultas details { border-top: 1px solid #a2b599; }
+.s-consultas summary {
+  display: list-item; min-height: 44px; padding: .9rem .2rem; cursor: pointer;
+  font-size: clamp(1.1rem,2vw,1.6rem); font-weight: 650; overflow-wrap: anywhere;
+}
+.s-consultas summary::marker { color: var(--ambar); font-size: .85em }
+.s-consultas p { max-width: 46ch; line-height: 1.48; margin: .2rem 0 }
+.s-consultas a { color: var(--ambar); margin-bottom: .6rem }
+.s-consultas summary:focus-visible, .s-consultas a:focus-visible, .s-hoja a:focus-visible { outline: 3px solid var(--ambar); outline-offset: 1px }
+.s-contactos [data-feed-melos]:not(:empty) {
+  padding: clamp(14px, 2.5vw, 36px);
+  background: var(--comunidad-papel);
+  border-block: 5px double var(--botella);
+}
+.s-servicios-link { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; text-underline-offset: .2em }

@@ -112,3 +112,55 @@ footer { border-top: 1px solid var(--tinta) }
   .final { gap: 4px 10px }
   .final img { width: 65px }
 }
+
+.accesos-calca, .tira-calcas .ancho, .sobre-acciones, .album-cabecera {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1.1rem;
+}
+.accesos-calca > a, .tira-calcas a, .sobre-acciones a, .album-cabecera a {
+  display: inline-flex; align-items: center; gap: .35em;
+  min-height: 44px; max-width: 100%; overflow-wrap: anywhere; font-weight: 650;
+}
+.tira-calcas { background: var(--cielo); border-bottom: 1px solid }
+.tira-calcas .ancho { column-gap: 1.75rem }
+.sobre-calcas {
+  margin-block: clamp(34px,5vw,72px) 0; display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 19rem), 1fr));
+  border: 2px solid var(--tinta); border-radius: 1.25rem;
+  background: var(--sol); box-shadow: 3px 4px 0 var(--tinta);
+}
+.sobre-titular, .sobre-mensaje { min-width: 0; padding: clamp(18px, 3vw, 45px) }
+.sobre-titular { align-self: center }
+.sobre-titular img { width: clamp(36px, 4vw, 62px); height: auto; margin-bottom: .65rem }
+.sobre-titular h2, .juego-calcas h2 {
+  font-size: clamp(2.35rem,4.5vw,4.8rem); line-height: 1.02; max-width: 14ch;
+}
+.sobre-mensaje {
+  background: var(--crema); border-radius: 1.1rem;
+  display: flex; flex-direction: column; align-items: start; justify-content: center;
+}
+.sobre-mensaje p, .juego-doble > div:first-child p, .album-cabecera p {
+  font-size: clamp(1rem,1.45vw,1.23rem); max-width: 52ch;
+}
+.sobre-acciones { margin-top: 1rem; align-items: stretch }
+.sobre-acciones a:first-child {
+  padding: .5rem .95rem; border: 1.5px solid; border-radius: 2rem;
+  background: var(--cielo); text-decoration: none;
+}
+.sobre-acciones a:first-child:hover { text-decoration: underline }
+.juego-calcas {
+  --comunidad-papel: #fff8e8; --comunidad-tinta: #29231f; --comunidad-suave: #fff0c9;
+  padding-block: clamp(34px,5vw,76px); background: #ffdbab; border-block: 1px solid;
+}
+.juego-doble {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 23rem), 1fr));
+  align-items: start; gap: clamp(20px,4vw,65px);
+}
+.juego-doble > div { min-width: 0 }
+.juego-doble > div:first-child p { max-width: 34ch; margin-top: .8rem }
+.album-cabecera { align-items: end; justify-content: space-between; margin-bottom: clamp(18px,3vw,36px) }
+.album-cabecera h2 { margin-bottom: .22em }
+.album-calcas { --comunidad-papel: #fff8e8; --comunidad-suave: #ffdc85 }
+.album-calcas .ig-ficha { border: 1.5px solid; border-radius: .9rem; box-shadow: 3px 3px 0 var(--tinta) }
+.album-calcas .ig-marco { border-radius: .78rem .78rem 0 0 }
+.juego-calcas:has([data-juego-melos]:empty),
+main:has([data-juego-melos]:empty) .enlace-juego { display: none }

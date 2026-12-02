@@ -18,19 +18,24 @@
   <meta property="og:image:alt" content="Portada de El picnic">
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
+  <link rel="stylesheet" href="../compartido/comunidad.css">
+  <link rel="stylesheet" href="../compartido/juego.css">
   <link rel="stylesheet" href="estilo.css">
-  <noscript><style>.eleccion { display: none }</style></noscript>
+  <noscript><style>.eleccion, .picnic-juego, .picnic-ir-juego { display: none }</style></noscript>
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
+  <script defer src="../compartido/publicaciones.js"></script>
+  <script defer src="../compartido/comunidad.js"></script>
+  <script defer src="../compartido/juego.js"></script>
 </head>
 <body class="picnic">
   <a class="skip" href="#sucursal">Ir a la sucursal</a>
   <header class="cabecera">
     <div class="membrete">
-      <span class="descriptor">Vegan snacks<br>&amp; burgers</span>
+      <span class="descriptor" lang="en">Vegan snacks<br>&amp; burgers</span>
       <a class="firma" href="#principal" aria-label="Melo’s, inicio"><img src="../assets/marca.png" width="559" height="152" alt="Melo’s"></a>
-      <a class="instagram" href="https://www.instagram.com/melos.vegan/">Instagram<span aria-hidden="true">↗</span></a>
+      <a class="instagram" href="#comunidad">Álbum<span aria-hidden="true">↓</span></a>
     </div>
   </header>
   <main id="principal" tabindex="-1">
@@ -57,14 +62,14 @@
             <button disabled type="button" class="ubicar" data-locate><span class="punto" aria-hidden="true"></span>Usar mi ubicación</button>
             <p class="estado" data-location-status role="status"></p>
           </div>
-          <noscript><p>Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o escribe a <a href="https://www.instagram.com/melos.vegan/">Melo’s en Instagram</a> para preguntar por tu ciudad.</p></noscript>
+          <noscript><p>Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a>. Para Toluca, catering u otros encargos, <a href="https://ig.me/m/melos.vegan">escríbenos en Instagram</a>.</p></noscript>
         </div>
       </section>
       <div data-branch-content hidden>
         <section class="invitacion" aria-labelledby="sede">
           <div class="papel">
             <div class="titular"><h1 id="sede">¡Pásale, <span data-city-name></span>!</h1><button type="button" class="cambiar" data-change-city>Cambiar de ciudad</button></div>
-            <nav class="rutas" aria-label="Explorar sucursal"><a href="#menu">Ver la carta <span aria-hidden="true">↓</span></a><a href="#visita">Visítanos</a><a href="#contacto">Escríbenos</a></nav>
+            <nav class="rutas" aria-label="Explorar sucursal"><a href="#menu">Ver la carta <span aria-hidden="true">↓</span></a><a href="#visita">Visítanos</a><a href="#servicios">Catering y encargos</a><a href="#contacto">Escríbenos</a></nav>
           </div>
         </section>
         <section class="seccion carta" id="menu">
@@ -75,11 +80,49 @@
           <div><h2>Ven a <span data-city-name></span>.</h2><img class="gallina" data-melo-motion src="../assets/figuras/gallina-con-vaso.png" width="984" height="1067" alt="" loading="lazy"></div>
           <div data-visit></div>
         </section>
+        <section class="seccion tu-mesa" id="servicios" aria-labelledby="picnic-banquete">
+          <div class="picnic-invitacion">
+            <div><p class="picnic-rubrica">Catering y encargos · <span data-city-name></span></p><h2 id="picnic-banquete">¿Comemos en tu mesa?</h2></div>
+            <div class="picnic-plan">
+              <p>Para un cumple, una comida con amigos o ese picnic que llevan meses planeando, cuéntanos qué día será y cuántos se apuntan. Pregúntanos qué se podría armar con Melo’s.</p>
+              <div class="picnic-acciones">
+                <a href="#contacto" data-consulta="catering">Preguntar por catering</a>
+                <a href="#contacto" data-consulta="personalizado">Consultar otro encargo</a>
+              </div>
+            </div>
+          </div>
+        </section>
         <section class="seccion recado" id="contacto">
           <h2>Tu recadito.</h2><div data-contact></div>
         </section>
       </div>
     </div>
+    <section id="comunidad" class="picnic-album" aria-labelledby="picnic-album-titulo">
+      <div class="seccion">
+        <div class="picnic-intro">
+          <div>
+            <h2 id="picnic-album-titulo">El álbum <em>de la mesa.</em></h2>
+            <p>Entre la cocina, las primeras mordidas y sus comentarios, así se ve Melo’s cuando nos juntamos.</p>
+          </div>
+          <div class="picnic-enlaces">
+            <a href="https://www.instagram.com/melos.vegan/">Ver @melos.vegan en Instagram <span aria-hidden="true">↗</span></a>
+            <a class="picnic-ir-juego" href="#juego">Jugar al memorama</a>
+          </div>
+        </div>
+        <div data-feed-melos data-portada="DfciUcePwRd"></div>
+      </div>
+    </section>
+    <section id="juego" class="picnic-juego" aria-labelledby="picnic-juego-titulo">
+      <div class="seccion">
+        <div class="picnic-tablero">
+          <div class="picnic-juego-intro">
+            <h2 id="picnic-juego-titulo">Memorama de sobremesa.</h2>
+            <p>¿Te echas una partida? Voltea dos cartas y encuentra las parejas de la familia Melo’s.</p>
+          </div>
+          <div data-juego-melos></div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer><a href="../../index.html">Ver la presentación</a><a data-gallery-return href="../comparar.html#propuesta-picnic">Comparar propuestas <span aria-hidden="true">↗</span></a></footer>
 </body>

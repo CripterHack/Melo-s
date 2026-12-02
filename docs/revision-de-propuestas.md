@@ -4,6 +4,14 @@
 
 Se revisaron la presentación, el comparador y las ocho propuestas. Cada diseño se probó desde el selector inicial y con ambas sucursales. La versión de referencia fue el commit `095d9e5`.
 
+## Ampliación de comunidad y contacto
+
+Cada propuesta abre el álbum con una publicación distinta. Las ocho piezas provienen de @melos.vegan o de colaboraciones verificadas de la cuenta. Las fotos de la selección se sirven localmente, con fecha, sucursal cuando consta, crédito y enlace a la pieza original. El visitante puede pedir que se cargue el perfil oficial dentro de la página. Los textos editoriales retoman historias concretas, como la respuesta de la cocina a quienes pidieron las Flaming Hot en Toluca y la invitación de la familia Melo’s para la apertura en la Roma. [Inventario con fuentes](../propuestas/assets/instagram/README.md)
+
+Los ocho recorridos permiten preguntar por catering, consultar un encargo o contar cómo fue una visita. Cada persona elige si quiere incluir fecha, número de personas y detalles. Los borradores se conservan por motivo y sucursal durante la visita a esa página. Las consultas se copian y se abren en el chat de Instagram. El WhatsApp publicado por la marca recibe los borradores de entregas. El equipo confirma capacidad, disponibilidad y condiciones en la conversación.
+
+En Las calcas, El picnic y La marquesina, el memorama usa tres stickers de la carta y permite sugerir el próximo animal por mensaje directo. Se comprobaron partidas completas por teclado en Chromium, Firefox y WebKit, y los enlaces de servicios de las ocho propuestas en ambas sucursales. Se verificaron los filtros, el visor y su devolución de foco al cerrar. Axe-core 4.11.1 pasó las 32 vistas examinadas con el formulario de catering abierto.
+
 ## Recorrido para la presentación
 
 Las dos entradas muestran las mismas ocho tarjetas en el mismo orden. La fotografía, el nombre y la descripción forman un solo enlace. En pantallas amplias se ven tres tarjetas por fila. En móvil se leen de una en una. Los textos describen lo que se ve y lo que se puede probar. Al regresar desde una propuesta, la galería sitúa a la persona en la tarjeta que abrió.

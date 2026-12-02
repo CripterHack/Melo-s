@@ -218,3 +218,44 @@ html[data-city="toluca"] .ct-craving-image { width: 100%; object-fit: cover; obj
   }
   .ct-pick,.ct-deck { margin-top: .8rem }
 }
+
+.ct-invitacion {
+  background: var(--ct-coral-papel);
+  color: var(--ct-tinta-coral);
+  border-block: 1px solid;
+}
+.ct-invitacion-inner, .ct-galeria-inner {
+  max-width: 1450px;
+  margin-inline: auto;
+  padding: clamp(38px, 5.2vw, 84px) var(--ct-pad);
+}
+.ct-invitacion-inner {
+  display: grid;
+  grid-template-columns: minmax(75px, .36fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+.ct-corazon { width: min(90%, 13rem); height: auto; justify-self: center; transform: rotate(-7deg) }
+.ct-invitacion h2 { max-width: 16ch; margin-bottom: .34em }
+.ct-invitacion p, .ct-galeria-cabecera p { max-width: 57ch; margin-block: 0; font-size: clamp(1rem, 1.4vw, 1.23rem) }
+.ct-invitacion-acciones, .ct-galeria-cabecera { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.3rem }
+.ct-invitacion-acciones { margin-top: 1.25rem }
+.ct-invitacion a, .ct-galeria-cabecera a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  max-width: 100%; font-weight: 650; overflow-wrap: anywhere;
+}
+.ct-invitacion a:first-child {
+  padding: .65rem 1.2rem; background: var(--ct-tinta-coral); color: var(--papel);
+  border: 1px solid; border-radius: 2rem; text-decoration: none;
+}
+.ct-invitacion a:first-child:hover { text-decoration: underline }
+.ct-galeria { border-block: 1px solid var(--tinta); background: #fff6e4 }
+.ct-galeria-cabecera { align-items: end; justify-content: space-between; border-bottom: 1px solid; padding-bottom: 1.2rem; margin-bottom: 1.3rem }
+.ct-galeria-cabecera h2 { max-width: 19ch; margin-bottom: .3em }
+.ct-galeria-cabecera a { gap: .32em }
+@media (max-width: 640px) {
+  .ct-invitacion-inner { grid-template-columns: minmax(0, 1fr); gap: 13px }
+  .ct-corazon { width: 60px; justify-self: start }
+}
+.ct-galeria { --comunidad-papel: #fffef8; --comunidad-suave: #ffd0a4 }
+.ct-galeria .ig-ficha { border: 1px solid var(--tinta); border-bottom-width: 4px }

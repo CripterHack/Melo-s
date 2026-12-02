@@ -141,3 +141,46 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: .25
   html:not([data-city]) .melocoton { top: 19% }
   html:not([data-city]) .galleta { top: 7% }
 }
+
+.picnic-rubrica { margin: 0 0 .75rem; color: var(--tomate); font: 700 .85rem/1.35 var(--sans); letter-spacing: .065em; text-transform: uppercase }
+.tu-mesa { padding-bottom: 0 }
+.picnic-invitacion {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); align-items: center;
+  gap: clamp(18px,4vw,58px); padding: clamp(18px,3.8vw,52px);
+  background: var(--nata); border: 2px dashed var(--tomate); border-radius: 8px;
+}
+.picnic-invitacion h2 { color: var(--tomate); font-size: clamp(2.2rem,4.3vw,4.4rem); text-wrap: balance }
+.picnic-plan p, .picnic-intro p, .picnic-juego-intro p {
+  max-width: 44ch; font-size: clamp(1rem,1.4vw,1.25rem); line-height: 1.5; margin: 0;
+}
+.picnic-acciones, .picnic-enlaces { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem }
+.picnic-acciones { margin-top: 1rem }
+.picnic-acciones a, .picnic-enlaces a {
+  display: inline-flex; align-items: center; gap: .4em; min-height: 44px; max-width: 100%;
+  padding-block: .35rem; color: var(--tinta); font-weight: 650; text-underline-offset: .2em;
+}
+.picnic-acciones a:first-child { background: var(--tomate); color: var(--nata); border: 1px solid; border-radius: 100px; padding: .65rem 1.05rem; text-decoration: none }
+.picnic-album {
+  --comunidad-tinta: #3c291e; --comunidad-papel: var(--nata); --comunidad-acento: #ffcf4d; --comunidad-suave: #ffe6ba;
+  background: var(--nata); border-block: 1px solid var(--tinta);
+}
+.picnic-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.5rem }
+.picnic-intro > div { min-width: 0 }
+.picnic-intro h2 { margin-bottom: .9rem }
+.picnic-intro h2 em { color: var(--tomate); font-style: normal }
+.picnic-juego {
+  --comunidad-tinta: #3c291e; --comunidad-papel: var(--nata); --comunidad-acento: #ffc549; --comunidad-suave: #ffe7b9;
+  background-color: #ffd773;
+  background-image: repeating-linear-gradient(90deg, transparent 0 30px, #dda22e2b 30px 60px), repeating-linear-gradient(0deg, transparent 0 30px, #dda22e2b 30px 60px);
+}
+.picnic-tablero { background: var(--nata); border: 1px solid var(--tinta); box-shadow: 4px 5px 0 #b78123; border-radius: 8px; padding: clamp(14px,3.2vw,46px) }
+.picnic-juego-intro { display: grid; gap: .5rem 2rem; align-items: end; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); margin-bottom: 1rem }
+.picnic-juego-intro h2 { color: var(--tomate); font-size: clamp(2.2rem,4vw,4.1rem) }
+@media (min-width: 940px) {
+  .picnic-tablero { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.2fr); align-items: center; gap: clamp(20px,4vw,60px) }
+  .picnic-juego-intro { display: block; margin: 0 }
+  .picnic-juego-intro h2 { margin-bottom: .8rem }
+}
+
+.picnic-juego:has([data-juego-melos]:empty),
+.picnic main:has([data-juego-melos]:empty) .picnic-ir-juego { display: none }

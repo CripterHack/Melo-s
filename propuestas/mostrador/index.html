@@ -18,21 +18,24 @@
   <meta property="og:image:alt" content="Portada de El mostrador">
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
+  <link rel="stylesheet" href="../compartido/comunidad.css">
   <link rel="stylesheet" href="./estilo.css">
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
+  <script defer src="../compartido/publicaciones.js"></script>
+  <script defer src="../compartido/comunidad.js"></script>
 </head>
 <body class="mostrador">
   <a class="skip" href="#principal">Saltar al contenido</a>
   <header class="mast">
     <div class="mast-inner">
       <a href="#principal" class="wordmark" aria-label="Melo’s, inicio"><img src="../assets/marca-blanca.png" width="559" height="152" alt="Melo’s"></a>
-      <span class="descriptor">Vegan snacks<br>&amp; burgers</span>
+      <span class="descriptor" lang="en">Vegan snacks<br>&amp; burgers</span>
       <nav aria-label="Navegación de sucursal" class="branch-nav">
         <a href="#menu">Carta</a><a href="#visita">Visítanos</a><a href="#contacto">Contacto</a>
       </nav>
-      <a class="social-link" href="https://www.instagram.com/melos.vegan/">Instagram <span aria-hidden="true">↗</span></a>
+      <a class="social-link" href="#comunidad">Pizarrón <span aria-hidden="true">↓</span></a>
     </div>
   </header>
   <main id="principal" tabindex="-1">
@@ -48,7 +51,7 @@
           </div>
           <button disabled type="button" data-locate class="locate"><span aria-hidden="true" class="crosshair"></span>Usar mi ubicación</button>
           <p data-location-status role="status" class="geo-status"></p>
-          <noscript><p class="menu-alternativo">Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a> o pregunta por Toluca en <a href="https://www.instagram.com/melos.vegan/">Instagram</a>.</p></noscript>
+          <noscript><p class="menu-alternativo">Consulta la <a href="https://www.canva.com/design/DAHZbkPM8tQ/40b_9G0ukKI1S8_QPehpIQ/view">carta de CDMX</a>. Para Toluca, catering u otros encargos, <a href="https://ig.me/m/melos.vegan">escríbenos en Instagram</a>.</p></noscript>
         </div>
         <figure class="counter-art" aria-label="Meloburger clásica y Chaparrita, en el mostrador de Melo’s">
           <div class="art-top"><span>Meloburger</span><strong>Clásica</strong></div>
@@ -63,8 +66,8 @@
         <div class="branch-intro-copy">
           <div class="receipt-rule"><span>El mostrador</span><span aria-hidden="true">✳</span></div>
           <h1>¡Pásale,<br><span data-city-name></span>!</h1>
-          <p>Hamburguesas y snacks veganos de Melo’s.</p>
-          <div class="branch-actions"><a class="dark-btn" href="#menu">Ver la carta <span aria-hidden="true">↓</span></a><button type="button" class="change-city" data-change-city>Cambiar de ciudad</button></div>
+          <p>¿Qué se te antoja hoy? Así viene la carta de tu mostrador.</p>
+          <div class="branch-actions"><a class="dark-btn" href="#menu">Ver la carta <span aria-hidden="true">↓</span></a><a class="m-servicios-link" href="#servicios">Catering y encargos</a><button type="button" class="change-city" data-change-city>Cambiar de ciudad</button></div>
         </div>
         <figure class="branch-art kitchen-cdmx">
           <img class="branch-burger" loading="lazy" decoding="async" src="../assets/producto/big-melo.webp" alt="Big Melo con doble carne vegetal, servida en mano" width="850" height="492">
@@ -85,13 +88,44 @@
           <div class="section-head"><h2>Visítanos</h2><span data-city-name></span></div>
           <div data-visit></div>
         </section>
+        <section id="servicios" class="desk-section" aria-labelledby="m-comanda-titulo">
+          <div class="section-head"><h2 id="m-comanda-titulo">Encargos especiales</h2><span data-city-name></span></div>
+          <div class="m-encargo-grid">
+            <div class="m-encargo-copy">
+              <p>¿Catering para una reunión o una idea que no ves en la carta? Cuéntanos qué necesitas y pregunta qué se puede preparar en tu sucursal.</p>
+              <div class="m-encargo-links">
+                <a class="dark-btn" href="#contacto" data-consulta="catering">Consultar catering</a>
+                <a href="#contacto" data-consulta="personalizado">Describir otro encargo</a>
+              </div>
+            </div>
+            <div class="m-nota">
+              <h3 id="m-anotar">Para anotar en tu recado</h3>
+              <dl>
+                <div><dt>Fecha</dt><dd>El día o la semana que tienes en mente.</dd></div>
+                <div><dt>Mesa</dt><dd>Cuántas personas van a comer.</dd></div>
+                <div><dt>Antojo</dt><dd>El platillo o la idea que quieres consultar.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
         <section id="contacto" class="desk-section">
           <div class="section-head"><h2>Escríbe&shy;nos</h2><span data-city-name></span></div>
+          <p class="m-opinion">¿Ya comiste con nosotros? <a href="#contacto" data-consulta="comentario">Dejarnos un comentario</a></p>
           <div data-contact></div>
         </section>
       </div>
     </div>
+    <section id="comunidad" class="m-pizarron" aria-labelledby="m-pizarron-titulo">
+      <div class="m-pizarron-inner">
+        <div class="section-head"><h2 id="m-pizarron-titulo">El pizarrón de Melo’s</h2></div>
+        <div class="m-boletin">
+          <p>Ustedes pidieron las banderillas picantes en Toluca y les hicimos caso. Aquí guardamos esa historia y otras del mostrador.</p>
+          <a href="https://www.instagram.com/melos.vegan/">Ver el Instagram de Melo’s <span aria-hidden="true">↗</span></a>
+        </div>
+        <div data-feed-melos data-portada="DfoVgDSRChy"></div>
+      </div>
+    </section>
   </main>
-  <footer class="end"><div><span>Melo’s · Vegan snacks &amp; burgers</span><a data-gallery-return href="../comparar.html#propuesta-mostrador"><span aria-hidden="true">←</span> Volver a las propuestas</a></div></footer>
+  <footer class="end"><div><span>Melo’s · <span lang="en">Vegan snacks &amp; burgers</span></span><a data-gallery-return href="../comparar.html#propuesta-mostrador"><span aria-hidden="true">←</span> Volver a las propuestas</a></div></footer>
 </body>
 </html>

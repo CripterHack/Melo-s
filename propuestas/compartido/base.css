@@ -58,13 +58,20 @@ section[id] { scroll-margin-top: 1.25rem }
 .message-form { display: grid; gap: 1rem; font: 400 1rem/1.4 var(--sans); width: 100%; max-width: 56rem }
 .message-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem }
 .message-field { display: grid; gap: .42rem; min-width: 0; font: 600 1rem/1.4 var(--sans) }
-.message-field select,.message-field textarea,.message-form textarea,.message-form select { color: var(--tinta); background: var(--papel); border: 1px solid #857d6f; border-radius: .35rem; padding: .7rem; width: 100%; min-height: 44px; font: 430 1rem/1.4 var(--sans) }
+.message-form :is(input, select, textarea) { min-width: 0; color: var(--tinta); background: var(--papel); border: 1px solid #857d6f; border-radius: .35rem; padding: .7rem; width: 100%; min-height: 44px; font: 430 1rem/1.4 var(--sans) }
+.message-plan { margin: .25rem 0 0; padding: .75rem 0 0; border: 0; border-top: 1px solid currentColor; min-width: 0; max-width: 100% }
+.message-plan legend { padding: 0 .65rem 0 0; max-width: 100%; font-weight: 600; overflow-wrap: anywhere }
+.message-plan-fields { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)) }
+.message-plan-fields > :last-child, .message-error { grid-column: 1 / -1 }
+.message-error { margin: 0; line-height: 1.45 }
+.message-plan input::placeholder { color: #554e46; opacity: 1 }
+.message-form input[aria-invalid="true"] { border: 2px solid #8f221e }
 .message-form textarea { resize: vertical; min-height: 6.75rem }
 .message-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem }
 .message-actions a,.message-actions button { display: inline-flex; justify-content: center; align-items: center; padding: .65rem 1.05rem; min-height: 44px; border-radius: 2rem; font: 600 1rem var(--sans); border: 1.25px solid var(--tinta); text-decoration: none; color: var(--tinta); background: var(--papel) }
-.message-actions a:first-child,.message-actions a[href*="wa.me"] { background: var(--verde); color: var(--papel); border-color: var(--verde) }
+.message-actions a[href*="wa.me"], .message-form[data-channel="instagram"] .message-actions button { background: var(--verde); color: var(--papel); border-color: var(--verde) }
 .message-actions [aria-disabled="true"] { opacity: .6; cursor: default }
-.message-status:empty { margin: 0 }
+.message-status:empty { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%) }
 @keyframes meloSaludo { 0%,100%{transform:rotate(0)} 32%{transform:rotate(-5deg)} 68%{transform:rotate(2deg)} }
 @keyframes meloPaso { 0%,100%{transform:translateY(0) rotate(0)} 38%{transform:translateY(-4px) rotate(3deg)} 72%{transform:translateY(0) rotate(-1deg)} }
 @media (prefers-reduced-motion:no-preference) {
@@ -87,7 +94,7 @@ section[id] { scroll-margin-top: 1.25rem }
 .message-form { max-width: 67rem; grid-template-columns: minmax(0, .85fr) minmax(0, 1.45fr); align-items: start; column-gap: clamp(20px, 4vw, 65px); row-gap: .7rem }
 .message-form .message-fields { grid-column: 1; grid-row: 1; grid-template-columns: 1fr; padding-top: .45rem }
 .message-postcard {
-  position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / span 3;
+  position: relative; isolation: isolate; display: grid; gap: .85rem; align-content: start; min-width: 0; grid-column: 2; grid-row: 1;
   padding: clamp(16px, 2.6vw, 32px); color: var(--tinta); background: #fffaf0;
   border: 1px solid var(--tinta); box-shadow: 4px 4px 0 var(--coral);
 }
@@ -97,10 +104,11 @@ section[id] { scroll-margin-top: 1.25rem }
   background: var(--cielo) url("../assets/figuras/gallina-con-vaso.png") center / auto 85% no-repeat;
   border: 2px dashed var(--verde);
 }
-.message-recipient { padding: 0 64px .7rem 0; margin: 0 0 .9rem; border-bottom: 1px solid #b9ad99; color: var(--verde); font: 400 clamp(1.35rem, 2.5vw, 2.2rem)/1.15 var(--display); letter-spacing: -.035em; overflow-wrap: anywhere }
+.message-recipient { padding: 0 64px .7rem 0; margin: 0; border-bottom: 1px solid #b9ad99; color: var(--verde); font: 400 clamp(1.35rem, 2.5vw, 2.2rem)/1.15 var(--display); letter-spacing: -.035em; overflow-wrap: anywhere }
 .message-field, .message-actions :is(a, button), .menu-tabs button, .visit-address { max-width: 100%; overflow-wrap: anywhere }
 .message-form .message-postcard textarea { min-height: 8.25rem; line-height: 1.55; background: #fffdf6 }
 .message-hint,.message-actions,.message-status { grid-column: 1; margin-block: 0 }
+.message-profile { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; font-size: .94rem }
 .message-actions button:disabled { opacity: .65; cursor: default }
 @media (max-width: 740px) {
   .message-form { grid-template-columns: 1fr; row-gap: 1rem }
