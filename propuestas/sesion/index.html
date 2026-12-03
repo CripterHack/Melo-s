@@ -19,14 +19,17 @@
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
   <link rel="stylesheet" href="../compartido/comunidad.css">
+  <link rel="stylesheet" href="../compartido/stories.css">
   <link rel="stylesheet" href="../compartido/juego.css">
   <link rel="stylesheet" href="estilo.css">
   <noscript><style>.s-choice { display: none }</style></noscript>
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
+  <script defer src="../compartido/escena.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
   <script defer src="../compartido/publicaciones.js"></script>
   <script defer src="../compartido/comunidad.js"></script>
+  <script defer src="../compartido/stories.js"></script>
   <script defer src="../compartido/juego.js"></script>
 </head>
 <body>
@@ -46,16 +49,21 @@
   </header>
 
   <main id="inicio">
-    <section class="s-spotlight" aria-labelledby="s-titulo">
+    <section class="s-spotlight" aria-labelledby="s-titulo" data-escena>
       <picture class="s-scene" aria-hidden="true">
         <source media="(max-width: 560px)" srcset="escena-movil.webp">
         <img src="escena.webp" width="1024" height="688" alt="">
       </picture>
+      <video class="s-scene s-scene-video" aria-hidden="true" tabindex="-1" preload="none" muted playsinline data-escena-video data-webm="../assets/higgsfield/escenas/sesion.webm" data-mp4="../assets/higgsfield/escenas/sesion.mp4"></video>
       <div class="s-hero-inner">
         <div class="s-copy">
           <p class="s-kicker">Meloburger</p>
           <h1 id="s-titulo">La<br>Clásica<span>.</span></h1>
           <p class="s-ingredients">Carne vegetal, queso y cebolla caramelizada.</p>
+          <div class="s-escena-controles">
+            <button type="button" data-escena-play hidden>Animar escena</button>
+            <span role="status" data-escena-status></span>
+          </div>
         </div>
         <div class="s-photo">
           <img class="s-burger" data-melo-motion src="../assets/producto/clasica.webp" srcset="clasica-movil.webp 568w, ../assets/producto/clasica.webp 850w" sizes="(max-width: 560px) 66vw, (min-width: 1573px) 756px, 49vw" width="850" height="709" fetchpriority="high" alt="Una mano sostiene la Meloburger Clásica con queso y vegetales.">
@@ -124,14 +132,14 @@
         <div class="fotos-sedes">
           <section class="fotos-sede"><h3>Toluca · Morelos</h3>
             <div class="fotos-pareja">
-              <figure><img src="../barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
-              <figure><img src="../barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/brindis-toluca.webp" srcset="../assets/visita/brindis-toluca-360.webp 360w, ../barrio/imagenes/brindis-toluca.webp 1024w" sizes="auto, (max-width: 600px) 45vw, 275px" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/comedor-toluca.webp" srcset="../assets/visita/comedor-toluca-360.webp 360w, ../barrio/imagenes/comedor-toluca.webp 1024w" sizes="auto, (max-width: 600px) 45vw, 275px" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
             </div>
           </section>
           <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
             <div class="fotos-pareja">
-              <figure><img src="../barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
-              <figure><img src="../assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/mural-roma.webp" srcset="../assets/visita/mural-roma-360.webp 360w, ../barrio/imagenes/mural-roma.webp 720w" sizes="auto, (max-width: 600px) 45vw, 275px" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../assets/visita/papas-roma.webp" srcset="../assets/visita/papas-roma-360.webp 360w, ../assets/visita/papas-roma.webp 540w" sizes="auto, (max-width: 600px) 45vw, 275px" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
             </div>
           </section>
         </div>
@@ -164,6 +172,7 @@
           <p data-story-status role="status"></p>
         </div>
       </div>
+      <div data-stories-editor data-story-backgrounds="true" data-story-theme="sesion"></div>
     </section>
     <section id="juego" class="s-section s-juego" aria-labelledby="s-juego-titulo">
       <div class="s-bound s-juego-grid">

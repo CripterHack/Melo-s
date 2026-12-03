@@ -75,7 +75,7 @@ def empaquetar(salida):
         raise ValueError("La presentación y el comparador deben enlazar las mismas propuestas en el mismo orden.")
 
     secciones = {"menu", "visita", "servicios", "contacto", "galeria", "comunidad", "stories", "juego"}
-    modulos = {"data-menu", "data-visit", "data-contact", "data-feed-melos", "data-juego-melos", "data-copy-handle"}
+    modulos = {"data-menu", "data-visit", "data-contact", "data-feed-melos", "data-juego-melos", "data-copy-handle", "data-stories-editor"}
     for _, destino in galeria.tarjetas:
         propuesta = Pagina(destino if destino.is_file() else destino / "index.html")
         faltantes = (secciones - propuesta.ids) | (modulos - propuesta.modulos)

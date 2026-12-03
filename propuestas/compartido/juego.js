@@ -13,6 +13,7 @@
     const imagen = new Image(figura.ancho, figura.alto || 252);
     imagen.src = new URL("juego/" + figura.imagen + ".webp", assets).href;
     imagen.alt = "";
+    imagen.dataset.meloGesture = figura.imagen;
     imagen.loading = "lazy";
     imagen.decoding = "async";
     return imagen;
@@ -28,6 +29,7 @@
   }
 
   function montar(mesa, numero) {
+    mesa.dataset.edicion = document.querySelector("#galeria[data-edicion]")?.dataset.edicion || "cartel";
     mesa.innerHTML = `
       <fieldset class="memoria-nivel">
         <legend>Elige tu partida</legend>
@@ -119,9 +121,16 @@
       }
       parejas.add(figura);
       turno.forEach(pintar);
+      const completado = parejas.size === figuras.length;
+      const celebrantes = completado
+        ? Array.from(tablero.querySelectorAll(".memoria-pareja img"))
+        : turno.map(posicion => tablero.children[posicion].querySelector("img"));
+      mesa.dispatchEvent(new CustomEvent("melos:pareja", {
+        bubbles: true, detail: {figuras: celebrantes, completado, pareja: figura.imagen}
+      }));
       turno = [];
       cuenta.textContent = "Parejas " + parejas.size + " de " + figuras.length;
-      if (parejas.size === figuras.length) {
+      if (completado) {
         estado.textContent = "¡La familia está completa! Encontraste las " + (figuras.length === 3 ? "tres" : "cuatro") + " parejas.";
         accion.textContent = "Volver a jugar";
         final.hidden = false;
@@ -131,6 +140,7 @@
     }
 
     function empezar() {
+      mesa.dispatchEvent(new CustomEvent("melos:partida", {bubbles: true}));
       mazo = barajar(figuras);
       turno = [];
       parejas.clear();

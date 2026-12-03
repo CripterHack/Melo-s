@@ -193,3 +193,44 @@ html[data-city="toluca"] .kitchen-cdmx { display:none }
 }
 @media (scripting:none) { .m-juego,.m-ir-juego { display: none } }
 .m-story-ticket > div, .m-boletin, .m-juego .m-pizarron-inner { min-width: 0; overflow-wrap: anywhere }
+
+/* El borde y el reflejo de la bandeja enmarcan el bodegón y preservan los recortes reales. */
+.counter-art {
+  background: linear-gradient(145deg,#ffe48a 0%,#ffcf37 52%,#e9ac23 100%);
+  box-shadow: inset 0 0 0 7px #ffd555,inset 0 0 0 8px var(--bosque),inset 0 0 0 12px #ffe695;
+}
+.counter-art::before {
+  content: ""; position: absolute; inset: 17% 7% 9%; z-index: -1;
+  background: radial-gradient(ellipse at 30% 25%,#fff3b7,#ffc329 73%);
+  border: 1px solid #b98724; border-radius: clamp(14px,2vw,38px);
+  box-shadow: 0 10px 0 #8b5c1a22,inset 0 4px 7px #98681724;
+}
+.counter-art .burger, .counter-art .drink { filter: drop-shadow(5px 11px 5px #70441640) }
+.branch-intro-copy { box-shadow: 0 5px 11px #193f3325 }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-city] .branch-intro-copy { animation: m-comanda-entrada .4s ease-out both }
+  @keyframes m-comanda-entrada { from { transform: translateY(-8px) } to { transform: none } }
+}
+
+/* Cartas fotográficas inspiradas en comandas colocadas sobre los azulejos. */
+.mostrador #galeria {
+  background-color: var(--azulejo);
+  background-image: linear-gradient(90deg,#b3bfaa 1px,transparent 1px),linear-gradient(#b3bfaa 1px,transparent 1px);
+  background-size: 48px 48px;
+}
+.mostrador #galeria .fotos-cabecera, .mostrador #galeria .fotos-sede { background: var(--crema); padding: clamp(.55rem,2vw,1.3rem); border: 1px solid var(--bosque); border-top: 4px double var(--bosque) }
+.mostrador #galeria .fotos-sede h3 { font: 700 .86rem/1.4 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; padding-bottom: .5rem; border-bottom: 1px dashed var(--bosque) }
+.mostrador #galeria .fotos-pareja { grid-template-columns: repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); gap: .7rem }
+.mostrador #galeria .fotos-pareja figure { box-shadow: 2px 2px 0 var(--bosque); border: 1px solid var(--bosque); background: #fffdf3; color: var(--bosque) }
+.mostrador #galeria .fotos-pareja img { aspect-ratio: 4/3 }
+.mostrador #galeria .fotos-pareja figcaption { border-top: 1px dashed var(--bosque); padding: .5rem .4rem .25rem }
+.mostrador #galeria .fotos-pareja a { color: var(--bosque); overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: .78rem }
+
+/* Al recortar la miniatura vertical se conserva el dibujo del mural. */
+#galeria[data-edicion="mostrador"] .fotos-sede:nth-child(2) .fotos-pareja figure:first-child img { object-position: 50% 33% }
+
+/* El azulejo generado conserva la luz y la textura del mostrador. */
+.gate,.branch-intro,.mostrador #galeria {
+  background-image: linear-gradient(#e9eee040,#e9eee040),url("../assets/higgsfield/texturas/mostrador.webp");
+  background-size: auto,270px 480px;
+}

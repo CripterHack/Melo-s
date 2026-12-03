@@ -8,6 +8,23 @@
 
   let ciudadMostrada = "CDMX";
 
+  const marco = cartelera.querySelector(".marco");
+  const movimiento = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  function transicion() {
+    if (!movimiento.matches || document.hidden) return;
+    const bounds = marco.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > innerHeight) return;
+    marco.removeAttribute("data-proyeccion");
+    // Repetir la misma entrada decorativa en cada cambio de cartel, incluso con teclado.
+    void marco.offsetWidth;
+    marco.setAttribute("data-proyeccion", "");
+  }
+  for (const radio of radios) radio.addEventListener("change", transicion);
+  marco.addEventListener("animationend", event => {
+    if (event.animationName === "proyeccion-entrada") marco.removeAttribute("data-proyeccion");
+  });
+  movimiento.addEventListener("change", () => marco.removeAttribute("data-proyeccion"));
+
   function actualizar() {
     const enToluca = document.documentElement.dataset.city === "toluca";
     const procedencia = enToluca ? "Toluca" : "CDMX";
@@ -35,6 +52,7 @@
       foto.height = 427;
     });
     radios[0].checked = true;
+    transicion();
   }
 
   document.addEventListener("melos:ciudad", actualizar);

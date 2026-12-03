@@ -1,6 +1,7 @@
 /* Impresión de carta: coral, marfil y fotografía a sangre. */
 .cartel {
   --ct-coral-papel: #ff7064;
+  --arte-higgsfield: url("./assets/higgsfield/texturas/cartel.webp");
   --ct-tinta-coral: #160d0c;
   --ct-pad: clamp(22px,5.4vw,88px);
   margin: 0;
@@ -287,3 +288,78 @@ main:has([data-juego-melos]:empty) .ct-al-juego { display: none }
 
 .ct-cocina h2, .ct-headline { min-width: 0; overflow-wrap: anywhere }
 .ct-headline em { max-width: 100%; overflow-wrap: anywhere }
+
+/* Póster de campaña: tinta sobre papel, impresión a sangre y planos superpuestos. */
+.ct-stage::before {
+  content: "";
+  position: absolute;
+  inset: 7% 3% 7% 10%;
+  border: 1px solid var(--ct-tinta-coral);
+  background-color: #ff9b74;
+  background-image: linear-gradient(#ff9b7470, #ff9b7470), var(--arte-higgsfield, none), repeating-linear-gradient(35deg, #fff0cf24 0 1px, transparent 1px 6px);
+  background-position: center;
+  background-size: cover;
+  box-shadow: .45rem .45rem 0 #33190f;
+  transform: rotate(-3deg);
+}
+.ct-disc {
+  box-shadow: 0 .6rem .75rem #58221836, inset 0 0 0 1px #382910;
+  background-image: radial-gradient(ellipse at 28% 20%, #ffe7a0, transparent 55%);
+}
+.ct-burger { filter: drop-shadow(0 .7rem .55rem #3e1f263c) }
+.ct-seal { filter: drop-shadow(2px 3px 0 #3217114a) }
+@media (max-width: 550px) {
+  .ct-stage::before { inset: 7% 8% 4% 4%; box-shadow: 3px 3px 0 #33190f }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct-stage::before, .ct-burger, .ct-disc {
+    transition: translate 230ms ease-out, scale 230ms ease-out;
+  }
+  .ct-stage::before { translate: calc(var(--ct-x, 0px) * -.3) calc(var(--ct-y, 0px) * -.3) }
+  .ct-disc { translate: var(--ct-x,0px) var(--ct-y,0px) }
+  .ct-burger { translate: calc(var(--ct-x,0px) * 1.45) calc(var(--ct-y,0px) * 1.45) }
+  .ct-poster:has(.ct-copy a:focus-visible) .ct-burger { scale: 1.018 }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    .ct-stage::before {
+      animation: ct-papel-en-scroll linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 100%;
+    }
+    @keyframes ct-papel-en-scroll {
+      from { rotate: 1deg }
+      to { rotate: -1.5deg }
+    }
+  }
+}
+
+/* Las cuatro fotos forman dos pequeños afiches de tamaños distintos. */
+.galeria-local[data-edicion="cartel"] .fotos-sede {
+  border-top-width: 3px;
+}
+.galeria-local[data-edicion="cartel"] .fotos-pareja figure {
+  border: 2px solid #2d201a;
+  box-shadow: 4px 4px 0 #2d201a;
+}
+.galeria-local[data-edicion="cartel"] .fotos-pareja img { aspect-ratio: 4/5 }
+.galeria-local[data-edicion="cartel"] .fotos-pareja figcaption {
+  border-top: 2px solid #2d201a;
+  background: #fffaf0;
+}
+@media (min-width: 64rem) {
+  .galeria-local[data-edicion="cartel"] .fotos-pareja {
+    grid-template-columns: minmax(0,1.2fr) minmax(0,.85fr);
+    gap: 1rem;
+  }
+  .galeria-local[data-edicion="cartel"] .fotos-pareja figure:nth-child(2) { margin-top: 1.6rem }
+}
+@media (max-width: 600px) {
+  .galeria-local[data-edicion="cartel"] .fotos-pareja {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+}
+
+/* La edición de stories queda en la misma lámina, con aire antes del pie. */
+.ct-stories:has([data-stories-editor]:not(:empty)) { padding-bottom: clamp(34px,5vw,68px) }
+.ct-stories:has([data-stories-editor]:not(:empty)) .ct-stories-inner { padding-bottom: 0 }

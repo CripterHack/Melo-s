@@ -11,6 +11,7 @@
       try {
         await navigator.clipboard.writeText('@melos.vegan');
         estado.textContent = '¡Listo! Pega @melos.vegan en una mención de tu story.';
+        document.dispatchEvent(new CustomEvent('melos:story-copy'));
       } catch {
         estado.textContent = 'Copia @melos.vegan a mano y agrégalo a tu story.';
       }
@@ -18,7 +19,6 @@
   }
 
   const feed = window.melosInstagram;
-  if (!feed?.publicaciones?.length) return;
   const sedes = {toluca: 'Toluca', cdmx: 'CDMX'};
   const fechas = new Intl.DateTimeFormat('es-MX', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
   const lote = 3;
@@ -44,13 +44,101 @@
 
   function foto(post, miniatura) {
     const imagen = elemento('img');
-    imagen.src = post.foto;
     imagen.width = 540;
     imagen.height = 675;
     imagen.decoding = 'async';
     imagen.loading = miniatura ? 'lazy' : 'eager';
+    if (miniatura) {
+      imagen.srcset = post.foto.replace(/\.webp$/, '-270.webp') + ' 270w, ' + post.foto + ' 540w';
+      imagen.sizes = 'auto, (max-width: 650px) 30vw, 31vw';
+    }
+    imagen.src = post.foto;
     imagen.alt = miniatura ? '' : post.alt;
     return imagen;
+  }
+
+  // El álbum documental conserva sus fotos y sus créditos también sin JavaScript.
+  function montarFotos(galeria) {
+    const visor = elemento('dialog', 'ig-visor fotos-visor');
+    if (typeof visor.showModal !== 'function') return;
+    const figuras = [...galeria.querySelectorAll('.fotos-pareja figure')];
+    if (!figuras.length) return;
+    const fotos = figuras.map(figura => ({
+      imagen: figura.querySelector('img'),
+      titulo: figura.querySelector('strong').textContent.trim(),
+      sede: figura.closest('.fotos-sede').querySelector('h3').textContent.trim(),
+      fuente: figura.querySelector('figcaption a')
+    }));
+    const titulo = elemento('h2', 'ig-titulo');
+    titulo.id = 'fotos-visor-titulo';
+    visor.setAttribute('aria-labelledby', titulo.id);
+    const cerrar = boton('ig-control', 'Cerrar');
+    cerrar.autofocus = true;
+    cerrar.addEventListener('click', () => visor.close());
+    const barra = elemento('div', 'ig-barra-visor');
+    barra.append(elemento('span', 'ig-firma', 'Álbum de las sucursales'), cerrar);
+    const lamina = elemento('div', 'ig-lamina');
+    const ilustracion = elemento('div', 'ig-imagen-grande');
+    const detalle = elemento('div', 'ig-detalle');
+    const metadata = elemento('p', 'ig-meta');
+    const descripcion = elemento('p', 'ig-descripcion');
+    const credito = elemento('a', 'ig-original');
+    const anterior = boton('ig-control', 'Anterior');
+    const siguiente = boton('ig-control', 'Siguiente');
+    const cuenta = elemento('span', 'ig-cuenta');
+    const pasos = elemento('div', 'ig-pasos');
+    const aviso = elemento('p', 'melos-sr-only');
+    aviso.setAttribute('role', 'status');
+    pasos.append(anterior, cuenta, siguiente);
+    detalle.append(metadata, titulo, descripcion, credito, pasos);
+    lamina.append(ilustracion, detalle);
+    visor.append(barra, lamina, aviso);
+    let actual = 0;
+
+    function mostrar(indice, anunciar = false) {
+      actual = (indice + fotos.length) % fotos.length;
+      const foto = fotos[actual];
+      const imagen = foto.imagen.cloneNode();
+      imagen.removeAttribute('srcset');
+      imagen.removeAttribute('sizes');
+      imagen.loading = 'eager';
+      ilustracion.replaceChildren(imagen);
+      titulo.textContent = foto.titulo;
+      metadata.textContent = foto.sede;
+      descripcion.textContent = foto.imagen.alt;
+      credito.href = foto.fuente.href;
+      credito.textContent = foto.fuente.textContent + ' · Ver fuente';
+      cuenta.textContent = (actual + 1) + ' / ' + fotos.length;
+      if (anunciar) aviso.textContent = foto.titulo + ', foto ' + (actual + 1) + ' de ' + fotos.length;
+    }
+    anterior.addEventListener('click', () => mostrar(actual - 1, true));
+    siguiente.addEventListener('click', () => mostrar(actual + 1, true));
+    visor.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      mostrar(actual + (event.key === 'ArrowRight' ? 1 : -1), true);
+    });
+    visor.addEventListener('click', event => {
+      if (event.target !== visor) return;
+      const caja = visor.getBoundingClientRect();
+      if (event.clientX < caja.left || event.clientX > caja.right ||
+          event.clientY < caja.top || event.clientY > caja.bottom) visor.close();
+    });
+    // Los enlaces de crédito siguen siendo enlaces independientes.
+    fotos.forEach((foto, indice) => {
+      const abrir = boton('fotos-ampliar');
+      abrir.setAttribute('aria-label', 'Ampliar foto: ' + foto.titulo + ', ' + foto.sede);
+      abrir.setAttribute('aria-haspopup', 'dialog');
+      foto.imagen.before(abrir);
+      const icono = elemento('span', 'ig-ampliar', '+');
+      icono.setAttribute('aria-hidden', 'true');
+      abrir.append(foto.imagen, icono);
+      abrir.addEventListener('click', () => {
+        mostrar(indice);
+        visor.showModal();
+      });
+    });
+    galeria.append(visor);
   }
 
   function montar(mount, indice) {
@@ -204,5 +292,6 @@
     mount.append(filtros, lista, mas, perfil, aviso, visor);
   }
 
-  document.querySelectorAll('[data-feed-melos]').forEach(montar);
+  document.querySelectorAll('.galeria-local').forEach(montarFotos);
+  if (feed?.publicaciones?.length) document.querySelectorAll('[data-feed-melos]').forEach(montar);
 })();

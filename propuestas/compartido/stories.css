@@ -1,0 +1,125 @@
+/* Estudio de stories compartido, con los mismos controles en las ocho propuestas. */
+[data-stories-editor] {
+  --postal-tinta: #35251f;
+  --postal-papel: #fff8e9;
+  --postal-acento: #fb5e54;
+  width: min(100% - clamp(32px, 8vw, 128px), 1120px);
+  margin: clamp(1rem, 3vw, 2rem) auto 0;
+  color: var(--postal-tinta);
+  font: 400 1rem/1.45 var(--sans, Outfit, sans-serif);
+  overflow-wrap: anywhere;
+}
+[data-stories-editor]:empty { display: none }
+[data-stories-editor] :is(button,a,input,select,summary):focus-visible { outline: 3px solid #092c60; outline-offset: 3px }
+[data-stories-editor] .postal-editor {
+  background: var(--postal-papel);
+  border: 1.5px solid var(--postal-tinta);
+  border-radius: .9rem;
+  box-shadow: .22rem .25rem 0 var(--postal-acento);
+}
+[data-stories-editor][data-story-look="fold"] .postal-editor,
+[data-stories-editor][data-story-look="lights"] .postal-editor,
+[data-stories-editor][data-story-look="tiles"] .postal-editor { border-radius: 0 }
+[data-stories-editor] summary {
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  list-style: none; gap: .9rem; padding: .85rem clamp(1rem,3vw,1.65rem); min-height: 44px;
+}
+[data-stories-editor] summary::-webkit-details-marker { display: none }
+[data-stories-editor] summary span:first-child { display: grid; gap: .15rem; min-width: 0 }
+[data-stories-editor] summary strong { font: 400 clamp(1.4rem, 2.8vw, 2rem)/1.1 var(--display, Georgia, serif) }
+[data-stories-editor] summary small { font: 500 .94rem/1.4 var(--sans, Outfit, sans-serif) }
+[data-stories-editor] .postal-plus {
+  display: block; position: relative; flex: none; min-width: 2.3rem; min-height: 2.3rem;
+  background: #ffdc65; color: var(--postal-tinta); border: 1px solid currentColor; border-radius: 50%;
+}
+[data-stories-editor] .postal-plus::before,
+[data-stories-editor] .postal-plus::after { content: ""; position: absolute; background: currentColor; height: 2px; width: 48%; top: 50%; left: 26% }
+[data-stories-editor] .postal-plus::after { transform: rotate(90deg) }
+[data-stories-editor] details[open] .postal-plus::after { transform: none }
+[data-stories-editor] details[open] summary { border-bottom: 1px solid var(--postal-tinta) }
+[data-stories-editor] .postal-cuerpo {
+  display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  align-items: start; gap: clamp(1rem,4vw,3rem);
+  padding: clamp(.8rem,3vw,1.8rem);
+  min-width: 0;
+}
+[data-stories-editor] .postal-vista { min-width: 0; display: grid; gap: .6rem; justify-items: center }
+[data-stories-editor] canvas {
+  display: block; width: min(100%, 300px); height: auto; aspect-ratio: 9 / 16;
+  background: #edded0; border: 1px solid #867766;
+}
+[data-stories-editor] .postal-medida { margin: 0; font: 500 .85rem/1.35 var(--sans, Outfit, sans-serif); text-align: center }
+[data-stories-editor] .postal-control {
+  display: grid; min-width: 0; align-content: start; gap: .95rem;
+}
+[data-stories-editor] .postal-control p { margin: 0; max-width: 46ch; font: 400 .98rem/1.5 var(--sans, Outfit, sans-serif) }
+[data-stories-editor] .postal-campo { display: grid; gap: .35rem; min-width: 0; font: 650 .98rem/1.4 var(--sans, Outfit, sans-serif); max-width: 100% }
+[data-stories-editor] select,
+[data-stories-editor] .postal-selector-foto {
+  display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: .5rem .6rem; border: 1px solid #6a594f;
+  border-radius: .4rem; color: var(--postal-tinta); background: #fffef8; font: 500 .95rem/1.4 var(--sans, Outfit, sans-serif);
+}
+[data-stories-editor] .postal-selector-foto {
+  position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
+}
+[data-stories-editor] .postal-selector-etiqueta {
+  color: var(--postal-tinta); background: #ffdc65; padding: .4rem;
+  border: 1px solid var(--postal-tinta); border-radius: .3rem; font: 600 .88rem/1.35 var(--sans, Outfit, sans-serif);
+}
+[data-stories-editor] .postal-selector-foto:focus-within {
+  outline: 3px solid #092c60; outline-offset: 3px;
+}
+[data-stories-editor] .postal-selector-foto input {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+[data-stories-editor] [data-postal-archivo] { min-width: 0; flex: 1 1 6em; }
+[data-stories-editor] :is(.postal-encuadre,.postal-stickers) {
+  border: 0; padding: .75rem 0 0; border-top: 1px solid #847368; margin: 0; min-width: 0; max-width: 100%;
+}
+[data-stories-editor] legend { font: 650 1rem/1.4 var(--sans, Outfit, sans-serif); padding: 0 .5rem 0 0 }
+[data-stories-editor] .postal-encuadre { display: grid; gap: .3rem }
+[data-stories-editor] .postal-encuadre:disabled { opacity: .72 }
+[data-stories-editor] input[type=range] { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: #672a24 }
+[data-stories-editor] .postal-opciones {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 9rem),1fr)); gap: .4rem;
+}
+[data-stories-editor] .postal-opciones label {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; min-height: 44px; min-width: 0;
+  cursor: pointer; border: 1px solid #6a594f; border-radius: .35rem; padding: .4rem .45rem; background: #fffef8;
+  font: 600 .94rem/1.3 var(--sans, Outfit, sans-serif);
+}
+[data-stories-editor] .postal-opciones input { display: inline-block; margin: 0; flex: none; width: 1.05rem; height: 1.05rem; accent-color: #672a24 }
+[data-stories-editor] .postal-opciones label:has(input:checked) { background: #ffe9aa }
+[data-stories-editor] .postal-opciones img { display: block; width: 32px; height: 32px; object-fit: contain; margin: 0; flex: none; background: #a5e2f1; border-radius: .3rem }
+[data-stories-editor] .postal-opciones label span { min-width: 0; flex: 1 1 4em; }
+[data-stories-editor] .postal-acciones { display: flex; flex-wrap: wrap; gap: .55rem; align-items: stretch; min-width: 0 }
+[data-stories-editor] button {
+  font: 650 .98rem/1.35 var(--sans, Outfit, sans-serif);
+  color: var(--postal-tinta); border: 1.5px solid currentColor; border-radius: 2rem;
+  min-height: 44px; width: fit-content; max-width: 100%; padding: .65rem 1rem; background: #fffef8; overflow-wrap: anywhere;
+}
+[data-stories-editor] .postal-primario { background: #163c31; color: #fffef8; border-color: #163c31 }
+[data-stories-editor] button:disabled { cursor: wait; opacity: .65 }
+[data-stories-editor] button:not(:disabled):hover { text-decoration: underline; text-underline-offset: .18em }
+[data-stories-editor] p.postal-guia { font: 500 .9rem/1.5 var(--sans, Outfit, sans-serif); color: var(--postal-tinta) }
+[data-stories-editor] .postal-estado { margin: 0; font: 600 .92rem/1.4 var(--sans, Outfit, sans-serif) }
+[data-stories-editor] .postal-estado:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media(min-width: 761px) and (min-height: 700px) {
+  [data-stories-editor] .postal-vista { position: sticky; top: 1.25rem; }
+}
+@media(max-width: 760px) {
+  [data-stories-editor] .postal-cuerpo { grid-template-columns: minmax(0,1fr) }
+  [data-stories-editor] canvas { width: min(100%, 245px) }
+}
+@media (forced-colors: active) {
+  [data-stories-editor] .postal-opciones label:has(input:checked) { outline: 2px solid Highlight }
+}
+[data-stories-editor] select {
+  appearance: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  padding-inline-end: 1.2em;
+  background: #fffef8 linear-gradient(45deg, transparent 48%, #35251f 50%, #35251f 60%, transparent 62%) right .5em center / .4em .4em no-repeat;
+}
+[data-stories-editor] .postal-campo small { font-weight: 400; font-size: .88rem; white-space: normal }
+@media(forced-colors: active) {
+  [data-stories-editor] select { appearance: auto; background-image: none }
+}

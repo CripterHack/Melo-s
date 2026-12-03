@@ -199,3 +199,142 @@
   .memoria-dorso::after { content: "?"; color: ButtonText; font-weight: bold; }
   [data-juego-melos] :is(button, a, input):focus-visible { outline-color: Highlight }
 }
+
+/* Ocho tratamientos dentro de un tablero y unas reglas comunes. */
+[data-juego-melos][data-edicion] {
+  --memoria-dorso-tinta: #35251f;
+  --memoria-dorso-papel: #fff8e9;
+  --memoria-borde-carta: 1.5px solid var(--memoria-tinta);
+  --memoria-radio-carta: .55rem;
+  --memoria-radio-sello: 50%;
+  --memoria-giro-sello: -8deg;
+}
+[data-juego-melos][data-edicion] :is(.memoria-carta, .memoria-muestras li) {
+  border: var(--memoria-borde-carta);
+  border-radius: var(--memoria-radio-carta);
+}
+[data-juego-melos][data-edicion] .memoria-carta {
+  background: var(--memoria-dorso-fondo, #fbd3c4);
+  box-shadow: var(--memoria-sombra-carta, none);
+}
+[data-juego-melos][data-edicion] .memoria-dorso {
+  border-color: var(--memoria-dorso-tinta);
+  border-radius: var(--memoria-radio-sello);
+  background-color: var(--memoria-dorso-papel);
+  transform: rotate(var(--memoria-giro-sello));
+}
+/* El cartel: tinta plana, filete y sombra de impresión. */
+[data-juego-melos][data-edicion="cartel"] {
+  --memoria-dorso-fondo: repeating-linear-gradient(145deg, #fa705b 0 15px, #ffdf85 15px 18px, #fa705b 18px 22px);
+  --memoria-borde-carta: 1.5px solid #35251f;
+  --memoria-radio-carta: .2rem;
+  --memoria-radio-sello: .2rem;
+  --memoria-sombra-carta: 2px 2px 0 #35251f;
+  --memoria-giro-sello: -4deg;
+}
+/* De barrio: paspartú claro y sello de postal. */
+[data-juego-melos][data-edicion="barrio"] {
+  --memoria-dorso-fondo: repeating-linear-gradient(0deg, #accbd0 0 1px, #d5eeee 1px 22px);
+  --memoria-borde-carta: 4px solid #fff8e9;
+  --memoria-radio-carta: 0;
+  --memoria-radio-sello: 0;
+  --memoria-sombra-carta: 0 0 0 1px #31524a, 2px 3px 0 #a9c1bd;
+  --memoria-giro-sello: -6deg;
+}
+[data-juego-melos][data-edicion="barrio"] .memoria-dorso {
+  border: 3px dotted var(--memoria-dorso-tinta);
+}
+/* Las calcas: troquel, contorno marfil y lámina de colores. */
+[data-juego-melos][data-edicion="calcas"] {
+  --memoria-dorso-fondo: radial-gradient(circle at 20% 10%, #ffea9b 0 1px, transparent 1.5px) 0 0 / 9px 9px, #ffb29e;
+  --memoria-borde-carta: 2px dashed #972f2c;
+  --memoria-radio-carta: .9rem;
+  --memoria-radio-sello: 42%;
+  --memoria-sombra-carta: 0 0 0 2px #fff8e9;
+  --memoria-giro-sello: -12deg;
+}
+/* El picnic: cuadros del mantel sobre un plato ovalado. */
+[data-juego-melos][data-edicion="picnic"] {
+  --memoria-dorso-fondo: repeating-linear-gradient(90deg, #f3c32f88 0 13px, transparent 13px 26px), repeating-linear-gradient(0deg, #f3c32f88 0 13px, transparent 13px 26px), #fff4c2;
+  --memoria-borde-carta: 1.5px solid #76521c;
+  --memoria-radio-carta: .65rem;
+  --memoria-sombra-carta: 0 2px 0 #e3bb63;
+  --memoria-giro-sello: 3deg;
+}
+[data-juego-melos][data-edicion="picnic"] .memoria-dorso {
+  box-shadow: 0 0 0 4px #fff8e9, 0 0 0 5px #76521c;
+}
+/* El pliego: retícula editorial, lomos y esquina plegada. */
+[data-juego-melos][data-edicion="pliegos"] {
+  --memoria-dorso-fondo: linear-gradient(135deg, transparent 87%, #f5917f 87% 94%, #a85042 94%), repeating-linear-gradient(#fbe8bf 0 2px, #fff4d8 2px 12px);
+  --memoria-borde-carta: 1.5px solid #584238;
+  --memoria-radio-carta: 0;
+  --memoria-radio-sello: 0;
+  --memoria-sombra-carta: 3px 3px 0 #d4b294;
+  --memoria-giro-sello: 0deg;
+}
+[data-juego-melos][data-edicion="pliegos"] .memoria-dorso {
+  border-block-width: 3px 1px;
+}
+/* La sesión: perforaciones del carrete y encuadre de película. */
+[data-juego-melos][data-edicion="sesion"] {
+  --memoria-dorso-fondo: radial-gradient(circle, #f8e5c6 0 2px, transparent 2.2px) left 6px top 3px / 9px 8px repeat-x, radial-gradient(circle, #f8e5c6 0 2px, transparent 2.2px) left 6px bottom 3px / 9px 8px repeat-x, linear-gradient(#173a2d, #2f5344);
+  --memoria-borde-carta: 3px solid #1b3027;
+  --memoria-radio-carta: .18rem;
+  --memoria-radio-sello: .12rem;
+  --memoria-sombra-carta: 0 2px 0 #bdaf91;
+  --memoria-giro-sello: 0deg;
+}
+[data-juego-melos][data-edicion="sesion"] .memoria-dorso {
+  box-shadow: 0 0 0 3px #173a2d, 0 0 0 4px #e9d5aa;
+}
+/* La marquesina: filetes y focos alrededor de un programa. */
+[data-juego-melos][data-edicion="marquesina"] {
+  --memoria-dorso-fondo: radial-gradient(circle, #ffde83 0 1.3px, transparent 1.6px) left 2px top 2px / 10px 7px repeat-x, radial-gradient(circle, #ffde83 0 1.3px, transparent 1.6px) left 2px bottom 2px / 10px 7px repeat-x, #872f32;
+  --memoria-borde-carta: 3px double #9b3636;
+  --memoria-radio-carta: .12rem;
+  --memoria-radio-sello: 0;
+  --memoria-sombra-carta: 1px 2px 0 #944f46;
+  --memoria-giro-sello: 0deg;
+}
+[data-juego-melos][data-edicion="marquesina"] .memoria-dorso {
+  box-shadow: 0 0 0 1px #e99f63, 0 0 0 3px #742b2d, 0 0 0 4px #ffde83;
+}
+/* El mostrador: renglones, bordes de comanda y marca del recibo. */
+[data-juego-melos][data-edicion="mostrador"] {
+  --memoria-dorso-fondo: repeating-linear-gradient(0deg, #e2dfcc 0 1px, #fff8e9 1px 10px);
+  --memoria-borde-carta: 1.5px dashed #31524a;
+  --memoria-radio-carta: 0;
+  --memoria-radio-sello: 0;
+  --memoria-sombra-carta: 2px 2px 0 #c3c1ad;
+  --memoria-giro-sello: 0deg;
+}
+[data-juego-melos][data-edicion="mostrador"] .memoria-dorso {
+  border: 0;
+  border-block: 1px dashed #35251f;
+}
+[data-juego-melos][data-edicion] .memoria-pareja {
+  outline: 2px solid #31524a;
+  outline-offset: -2px;
+}
+[data-juego-melos][data-edicion] .memoria-pareja:focus-visible {
+  outline: 3px solid #092c60;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  [data-juego-melos][data-edicion] .memoria-carta { background: Canvas; box-shadow: none }
+  [data-juego-melos][data-edicion] .memoria-dorso { background: Canvas; box-shadow: none }
+  [data-juego-melos][data-edicion] .memoria-pareja { outline-color: ButtonText }
+}
+
+/* La secuencia de celebración comparte la celda de su ilustración original. */
+.memoria-cara > img, .memoria-cara > .melo-secuencia { grid-area: 1 / 1 }
+.memoria-cara > span { grid-area: 2 / 1 }
+.memoria-cara > .melo-secuencia {
+  display: block;
+  width: auto;
+  height: clamp(2.3rem, 12cqi, 4.9rem);
+  max-width: 90%;
+  object-fit: contain;
+}
+.memoria-cara.memoria-en-secuencia > img { opacity: 0 }

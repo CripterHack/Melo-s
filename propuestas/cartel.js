@@ -54,5 +54,31 @@
     requestAnimationFrame(() => form.querySelector("textarea").focus());
   });
 
+  // Los planos del póster acompañan la mirada, sin afectar al texto ni a los controles.
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  for (const poster of document.querySelectorAll('.ct-poster')) {
+    let frame = 0;
+    let point;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      poster.style.removeProperty('--ct-x');
+      poster.style.removeProperty('--ct-y');
+    };
+    poster.addEventListener('pointermove', event => {
+      if (!motion.matches || !['mouse', 'pen'].includes(event.pointerType)) return;
+      point = {x: event.clientX, y: event.clientY};
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const rect = poster.getBoundingClientRect();
+        poster.style.setProperty('--ct-x', Math.max(-8, Math.min(8, (point.x - rect.left - rect.width / 2) / rect.width * 16)) + 'px');
+        poster.style.setProperty('--ct-y', Math.max(-5, Math.min(5, (point.y - rect.top - rect.height / 2) / rect.height * 10)) + 'px');
+      });
+    }, {passive: true});
+    poster.addEventListener('pointerleave', reset);
+    motion.addEventListener('change', reset);
+  }
+
   loadCity(document.documentElement.dataset.city);
 })();

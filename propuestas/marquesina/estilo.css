@@ -1,4 +1,4 @@
-.marquesina { min-height: 100svh; display: flex; flex-direction: column; --vino: #4a191d; --coral-claro: #ffa99d; --crema: #fff4da; background: var(--crema); color: var(--vino) }
+.marquesina { min-height: 100svh; display: flex; flex-direction: column; --vino: #4a191d; --arte-higgsfield: url("../assets/higgsfield/texturas/marquesina.webp"); --coral-claro: #ffa99d; --crema: #fff4da; background: var(--crema); color: var(--vino) }
 .marquesina main { flex: 1; display: flex; flex-direction: column }
 .ancho { width: min(91%, 1440px); margin-inline: auto }
 .salto { position: absolute; z-index: 8; top: 5px; left: 5px; padding: .65rem; background: var(--crema); transform: translateY(-160%) }
@@ -192,3 +192,61 @@ main:has([data-juego-melos]:empty) .al-juego { display: none }
 .intermedio [data-juego-melos] { border-radius: 0; border: 4px double var(--vino) }
 .intermedio :is(.memoria-carta,.memoria-muestras li,.memoria-accion,.memoria-nivel select),
 .ticket-story .story-actions button { border-radius: 0 }
+
+/* La sala: telón impreso y luz de proyección sobre la fotografía auténtica. */
+.cartelera {
+  background-color: #f27765;
+  background-image: linear-gradient(#f2776588, #f2776588), var(--arte-higgsfield, none);
+  background-size: cover;
+  background-position: center;
+}
+.marco { border-width: 4px; box-shadow: 4px 4px 0 var(--vino), inset 0 0 0 1px var(--crema) }
+.luces {
+  height: 19px;
+  background: radial-gradient(circle, #fff2ba 0 2px, #ffce73 2.3px 3.4px, #f2a35245 3.8px 5.5px, transparent 6px) 0 50%/24px 100% repeat-x, var(--vino);
+}
+.panel { background: radial-gradient(ellipse at 75% 47%, #ffbb97 0, #ff7968 54%, #fb5e54) }
+.panel::before { background: repeating-linear-gradient(to bottom, transparent 0 calc(25% - 1px), #3f171b20 calc(25% - 1px) 25%) }
+.fotografia::before {
+  width: 86%; right: -1%;
+  box-shadow: 0 0 0 8px #6b25251f, 0 1rem 2rem #4a191d37;
+  background: radial-gradient(ellipse at 30% 18%, #ffeb9f, #feca05 75%);
+}
+.fotografia img { filter: drop-shadow(0 9px 8px #4a191d30) }
+html[data-city="toluca"] .fotografia img { filter: none }
+@media (prefers-reduced-motion: no-preference) {
+  .marco[data-proyeccion] .luces { animation: luces-entrada 380ms ease-out both }
+  .marco[data-proyeccion] .lamina .fotografia { animation: proyeccion-entrada 420ms cubic-bezier(.2,.8,.3,1) both }
+  .marco[data-proyeccion] .lamina .titulos { animation: titulos-entrada 260ms ease-out both }
+  @keyframes luces-entrada { from { opacity: .65; } to { opacity: 1; } }
+  @keyframes proyeccion-entrada {
+    from { translate: 9px 0; scale: .98; opacity: .75; }
+    to { translate: 0 0; scale: 1; opacity: 1; }
+  }
+  @keyframes titulos-entrada { from { translate: -5px 0 } to { translate: 0 0 } }
+}
+.galeria-local[data-edicion="marquesina"] .fotos-pareja {
+  padding: 1.2rem .6rem;
+  border-block: 1px solid #e6b887;
+  background-color: #35161b;
+  background-image:
+    radial-gradient(ellipse, #f8e4bd 0 3px, transparent 3.5px),
+    radial-gradient(ellipse, #f8e4bd 0 3px, transparent 3.5px);
+  background-position: left top, left bottom;
+  background-size: 19px 12px;
+  background-repeat: repeat-x;
+}
+.galeria-local[data-edicion="marquesina"] .fotos-pareja figure {
+  border: 1px solid #e6b887;
+  background: #fff4da;
+  box-shadow: 0 0 0 .2rem #5c2829;
+}
+.galeria-local[data-edicion="marquesina"] .fotos-pareja img {
+  aspect-ratio: 4/5;
+}
+.galeria-local[data-edicion="marquesina"] .fotos-pareja figcaption { border-top: 3px double #4a191d }
+@media (max-width: 600px) {
+  .galeria-local[data-edicion="marquesina"] .fotos-pareja {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+}

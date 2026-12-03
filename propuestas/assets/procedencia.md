@@ -13,3 +13,5 @@
 **Álbum de las sucursales.** Las fotos del brindis y el comedor en Toluca conservan las imágenes del reportaje de Escaparate! El mural de Roma Norte y las papas de CDMX son fotogramas de la visita de @katysaneme, publicada en colaboración con Melo’s. La nueva foto de papas se extrajo de la pieza a los 15,4 segundos. [Reportaje de Toluca](https://miescaparate.com.mx/snacks-veganos-melos-vegan/) · [Visita a CDMX](https://www.instagram.com/p/DfciUcePwRd/)
 
 **Memorama.** Las cuatro figuras optimizadas en `juego/` se derivan de los adornos de la carta de CDMX, incluida la hamburguesa con forma de corazón.
+
+**Texturas y escenas en movimiento.** Las láminas de papel, tela, terciopelo y azulejo y las dos escenas ambientales fueron producidas con Higgsfield a partir del concepto editorial y, para los clips, de las escenografías ya generadas de El picnic y La sesión. Consulta el [inventario de Higgsfield](higgsfield/README.md).

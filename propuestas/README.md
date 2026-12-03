@@ -20,9 +20,9 @@ Desde cualquier platillo de la carta se puede preparar un recado de entrega con 
 
 ## Comunidad
 
-Las ocho páginas comparten la galería de `compartido/comunidad.js`. Las ocho muestran las mismas publicaciones en el mismo orden en `[data-feed-melos]`. Antes del feed, `#galeria` reúne las mismas cuatro fotos documentadas de las dos sedes. Las fotos se filtran por sucursal y se abren en un visor con acceso al original. La selección se publica como archivos locales. El perfil integrado de Instagram se conecta a Meta cuando la persona decide cargarlo. Los créditos y el procedimiento de actualización están en [el inventario de publicaciones](assets/instagram/README.md).
+Las ocho páginas comparten la galería de `compartido/comunidad.js`. Las ocho muestran las mismas publicaciones en el mismo orden en `[data-feed-melos]`. Antes del feed, `#galeria` reúne las mismas cuatro fotos documentadas de las dos sedes, con composición propia por diseño y visor ampliable mediante teclado o toque. Las fotos se filtran por sucursal y se abren en un visor con acceso al original. La selección se publica como archivos locales. El perfil integrado de Instagram se conecta a Meta cuando la persona decide cargarlo. Los créditos y el procedimiento de actualización están en [el inventario de publicaciones](assets/instagram/README.md).
 
-El borrador de catering o encargos se abre desde la sección de servicios de cada sede. El memorama de las ocho propuestas reutiliza las figuras de la carta y se monta con `[data-juego-melos]`. Las partidas tienen tres o cuatro parejas y transcurren en el dispositivo. La sección `#stories` invita a compartir una foto de la visita etiquetando a @melos.vegan; su botón copia la mención sin contactar a Instagram.
+El borrador de catering o encargos se abre desde la sección de servicios de cada sede. El memorama de las ocho propuestas reutiliza las figuras de la carta y se monta con `[data-juego-melos]`. Las partidas tienen tres o cuatro parejas y transcurren en el dispositivo. La sección `#stories` incluye un editor local de postales. La foto, el encuadre, los cuatro stickers opcionales, la sucursal y los ocho estilos se componen en Canvas; el PNG o JPG se exporta a 1080 × 1920 px. La persona puede descargar o compartir el archivo si su dispositivo lo admite y añadir la mención de Melo’s en Instagram. Los recursos se cargan a demanda y la foto de la persona no se sube a un servidor. El botón de mención conserva su función de copia.
 
 ## Material visual
 
@@ -31,3 +31,7 @@ La procedencia del lettering, los recortes de producto y las figuras se document
 ## Movimiento de los personajes
 
 Para incorporar un sticker, carga `compartido/movimiento.css` y `compartido/movimiento.js` con el script en modo `defer`. Identifica la imagen o un contenedor del mismo tamaño con `data-melo-motion`. El puntero mueve sutilmente los adornos visibles desde cualquier parte de la ventana. Al entrar directamente sobre uno, tocarlo o volver a encontrarlo al hacer scroll, repite un gesto breve. El desplazamiento y el foco de teclado también dan respuesta. La preferencia de movimiento reducido y la visibilidad de la pestaña gobiernan el comportamiento.
+
+## Arte producido con Higgsfield
+
+Los ocho marcos del editor provienen de dos láminas de texturas generadas para las propuestas y se combinan con el lettering y los stickers originales. Las versiones pequeñas también decoran las páginas. El picnic y La sesión tienen escenas ambientales opcionales de 4 segundos, con producto y controles HTML independientes. La procedencia y las versiones están en [el inventario de Higgsfield](assets/higgsfield/README.md).

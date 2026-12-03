@@ -4,6 +4,14 @@
 
 Se revisaron la presentación, el comparador y las ocho propuestas. Cada diseño se probó desde el selector inicial y con ambas sucursales. La versión de referencia fue el commit `095d9e5`.
 
+## Evolución de dirección de arte con Higgsfield
+
+**3 de diciembre de 2026.** Se integraron ocho superficies gráficas derivadas de dos láminas de GPT Image 2.6, dos clips ambientales de Seedance 2.5 y una secuencia de la gallina original para los aciertos del memorama. La ilustración de la vaca conserva la animación del asset original. Las ocho propuestas incorporan el editor de postales verticales con selección de marco, foto, encuadre, sede, personajes y exportación local; los ocho tableros tienen un dorso y acabados propios. Las galerías documentales conservan sus fotografías, ofrecen ampliación y tienen composiciones diferenciadas. El catálogo y el comparador muestran una grabación real de cuatro segundos de cada portada, bajo demanda.
+
+Las pruebas cubrieron Chromium, Firefox y WebKit, 32 combinaciones de ancho y escala, 24 exportaciones de postales, las dos partidas y las dos sedes. Axe no detectó infracciones en 52 vistas finales ni en las 64 comprobaciones adicionales de componentes abiertos. En las pruebas locales a 390 × 844 px, DPR 1, con movimiento reducido, las propuestas cargaron unos 355–743 KiB de recursos decodificados durante la entrada (antes 372–739 KiB). Con CDMX seleccionada, las páginas miden entre 7321 y 8130 px de alto (antes 8522–9317 px). Las películas y el atlas de gesto se solicitan al activar su función. Son mediciones de laboratorio.
+
+[Inventario de recursos de Higgsfield](../propuestas/assets/higgsfield/README.md)
+
 ## Contenido común para comparar los diseños
 
 Las ocho propuestas comparten carta, visita, servicios, recaditos por platillo, galería local, feed de Instagram, invitación a etiquetar a Melo’s en stories y memorama. Las cuatro fotografías de las sedes y las ocho publicaciones de Instagram se muestran en el mismo orden. Cada restaurante se identifica en las fotos, con sus créditos. El memorama ofrece tres o cuatro parejas, incorporando la hamburguesa corazón de la carta.

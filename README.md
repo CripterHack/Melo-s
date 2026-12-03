@@ -1,6 +1,6 @@
 # Melo’s · propuestas para el sitio web
 
-[Presentación del proyecto](https://cripterhack.github.io/Melo-s/) con ocho propuestas para Toluca y CDMX. Las portadas se alternan en una sola galería para que sea fácil comparar su aspecto. Cada propuesta permite elegir ciudad, consultar la carta, preparar recados, recorrer las fotos de ambas sedes, explorar Instagram y jugar al memorama. La galería facilita comparar sus estilos con el mismo contenido.
+[Presentación del proyecto](https://cripterhack.github.io/Melo-s/) con ocho propuestas para Toluca y CDMX. Las portadas se alternan en una sola galería para que sea fácil comparar su aspecto. Cada propuesta permite elegir ciudad, consultar la carta, preparar recados, recorrer las fotos de ambas sedes, explorar Instagram y jugar al memorama. La galería facilita comparar sus estilos con el mismo contenido. Las muestras de video muestran interacciones reales; el editor de stories compone archivos verticales de 1080 × 1920 px en el navegador. Los [recursos generados con Higgsfield](propuestas/assets/higgsfield/README.md) se sirven localmente.
 
 | Recorrido | Enlace |
 | --- | --- |

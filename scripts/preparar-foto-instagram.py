@@ -29,6 +29,8 @@ def main():
         portada = ImageOps.fit(foto, formato, Image.Resampling.LANCZOS, centering=(0.5, args.foco))
     carpeta = Path(__file__).resolve().parents[1] / "propuestas" / "assets" / "instagram"
     portada.save(carpeta / (args.codigo + ".webp"), quality=80, method=6)
+    miniatura = portada.resize((270, 338), Image.Resampling.LANCZOS)
+    miniatura.save(carpeta / (args.codigo + "-270.webp"), quality=80, method=6)
 
 
 if __name__ == "__main__":

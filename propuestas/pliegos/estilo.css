@@ -1,4 +1,4 @@
-body { background: #fff8eb; color: var(--tinta); --margen: clamp(16px,4.5vw,78px); --tinta-pliego: #160d0c; --papel-coral: #ff7064 }
+body { background: #fff8eb; color: var(--tinta); --margen: clamp(16px,4.5vw,78px); --tinta-pliego: #160d0c; --papel-coral: #ff7064; --arte-higgsfield: url("../assets/higgsfield/texturas/pliegos.webp") }
 h1,h2,p { margin: 0 }
 button,a { touch-action: manipulation }
 .skip-link { position: absolute; z-index: 5; inset: 4px auto auto 4px; padding: .75rem; color: var(--papel); background: var(--tinta); transform: translateY(-150%) }
@@ -173,3 +173,67 @@ main:has([data-juego-melos]:empty) .al-pasatiempo { display: none }
 
 .pasatiempo :is(.memoria-muestras li,.memoria-carta,.memoria-accion,.memoria-nivel select),
 .postal-story .story-actions button { border-radius: 0 }
+
+/* La doble página tiene un lomo realista y tintas diferenciadas. */
+.spread {
+  background: linear-gradient(90deg, #ffb09a 0 49.95%, var(--papel-coral) 50% 100%);
+}
+.spread::before {
+  width: 6%;
+  inset-inline-start: 47%;
+  background: linear-gradient(90deg, transparent, #4d241125 42%, #4d241150 49%, #fff4d66b 51%, transparent);
+}
+.photo { isolation: isolate; transform-origin: left center; }
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 6% 4% 6% 9%;
+  transform: rotate(-3deg);
+  border: 1px solid #321906;
+  background-image: linear-gradient(#ff8d774a, #ff8d774a), var(--arte-higgsfield, none), repeating-linear-gradient(0deg, transparent 0 3px, #fff0d12c 3px 4px);
+  background-position: center;
+  background-size: cover;
+  background-color: #ff8d77;
+  box-shadow: 5px 6px 0 #6b281e;
+  z-index: -1;
+}
+.photo .sun { background: #ffd243; box-shadow: inset 0 0 0 1px #a2552f }
+.hero-burger { filter: drop-shadow(.5rem .8rem .6rem #59271936) }
+.spread-head { border-block-end: 3px double }
+.spread-copy h1 em { text-decoration-thickness: .065em; text-decoration-color: #fff8eb }
+@container (max-width: 17rem) {
+  .spread { background: var(--papel-coral) }
+  .photo::before { inset: 5% 4% 5% 25% }
+}
+.galeria-local[data-edicion="pliegos"] .fotos-sedes {
+  background: var(--foto-papel);
+  border: 1px solid;
+  box-shadow: 0 5px 0 -1px #f6e8ce, 0 5px 0 currentColor, 0 9px 0 -1px #fff8e8, 0 9px 0 currentColor;
+  gap: 0;
+}
+.galeria-local[data-edicion="pliegos"] .fotos-sede {
+  padding: clamp(.85rem, 2vw, 1.6rem);
+  border-top: 0;
+}
+.galeria-local[data-edicion="pliegos"] .fotos-sede + .fotos-sede {
+  border-top: 3px double;
+}
+.galeria-local[data-edicion="pliegos"] .fotos-pareja figure { border-width: 0 0 1px }
+.galeria-local[data-edicion="pliegos"] .fotos-pareja img { aspect-ratio: 3/2 }
+.galeria-local[data-edicion="pliegos"] .fotos-sede h3 { border-bottom: 1px solid; padding-bottom: .4rem }
+.galeria-local[data-edicion="pliegos"] .fotos-pareja figcaption { padding-inline: 0 }
+@media (min-width: 64rem) {
+  .galeria-local[data-edicion="pliegos"] .fotos-sede + .fotos-sede {
+    border-top: 0;
+    border-left: 3px double;
+  }
+  .galeria-local[data-edicion="pliegos"] .fotos-pareja {
+    grid-template-columns: minmax(0,1.25fr) minmax(0,.9fr);
+    gap: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .galeria-local[data-edicion="pliegos"] .fotos-pareja {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+}

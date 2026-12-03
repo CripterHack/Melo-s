@@ -23,3 +23,5 @@ Los titulares y descripciones del sitio son textos editoriales basados en las pu
 4. Añade la ficha con el crédito, la fecha, el texto alternativo y la sede comprobada a `propuestas/compartido/publicaciones.js`. Ordena las fichas por fecha y cambia `revisado` al día de la revisión. Comprueba en el sitio que cada tarjeta abre su propio post y que la imagen coincide con su descripción. El cambio llega a las ocho propuestas en el siguiente despliegue de Pages.
 
 Las imágenes y las fichas se sirven desde el sitio. La selección local se actualiza al editar y publicar estos archivos. El perfil oficial permite consultar las publicaciones que aparezcan entretanto.
+
+El preparador también genera la variante `-270.webp` para las tarjetas pequeñas. El visor abre la portada original de 540 × 675.

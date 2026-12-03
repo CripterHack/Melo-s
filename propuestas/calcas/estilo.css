@@ -1,4 +1,4 @@
-body { --crema: #fff8e8; --tinta: #29231f; --coral-claro: #ffa89b; background: var(--crema) }
+body { --crema: #fff8e8; --tinta: #29231f; --coral-claro: #ffa89b; --arte-higgsfield: url("../assets/higgsfield/texturas/calcas.webp"); background: var(--crema) }
 .ancho { width: min(calc(100% - clamp(36px, 9vw, 150px)), 1400px); margin-inline: auto }
 h1, h2, p, figure { margin: 0 }
 h1, h2 { overflow-wrap: anywhere; font-family: var(--display); font-weight: 400; letter-spacing: -.055em }
@@ -182,3 +182,61 @@ main:has([data-juego-melos]:empty) .enlace-juego { display: none }
 }
 
 .juego-calcas { background: var(--cielo) }
+
+/* Lámina de calcomanías: contorno troquelado, papel de respaldo y borde despegado. */
+.plancha::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4% 4%;
+  border: 1.5px dashed #652c24;
+  border-radius: 1.25rem;
+  background-image: radial-gradient(circle, #ffe4be50 1px, transparent 1.2px), linear-gradient(#fb5e5499, #fb5e5499), var(--arte-higgsfield, none);
+  background-position: center;
+  background-size: 13px 13px, cover, cover;
+  opacity: .58;
+  pointer-events: none;
+}
+.plancha .calca img {
+  filter: drop-shadow(0 1px 0 #fff8e8) drop-shadow(0 5px 0 #76382a79) drop-shadow(0 10px 10px #581f1a26);
+}
+.plancha .hamburguesa img {
+  filter: drop-shadow(1px 0 0 #fff8e8) drop-shadow(-1px 0 0 #fff8e8) drop-shadow(0 -2px 0 #fff8e8) drop-shadow(0 3px 0 #fff8e8) drop-shadow(0 8px 0 #733c2b66);
+}
+.plancha .foto-toluca img { filter: none }
+@media (prefers-reduced-motion: no-preference) {
+  .plancha .calca {
+    transition: translate 240ms cubic-bezier(.15,.7,.25,1), scale 240ms cubic-bezier(.15,.7,.25,1);
+    transform-origin: 50% 85%;
+  }
+  .plancha .calca:is(:hover,:active) {
+    translate: 0 -11px;
+    scale: 1.045;
+  }
+}
+@media (max-width: 550px) {
+  .plancha::before { inset: 3% 3%; border-radius: .7rem }
+}
+.galeria-local[data-edicion="calcas"] .fotos-pareja {
+  padding: .4rem;
+  gap: 1rem;
+}
+.galeria-local[data-edicion="calcas"] .fotos-pareja figure {
+  padding: .3rem .3rem 0;
+  outline: 2px dashed #97552c;
+  outline-offset: 3px;
+  border: 0;
+  box-shadow: 4px 5px 0 #e6a900;
+  border-radius: .9rem;
+}
+.galeria-local[data-edicion="calcas"] .fotos-pareja img { border-radius: .65rem; aspect-ratio: 1/1 }
+.galeria-local[data-edicion="calcas"] .fotos-pareja figcaption { padding-inline: .55rem }
+@media (min-width: 64rem) {
+  .galeria-local[data-edicion="calcas"] .fotos-pareja figure:nth-child(odd) { rotate: -1.5deg }
+  .galeria-local[data-edicion="calcas"] .fotos-pareja figure:nth-child(even) { rotate: 1deg; margin-top: 1.4rem }
+}
+@media (max-width: 600px) {
+  .galeria-local[data-edicion="calcas"] .fotos-pareja {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+}

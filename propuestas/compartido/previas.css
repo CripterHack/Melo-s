@@ -1,0 +1,91 @@
+/* El enlace y la vista en movimiento comparten tarjeta, con destinos separados. */
+.galeria > li {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.galeria .concepto { height: auto; flex: 1 }
+.ver-movimiento {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  border: 1px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  border-radius: 2rem;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  margin-top: .8rem;
+  gap: .65rem;
+  max-width: 100%;
+  font: 600 .95rem/1.2 var(--sans);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ver-movimiento:hover { background: #ffefd6; text-decoration: underline }
+.ver-movimiento::before {
+  content: "";
+  width: 0; height: 0;
+  flex: 0 0 auto;
+  border-left: .55rem solid currentColor;
+  border-block: .35rem solid transparent;
+}
+.previa-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--tinta);
+  border-radius: .5rem;
+  color: var(--tinta);
+  background: var(--papel);
+  width: min(calc(100% - 2rem), 800px);
+  max-width: 100%;
+  max-height: min(calc(100% - 2rem), 100dvh - 2rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.previa-dialog::backdrop { background: #29231fbc }
+.previa-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem clamp(1rem, 4vw, 2rem);
+}
+.previa-dialog h2 {
+  font: 400 clamp(1.8rem, 4vw, 2.5rem)/1.06 var(--display);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+.previa-dialog .previa-cerrar {
+  border: 1px solid var(--tinta);
+  color: var(--tinta);
+  background: var(--papel);
+  min-width: 44px;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border-radius: 2rem;
+  font: 600 1rem/1.25 var(--sans);
+}
+.previa-dialog .previa-cerrar:hover { background: #ffefd6 }
+.previa-dialog video {
+  width: 100%;
+  aspect-ratio: 900 / 556;
+  max-height: 60vh;
+  display: block;
+  object-fit: contain;
+  background: #29231f;
+}
+.previa-cuerpo {
+  padding: 1rem clamp(1rem, 4vw, 2rem) 1.25rem;
+  display: grid;
+  gap: .85rem;
+}
+.previa-cuerpo p { margin: 0; font: 400 1rem/1.5 var(--sans) }
+.previa-cuerpo a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}

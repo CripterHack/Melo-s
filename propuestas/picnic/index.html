@@ -19,14 +19,17 @@
   <link rel="stylesheet" href="../compartido/base.css">
   <link rel="stylesheet" href="../compartido/movimiento.css">
   <link rel="stylesheet" href="../compartido/comunidad.css">
+  <link rel="stylesheet" href="../compartido/stories.css">
   <link rel="stylesheet" href="../compartido/juego.css">
   <link rel="stylesheet" href="estilo.css">
   <noscript><style>.eleccion, .picnic-juego, .picnic-ir-juego { display: none }</style></noscript>
   <script defer src="../compartido/mensajes.js"></script>
   <script defer src="../compartido/app.js"></script>
+  <script defer src="../compartido/escena.js"></script>
   <script defer src="../compartido/movimiento.js"></script>
   <script defer src="../compartido/publicaciones.js"></script>
   <script defer src="../compartido/comunidad.js"></script>
+  <script defer src="../compartido/stories.js"></script>
   <script defer src="../compartido/juego.js"></script>
 </head>
 <body class="picnic">
@@ -39,16 +42,23 @@
     </div>
   </header>
   <main id="principal" tabindex="-1">
+    <div class="mesa-visual" data-escena>
     <div class="mesa" role="img" aria-label="Fotomontaje de una Meloburger Melocotón y una galleta sobre un mantel de picnic.">
       <picture class="escena">
         <source media="(max-width: 640px)" srcset="escena-movil.webp">
         <img src="escena.webp" width="1344" height="752" alt="" fetchpriority="high">
       </picture>
+      <video class="escena-video" aria-hidden="true" tabindex="-1" preload="none" muted playsinline data-escena-video data-webm="../assets/higgsfield/escenas/picnic.webm" data-mp4="../assets/higgsfield/escenas/picnic.mp4"></video>
       <div class="platos">
         <img class="melocoton" src="../assets/producto/melocoton.webp" srcset="melocoton-movil.webp 552w, ../assets/producto/melocoton.webp 850w" sizes="(max-width: 640px) 63vw, (min-width: 1513px) 590px, 39vw" alt="" width="850" height="823">
         <img class="galleta" src="../assets/producto/galleta.webp" srcset="galleta-movil.webp 416w, ../assets/producto/galleta.webp 737w" sizes="(max-width: 640px) 48vw, (min-width: 1429px) 400px, 28vw" alt="" width="737" height="850">
       </div>
       <div class="sello" data-melo-motion><img src="sello.webp" alt=""></div>
+    </div>
+    <div class="picnic-escena-controles">
+      <button type="button" data-escena-play hidden>Animar mesa</button>
+      <span role="status" data-escena-status></span>
+    </div>
     </div>
     <div class="mantel" id="sucursal" tabindex="-1">
       <section data-city-gate class="invitacion" aria-labelledby="entrada">
@@ -106,14 +116,14 @@
         <div class="fotos-sedes">
           <section class="fotos-sede"><h3>Toluca · Morelos</h3>
             <div class="fotos-pareja">
-              <figure><img src="../barrio/imagenes/brindis-toluca.webp" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
-              <figure><img src="../barrio/imagenes/comedor-toluca.webp" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/brindis-toluca.webp" srcset="../assets/visita/brindis-toluca-360.webp 360w, ../barrio/imagenes/brindis-toluca.webp 1024w" sizes="auto, (max-width: 600px) 45vw, 275px" width="1024" height="683" alt="Dos personas brindan con sus malteadas frente al mostrador." loading="lazy" decoding="async"><figcaption><strong>Un brindis</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/comedor-toluca.webp" srcset="../assets/visita/comedor-toluca-360.webp 360w, ../barrio/imagenes/comedor-toluca.webp 1024w" sizes="auto, (max-width: 600px) 45vw, 275px" width="1024" height="683" alt="El comedor con bancas, mesas y pared coral." loading="lazy" decoding="async"><figcaption><strong>El comedor</strong><a href="https://miescaparate.com.mx/snacks-veganos-melos-vegan/">Foto · Escaparate!</a></figcaption></figure>
             </div>
           </section>
           <section class="fotos-sede"><h3>CDMX · Roma Norte</h3>
             <div class="fotos-pareja">
-              <figure><img src="../barrio/imagenes/mural-roma.webp" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
-              <figure><img src="../assets/visita/papas-roma.webp" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../barrio/imagenes/mural-roma.webp" srcset="../assets/visita/mural-roma-360.webp 360w, ../barrio/imagenes/mural-roma.webp 720w" sizes="auto, (max-width: 600px) 45vw, 275px" width="720" height="1280" alt="Animales dibujados en rojo sobre los azulejos." loading="lazy" decoding="async"><figcaption><strong>El mural de la Roma</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
+              <figure><img src="../assets/visita/papas-roma.webp" srcset="../assets/visita/papas-roma-360.webp 360w, ../assets/visita/papas-roma.webp 540w" sizes="auto, (max-width: 600px) 45vw, 275px" width="540" height="960" alt="Papas cubiertas de salsa y carne vegetal en una canasta amarilla." loading="lazy" decoding="async"><figcaption><strong>Las papas Melo’s</strong><a href="https://www.instagram.com/p/DfciUcePwRd/">Foto · @katysaneme</a></figcaption></figure>
             </div>
           </section>
         </div>
@@ -149,6 +159,7 @@
         </div>
         <div class="picnic-story-art" aria-hidden="true"><img data-melo-motion src="../assets/figuras/vaca-con-banderilla.png" width="934" height="1308" alt="" loading="lazy"></div>
       </div>
+      <div data-stories-editor data-story-backgrounds="true" data-story-theme="picnic"></div>
     </section>
     <section id="juego" class="picnic-juego" aria-labelledby="picnic-juego-titulo">
       <div class="seccion">

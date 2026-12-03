@@ -164,3 +164,14 @@ html:has(.ig-visor[open]) { overflow: hidden }
 .galeria-local[data-edicion="mostrador"] figure { box-shadow: .2rem .2rem 0 #2e5343 }
 .galeria-local .fotos-intro { max-width: 36ch; min-width: 0 }
 .galeria-local .fotos-intro a { display: inline-flex; align-items: center; min-height: 44px; font: 650 .94rem/1.35 var(--sans); color: inherit; gap: .4em }
+
+/* El visor documental conserva la proporción y el crédito de la foto original. */
+.galeria-local .fotos-ampliar {
+  display: block; position: relative; padding: 0; width: 100%; min-width: 0;
+  border: 0; border-radius: 0; background: #ead9be; color: #29231f;
+  cursor: zoom-in;
+}
+.galeria-local .fotos-ampliar:focus-visible { outline-offset: -4px }
+.galeria-local .fotos-ampliar .ig-ampliar { background: #fffaf0; color: #29231f }
+.fotos-visor { --ig-tinta: #29231f; --ig-papel: #fffaf0; --ig-suave: #ede1cf }
+.fotos-visor .ig-imagen-grande img { aspect-ratio: auto; object-fit: contain; margin: 0; filter: none; transform: none }

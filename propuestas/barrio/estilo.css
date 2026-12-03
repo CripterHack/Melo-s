@@ -182,3 +182,44 @@ html[data-city="cdmx"] .b-cdmx { display:block; }
 .b-family-story a { margin-inline-end: .9rem; }
 .b-story-copy, .b-family-story, .b-juego-grid { min-width: 0; overflow-wrap: anywhere }
 .b-family-story a { max-width: 100% }
+
+/* La postal de la portada deja ver dos capas de papel y la cinta que la sujeta. */
+.b-art::before {
+  content: ""; position: absolute; inset: 7% 6% 10%; border: 1px solid var(--b-line);
+  background: #d4dfc9; transform: rotate(-5deg); box-shadow: 2px 4px 0 #38655d55;
+}
+.b-postcard { box-shadow: 5px 6px 0 #38655d, 10px 13px 25px #174d3e26 }
+.b-postcard figcaption { border-top: 1px solid #8ca89e; margin-top: .6rem; padding-top: .25rem }
+.b-postcard figcaption > span { font-style: normal }
+.b-postcard.b-cdmx .b-main-photo { object-position: 50% 34% }
+@media (prefers-reduced-motion: no-preference) {
+  .b-local:not([hidden]) .b-postcard { animation: b-postal-entrada .58s cubic-bezier(.2,.8,.2,1) both }
+  @keyframes b-postal-entrada {
+    from { transform: translate(-10px,-14px) rotate(-2deg) }
+    to { transform: rotate(3deg) }
+  }
+}
+
+/* Las cuatro fotos tienen marco de papel y ficha postal. */
+.barrio #galeria .fotos-sede {
+  background: #d4ede7; border: 1px solid #59837a; padding: clamp(.5rem,2vw,1.25rem);
+}
+.barrio #galeria .fotos-sede h3 { letter-spacing: .06em; text-transform: uppercase; font-family: ui-monospace, monospace }
+.barrio #galeria .fotos-pareja { grid-template-columns: repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); gap: .8rem; align-items: start }
+.barrio #galeria .fotos-pareja figure { padding: .35rem .35rem 0; border-color: var(--b-leaf); background: var(--b-paper); box-shadow: .17rem .2rem 0 var(--b-leaf); color: var(--b-leaf) }
+.barrio #galeria .fotos-pareja img { aspect-ratio: 4/3 }
+.barrio #galeria .fotos-sede:nth-child(2) img { object-fit: cover }
+.barrio #galeria figcaption { border-top: 1px solid #8ca89e; margin-top: .28rem; padding: .45rem .3rem .25rem }
+.barrio #galeria figcaption strong { font: 400 1rem/1.25 var(--display) }
+.barrio #galeria figcaption a { color: var(--b-leaf); overflow-wrap: anywhere }
+@media (min-width: 74rem) { .barrio #galeria .fotos-pareja figure:nth-child(2) { margin-top: 1rem } }
+
+/* Al recortar la miniatura vertical se conserva el dibujo del mural. */
+#galeria[data-edicion="barrio"] .fotos-sede:nth-child(2) .fotos-pareja figure:first-child img { object-position: 50% 33% }
+
+/* Textura de papel generada para el sistema de postales. */
+.b-art::before { background: #d4dfc9 url("../assets/higgsfield/texturas/barrio.webp") center / cover }
+.barrio #galeria .fotos-sede {
+  background-image: linear-gradient(#d4ede7b5,#d4ede7b5),url("../assets/higgsfield/texturas/barrio.webp");
+  background-size: auto,270px 480px;
+}
