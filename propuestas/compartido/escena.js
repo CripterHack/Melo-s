@@ -39,6 +39,7 @@
         if (picture === image) removePicture();
       }, {once: true});
       template.before(image);
+      image.src = image.dataset.src;
       if (image.complete && image.naturalWidth) show();
     }
 
