@@ -258,9 +258,9 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; gap: .25
 }
 
 /* Ambiente animado detrás del fotomontaje; la foto es la alternativa estática. */
-.escena-video {
+.escena-animada {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1;
   object-fit: cover; object-position: 50% 55%; opacity: 0; pointer-events: none;
 }
-.escena-video[data-escena-visible] { opacity: 1 }
-@media (prefers-reduced-motion: reduce) { .escena-video { display: none } }
+.escena-animada[data-escena-visible] { opacity: 1 }
+@media (prefers-reduced-motion: reduce) { .escena-animada { display: none } }

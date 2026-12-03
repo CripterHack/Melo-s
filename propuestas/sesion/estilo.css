@@ -265,12 +265,12 @@ html:not([data-city]) .s-mast .s-branch-link { display: none }
 }
 
 /* El video queda detrás del copy y el recorte; la cortina sobre el fondo mantiene contraste. */
-.s-scene-video {
+.s-scene-animada {
   width: 79%; height: 100%; object-fit: cover; object-position: center bottom;
   opacity: 0; pointer-events: none;
 }
-.s-scene-video[data-escena-visible] { opacity: 1 }
+.s-scene-animada[data-escena-visible] { opacity: 1 }
 @media(max-width: 560px) {
-  .s-scene-video { width: 100%; object-position: 74% bottom }
+  .s-scene-animada { width: 100%; object-position: 74% bottom }
 }
-@media (prefers-reduced-motion: reduce) { .s-scene-video { display: none } }
+@media (prefers-reduced-motion: reduce) { .s-scene-animada { display: none } }

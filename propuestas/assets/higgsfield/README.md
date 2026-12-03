@@ -14,6 +14,6 @@ Producción del 3 de diciembre de 2026. Las texturas y escenografías son recurs
 
 Las láminas se recortaron por cuadrantes y se exportaron en WebP de 540 × 960 px. El editor compone una postal de 1080 × 1920 px con fotos elegidas en el dispositivo y elementos de identidad originales. Las dos películas se sirvieron como WebM y MP4 silenciosos de 854 × 480 px y aproximadamente cuatro segundos.
 
-Las escenas ambientales se reproducen en bucle silencioso mientras la portada está visible y la persona permite movimiento. El sitio sólo utiliza archivos estáticos y no llama a servicios de generación en tiempo de visita.
+Las escenas ambientales se reproducen en bucle mientras la portada está visible y la persona permite movimiento. Las versiones animadas `escenas/{picnic,sesion}.webp` se derivan de las películas de Seedance (640 × 360 px, 49 fotogramas y unos 4,08 segundos). Se utilizan como capa decorativa de reproducción continua, compatible con los tres motores de navegador probados. El sitio sólo utiliza archivos estáticos y no llama a servicios de generación en tiempo de visita.
 
 Las secuencias de la vaca y la gallina se reproducen al encontrar sus parejas en el memorama con movimiento habilitado. Los demás gestos usan las figuras originales.

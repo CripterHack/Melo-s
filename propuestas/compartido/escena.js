@@ -1,70 +1,46 @@
-/* Ambientaciones Higgsfield: bucle silencioso sólo mientras la portada está visible. */
+/* Ambientaciones Higgsfield: bucle WebP sólo mientras la portada está visible. */
 (() => {
   'use strict';
 
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   for (const scene of document.querySelectorAll('[data-escena]')) {
-    const video = scene.querySelector('[data-escena-video]');
-    if (!video || !video.canPlayType) continue;
+    const template = scene.querySelector('template[data-escena-src]');
+    if (!template?.content.firstElementChild) continue;
 
     let visible = false;
     let active = false;
-    let pending = false;
-    let failed = false;
-    let generation = 0;
+    let picture;
 
-    function suspend() {
-      generation++;
-      pending = false;
-      video.autoplay = false;
-      video.pause();
-      video.removeAttribute('data-escena-visible');
+    function removePicture() {
+      if (!picture) return;
+      const previous = picture;
+      picture = undefined;
+      previous.remove();
+      previous.removeAttribute('src');
     }
 
     function update() {
-      const shouldPlay = visible && !document.hidden && !preference.matches;
-      if (shouldPlay === active) return;
-      active = shouldPlay;
+      const shouldShow = visible && !document.hidden && !preference.matches;
+      if (shouldShow === active) return;
+      active = shouldShow;
       if (!active) {
-        suspend();
+        removePicture();
         return;
       }
-      if (failed) return;
 
-      video.muted = true;
-      video.autoplay = true;
-      if (!video.querySelector('source')) {
-        const formats = [
-          [video.dataset.mp4, 'video/mp4'],
-          [video.dataset.webm, 'video/webm']
-        ];
-        const sources = formats.map(([url, type]) =>
-          Object.assign(document.createElement('source'), {src: url, type}));
-        video.replaceChildren(...sources);
-        video.load();
-      }
-
-      if (!video.paused || pending) return;
-      pending = true;
-      const attempt = ++generation;
-      video.play().catch(() => {
-        if (attempt === generation) video.removeAttribute('data-escena-visible');
-      }).finally(() => {
-        if (attempt === generation) pending = false;
-      });
+      // La imagen dentro del template es inerte hasta que la escena entra en vista.
+      const image = template.content.firstElementChild.cloneNode(true);
+      picture = image;
+      const show = () => {
+        if (picture === image && active) image.setAttribute('data-escena-visible', '');
+      };
+      image.addEventListener('load', show, {once: true});
+      image.addEventListener('error', () => {
+        if (picture === image) removePicture();
+      }, {once: true});
+      template.before(image);
+      if (image.complete && image.naturalWidth) show();
     }
-
-    video.addEventListener('playing', () => {
-      if (!active || document.hidden || preference.matches) {
-        suspend();
-        return;
-      }
-      video.setAttribute('data-escena-visible', '');
-    });
-    video.addEventListener('error', () => {
-      failed = true;
-      suspend();
-    });
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(([entry]) => {
