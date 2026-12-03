@@ -42,23 +42,17 @@
     </div>
   </header>
   <main id="principal" tabindex="-1">
-    <div class="mesa-visual" data-escena>
-    <div class="mesa" role="img" aria-label="Fotomontaje de una Meloburger Melocotón y una galleta sobre un mantel de picnic.">
+    <div class="mesa" data-escena role="img" aria-label="Fotomontaje de una Meloburger Melocotón y una galleta sobre un mantel de picnic.">
       <picture class="escena">
         <source media="(max-width: 640px)" srcset="escena-movil.webp">
         <img src="escena.webp" width="1344" height="752" alt="" fetchpriority="high">
       </picture>
-      <video class="escena-video" aria-hidden="true" tabindex="-1" preload="none" muted playsinline data-escena-video data-webm="../assets/higgsfield/escenas/picnic.webm" data-mp4="../assets/higgsfield/escenas/picnic.mp4"></video>
+      <video class="escena-video" aria-hidden="true" tabindex="-1" preload="none" autoplay muted playsinline loop data-escena-video data-webm="../assets/higgsfield/escenas/picnic.webm" data-mp4="../assets/higgsfield/escenas/picnic.mp4"></video>
       <div class="platos">
         <img class="melocoton" src="../assets/producto/melocoton.webp" srcset="melocoton-movil.webp 552w, ../assets/producto/melocoton.webp 850w" sizes="(max-width: 640px) 63vw, (min-width: 1513px) 590px, 39vw" alt="" width="850" height="823">
         <img class="galleta" src="../assets/producto/galleta.webp" srcset="galleta-movil.webp 416w, ../assets/producto/galleta.webp 737w" sizes="(max-width: 640px) 48vw, (min-width: 1429px) 400px, 28vw" alt="" width="737" height="850">
       </div>
       <div class="sello" data-melo-motion><img src="sello.webp" alt=""></div>
-    </div>
-    <div class="picnic-escena-controles">
-      <button type="button" data-escena-play hidden>Animar mesa</button>
-      <span role="status" data-escena-status></span>
-    </div>
     </div>
     <div class="mantel" id="sucursal" tabindex="-1">
       <section data-city-gate class="invitacion" aria-labelledby="entrada">

@@ -4,9 +4,9 @@
     cartel: 'El cursor recorre la ilustración y la hamburguesa del cartel coral. Al elegir CDMX, aparece la portada de esa sede y el recorrido baja hacia su carta.',
     barrio: 'La postal de bienvenida muestra un brindis. Al elegir Toluca, aparece la fotografía del comedor y el recorrido baja hacia los platillos de esa sede.',
     calcas: 'Los personajes se inclinan sobre el cartel ¡Puro antojo! al mover el cursor. Se elige CDMX y la vista se desplaza hasta su carta.',
-    picnic: 'Se pulsa Animar mesa. La luz y las sombras cambian suavemente sobre el mantel amarillo, detrás de los recortes fotográficos de la hamburguesa y la galleta.',
+    picnic: 'La luz y las sombras cambian suavemente en bucle sobre el mantel amarillo, detrás de los recortes fotográficos de la hamburguesa y la galleta. La escena se anima al entrar en pantalla.',
     pliegos: 'El cursor abre la carta de Toluca. La composición cambia de Doble mordida a Una clásica, con el plato fotografiado en esa sucursal.',
-    sesion: 'Se pulsa Animar escena y el telón verde adquiere movimiento suave bajo la luz de estudio. La fotografía de la hamburguesa permanece en primer plano.',
+    sesion: 'El telón verde adquiere movimiento continuo bajo la luz de estudio al entrar en pantalla. La fotografía de la hamburguesa permanece en primer plano.',
     marquesina: 'Se elige CDMX y después Melocotón. La cartelera cambia el titular, la fotografía y el texto del producto con una transición.',
     mostrador: 'La comanda invita a elegir sede. Al abrir Toluca, se muestra el Meloparty de esa sucursal y se baja hacia su carta de platillos.'
   };

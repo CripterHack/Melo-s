@@ -11,8 +11,9 @@
   const gestures = new Map();
   const sprites = new Map();
   const scriptUrl = document.currentScript?.src;
-  let atlas;
-  let atlasLoading = false;
+  const atlasWidths = new Map([['vaca', 180], ['gallina', 232]]);
+  const atlases = new Map();
+  const pendingAtlases = new Set();
   let listeners;
   let visibility;
   let changes;
@@ -93,15 +94,15 @@
     };
   }
 
-  // La hoja generada se solicita al empezar la partida. Si todavía no está disponible,
-  // el acierto conserva el gesto de la figura original.
-  function warmAtlas() {
-    if (!scriptUrl || atlas || atlasLoading) return;
-    atlasLoading = true;
+  // Las hojas generadas se solicitan al empezar la partida. Si todavía no están
+  // disponibles, el acierto conserva el gesto de la figura original.
+  function warmAtlas(kind) {
+    if (!scriptUrl || !atlasWidths.has(kind) || atlases.has(kind) || pendingAtlases.has(kind)) return;
+    pendingAtlases.add(kind);
     const image = new Image();
-    image.src = new URL('../assets/higgsfield/gestos/gallina.webp', scriptUrl).href;
-    image.decode().then(() => { atlas = image; }).catch(() => {}).finally(() => {
-      atlasLoading = false;
+    image.src = new URL('../assets/higgsfield/gestos/' + kind + '.webp', scriptUrl).href;
+    image.decode().then(() => { atlases.set(kind, image); }).catch(() => {}).finally(() => {
+      pendingAtlases.delete(kind);
     });
   }
 
@@ -114,9 +115,10 @@
     sprites.delete(figure);
   }
 
-  function playAtlas(figure) {
+  function playAtlas(figure, kind) {
+    const atlas = atlases.get(kind);
     if (!atlas || !isInView(figure) || !figure.parentElement?.classList.contains('memoria-cara')) return false;
-    const [width, height, columns, frames, frameDuration] = [232, 252, 4, 14, 70];
+    const [width, height, columns, frames, frameDuration] = [atlasWidths.get(kind), 252, 4, 14, 70];
     const canvas = document.createElement('canvas');
     canvas.className = 'melo-secuencia';
     canvas.width = width;
@@ -157,10 +159,10 @@
     return true;
   }
 
-  function celebrate(figures, animatedHen = false) {
+  function celebrate(figures, animatedKind) {
     const candidates = Array.from(figures).filter(figure => figure instanceof HTMLElement);
     for (const figure of new Set(candidates)) {
-      if (animatedHen && kindOf(figure) === 'gallina' && playAtlas(figure)) continue;
+      if (animatedKind && kindOf(figure) === animatedKind && playAtlas(figure, animatedKind)) continue;
       gesture(figure, -8, 720);
     }
   }
@@ -267,11 +269,13 @@
     document.addEventListener('melos:story-copy', () => {
       celebrate(document.querySelectorAll('#stories ' + decorationSelector));
     }, options);
-    document.addEventListener('melos:partida', warmAtlas, options);
+    document.addEventListener('melos:partida', () => {
+      for (const kind of atlasWidths.keys()) warmAtlas(kind);
+    }, options);
     document.addEventListener('melos:pareja', event => {
-      const isHenPair = event.detail?.pareja === 'gallina';
-      if (isHenPair) warmAtlas();
-      celebrate(event.detail?.figuras || [], isHenPair);
+      const kind = event.detail?.pareja;
+      if (atlasWidths.has(kind)) warmAtlas(kind);
+      celebrate(event.detail?.figuras || [], kind);
     }, options);
     previousScroll = window.scrollY;
     window.addEventListener('scroll', () => {
