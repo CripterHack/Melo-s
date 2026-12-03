@@ -35,8 +35,8 @@
       video.autoplay = true;
       if (!video.querySelector('source')) {
         const formats = [
-          [video.dataset.webm, 'video/webm'],
-          [video.dataset.mp4, 'video/mp4']
+          [video.dataset.mp4, 'video/mp4'],
+          [video.dataset.webm, 'video/webm']
         ];
         const sources = formats.map(([url, type]) =>
           Object.assign(document.createElement('source'), {src: url, type}));
@@ -70,7 +70,7 @@
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting && entry.intersectionRatio > 0;
         update();
-      });
+      }, {threshold: [0, .01]});
       observer.observe(scene);
     } else {
       const checkVisibility = () => {
